@@ -2,9 +2,11 @@ import type { ReactNode } from 'react';
 import { useRegisteredScroller } from './useRegisteredScroller';
 import styles from './Scroller.module.css';
 
-export function Scroller({ children }: { children: ReactNode }): React.JSX.Element {
+type Props = { split?: boolean; children: ReactNode };
+
+export function Scroller({ split = false, children }: Props): React.JSX.Element {
   return (
-    <div ref={useRegisteredScroller()} className={styles.scroller}>
+    <div ref={useRegisteredScroller()} className={styles.scroller} data-split={split}>
       {children}
     </div>
   );

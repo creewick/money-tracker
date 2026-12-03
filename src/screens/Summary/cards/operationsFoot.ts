@@ -1,17 +1,14 @@
-import { addDays } from '../../../domain/dates/addDays';
-import { daysBetween } from '../../../domain/dates/daysBetween';
-import { formatDayMonth } from '../../../domain/format/formatDayMonth';
-import { formatMoney } from '../../../domain/format/formatMoney';
+import { budgetCardOperations } from '../../../domain/summary/budgetCardOperations';
 import { lastStatementDate } from '../../../domain/summary/lastStatementDate';
+import { operationsVerdict } from '../../../domain/summary/operationsVerdict';
 import type { SummaryInput } from './SummaryInput';
-import { weekSpending } from './weekSpending';
 
-const STALE_DAYS = 3;
-
-export function operationsFoot(input: SummaryInput): string {
-  const last = lastStatementDate(input.ledger);
-  if (last !== null && daysBetween(last, input.today) >= STALE_DAYS) {
-    return `Загрузите выписку с ${formatDayMonth(addDays(last, 1))}`;
-  }
-  return `За неделю ${formatMoney(weekSpending(input).reduce((sum, value) => sum + value, 0))}`;
+export function operationsFoot({ ledger, categories, today }: SummaryInput): string {
+  const operations = budgetCardOperations(ledger);
+  return operationsVerdict({
+    operations,
+    categories,
+    today,
+    lastStatement: lastStatementDate(ledger),
+  });
 }

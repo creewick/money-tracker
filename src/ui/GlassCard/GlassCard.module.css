@@ -49,7 +49,7 @@
 }
 
 .card {
-  composes: rim from '../../styles/glassRim.module.css';
+  composes: edge from '../../styles/glassSurface.module.css';
   --rim-opacity: 0.5;
 
   position: relative;
@@ -60,6 +60,7 @@
   gap: 16px 14px;
   align-items: start;
   background: color-mix(in srgb, var(--cell) var(--gcard-a), transparent);
+  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--glass-outline) 50%, transparent);
 }
 
 .link {

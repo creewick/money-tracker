@@ -1,17 +1,16 @@
 import { useState } from 'react';
 import { monthOf } from '../../domain/dates/monthOf';
-import { MonthSwiper } from '../../ui/MonthSwiper/MonthSwiper';
+import { Page } from '../../ui/Page/Page';
 import type { CategoriesData } from './CategoriesData';
-import { CategoriesHero } from './CategoriesHero';
+import { CategoriesSwiper } from './CategoriesSwiper';
 import { CategoryMonthTable } from './CategoryMonthTable';
 
 export function CategoriesMonths({ data }: { data: CategoriesData }): React.JSX.Element {
   const [month, setMonth] = useState(() => monthOf(data.today));
-  const hero = (page: string): React.JSX.Element => <CategoriesHero data={data} month={page} />;
+  const swiper = <CategoriesSwiper data={data} month={month} onMonth={setMonth} />;
   return (
-    <>
-      <MonthSwiper months={data.months} selected={month} onSelect={setMonth} page={hero} />
+    <Page title="Категории" aside={swiper}>
       <CategoryMonthTable data={data} month={month} />
-    </>
+    </Page>
   );
 }

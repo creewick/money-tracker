@@ -1,5 +1,6 @@
 .swiper {
   display: flex;
+  height: var(--fill-height, auto);
   margin: 0 -14px;
   overflow-x: auto;
   overflow-y: hidden;
@@ -14,6 +15,7 @@
 
 .page {
   flex: 0 0 100%;
+  height: var(--fill-height, auto);
   padding: 0 14px;
   scroll-snap-align: start;
   scroll-snap-stop: always;

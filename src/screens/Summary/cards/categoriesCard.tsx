@@ -15,5 +15,5 @@ export function categoriesCard(input: SummaryInput): GlassCardProps {
   const children = <ShareLines lines={topShareLines(rows, input.categories)} />;
   const art = <Donut parts={categoryDonutParts(rows, input.categories)} />;
   const onOpen = bindScreen(input.open, { name: 'categories' });
-  return { ...look, children, art, foot: categoriesFoot(rows, input.today), onOpen };
+  return { ...look, children, art, foot: categoriesFoot(input), onOpen };
 }

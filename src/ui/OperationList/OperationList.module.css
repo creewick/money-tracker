@@ -15,22 +15,29 @@
 }
 
 .group {
-  composes: rim from '../../styles/glassRim.module.css';
-  --rim-opacity: 0.5;
-
-  position: relative;
   overflow: hidden;
-  border-radius: 26px;
-  background: color-mix(in srgb, var(--cell) var(--gcard-a), transparent);
+  border-radius: 14px;
+  background: var(--cell);
 }
 
 .row {
   position: relative;
   display: flex;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--label);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
   align-items: center;
   gap: 12px;
   height: 60px;
   padding: 0 16px;
+}
+
+.row:active {
+  background: var(--fill-2);
 }
 
 .row + .row::before {

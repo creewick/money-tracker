@@ -7,4 +7,6 @@ export type StatementOperation = {
   type: OperationType;
   merchant: string;
   note: string;
+  category?: string;
+  userNote?: string;
 };

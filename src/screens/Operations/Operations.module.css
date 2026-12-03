@@ -1,0 +1,81 @@
+.chartSection,
+.listSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chartSection {
+  height: var(--fill-height, auto);
+}
+
+.pager {
+  flex: 1;
+  min-height: 0;
+}
+
+.summary {
+  position: relative;
+  min-height: 78px;
+}
+
+.summary[data-selected='true'] .head {
+  visibility: hidden;
+}
+
+.head,
+.tip {
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  padding: 0 2px;
+}
+
+.tip {
+  position: absolute;
+  z-index: 2;
+  bottom: -12px;
+  left: calc(var(--share) * 100%);
+  padding: 7px 14px 8px;
+  border-radius: 14px;
+  background: var(--chart-tip);
+  white-space: nowrap;
+  transform: translateX(calc(var(--share) * -100%));
+  pointer-events: none;
+}
+
+.label {
+  color: var(--label-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.value {
+  font-family: ui-rounded, var(--font);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.unit {
+  margin-left: 5px;
+  color: var(--label-2);
+  font-size: 0.6em;
+  font-weight: 600;
+}
+
+.range {
+  color: var(--label-2);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.emptyPage {
+  height: var(--fill-height, 226px);
+}

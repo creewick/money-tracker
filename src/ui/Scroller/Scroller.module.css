@@ -9,3 +9,8 @@
   padding: calc(var(--inset-top) + var(--title-accessory, 0px)) var(--inset-right)
     var(--inset-bottom) var(--inset-left);
 }
+
+.scroller[data-split='true'] {
+  left: 50%;
+  padding-left: 0;
+}

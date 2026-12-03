@@ -1,3 +1,4 @@
+import { bindScreen } from '../../../app/bindScreen';
 import { Bars } from '../../../charts/Bars';
 import type { GlassCardProps } from '../../../ui/GlassCard/GlassCardProps';
 import { CARD_HUES } from './CARD_HUES';
@@ -6,13 +7,11 @@ import { StatementFreshness } from './StatementFreshness';
 import type { SummaryInput } from './SummaryInput';
 import { weekSpending } from './weekSpending';
 
+const LOOK = { title: 'Операции', hue: CARD_HUES.operations, artShape: 'wide' } as const;
+
 export function operationsCard(input: SummaryInput): GlassCardProps {
-  return {
-    title: 'Операции',
-    hue: CARD_HUES.operations,
-    artShape: 'wide',
-    children: <StatementFreshness input={input} />,
-    art: <Bars values={weekSpending(input)} tone="expense" />,
-    foot: operationsFoot(input),
-  };
+  const children = <StatementFreshness input={input} />;
+  const art = <Bars values={weekSpending(input)} tone="expense" />;
+  const onOpen = bindScreen(input.open, { name: 'operations' });
+  return { ...LOOK, children, art, foot: operationsFoot(input), onOpen };
 }

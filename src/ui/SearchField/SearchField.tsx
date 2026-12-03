@@ -8,7 +8,7 @@ import styles from './SearchField.module.css';
 
 export function SearchField(props: SearchFieldProps): React.JSX.Element {
   return (
-    <label className={styles.field} data-filled={isFilled(props.query)}>
+    <label className={styles.field} data-filled={isFilled(props.query)} data-glass>
       <span className={styles.icon}>{<SearchIcon />}</span>
       <SearchChips chips={props.query.chips} onRemove={props.onRemove} />
       <SearchInput {...props} />

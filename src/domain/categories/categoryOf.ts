@@ -4,5 +4,5 @@ import { categorizeOperation } from './categorizeOperation';
 import { resolveCategoryId } from './resolveCategoryId';
 
 export function categoryOf(operation: StatementOperation, categories: readonly Category[]): string {
-  return resolveCategoryId(categorizeOperation(operation), categories);
+  return resolveCategoryId(operation.category ?? categorizeOperation(operation), categories);
 }

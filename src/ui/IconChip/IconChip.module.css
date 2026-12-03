@@ -16,3 +16,10 @@
   background: oklch(var(--cl, var(--chip-l)) calc(var(--chip-c) * var(--k, 1)) var(--h, 250));
   color: #fff;
 }
+
+.chip[data-large='true'] {
+  width: 56px;
+  height: 56px;
+  padding: 13px;
+  border-radius: 14px;
+}

@@ -14,6 +14,7 @@
     var(--tg-safe-area-inset-right, 0px) + var(--tg-content-safe-area-inset-right, 0px)
   );
   --tabbar-clearance: 104px;
+  --chart-tip: color-mix(in srgb, var(--label) 9%, var(--cell));
   --font:
     -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI', system-ui,
     Roboto, 'Helvetica Neue', Arial, sans-serif;

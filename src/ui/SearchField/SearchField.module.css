@@ -1,8 +1,5 @@
 .field {
-  composes: rim from '../../styles/glassRim.module.css';
-  --rim-t: var(--glass-rim-edge);
-  --rim-s: var(--glass-rim-side);
-  --rim-b: var(--glass-rim-edge);
+  composes: edge from '../../styles/glassSurface.module.css';
 
   position: relative;
   isolation: isolate;
@@ -20,10 +17,6 @@
     0 6px 24px rgb(0 0 0 / 0.12);
   color: var(--label-2);
   font-size: 17px;
-}
-
-.field::before {
-  padding: 1.5px;
 }
 
 .field::after {
@@ -142,8 +135,6 @@
 @keyframes field-lift {
   from {
     background: var(--fill);
-    -webkit-backdrop-filter: saturate(100%) blur(0);
-    backdrop-filter: saturate(100%) blur(0);
     box-shadow:
       0 0 0 0.5px transparent,
       0 6px 24px rgb(0 0 0 / 0);

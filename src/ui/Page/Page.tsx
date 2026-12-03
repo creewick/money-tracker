@@ -1,17 +1,23 @@
-import type { ReactNode } from 'react';
-import { Scroller } from '../Scroller/Scroller';
 import { TitleBar } from '../TitleBar/TitleBar';
+import type { TitleBarProps } from '../TitleBar/TitleBarProps';
+import { TWO_COLUMNS_QUERY } from '../TWO_COLUMNS_QUERY';
+import { useMediaQuery } from '../useMediaQuery';
+import { PageAside } from './PageAside';
+import { PageBody } from './PageBody';
+import type { PageProps } from './PageProps';
 import styles from './Page.module.css';
 
-type PageProps = { title: string; accessory?: ReactNode; children?: ReactNode };
-
-export function Page({ title, accessory, children }: PageProps): React.JSX.Element {
+export function Page(props: PageProps): React.JSX.Element {
+  const split = useMediaQuery(TWO_COLUMNS_QUERY) && props.aside !== undefined;
   return (
-    <div className={accessory === undefined ? undefined : styles.withAccessory}>
-      <Scroller>
-        <main className={styles.page}>{children}</main>
-      </Scroller>
-      <TitleBar title={title} accessory={accessory} />
+    <div className={props.accessory === undefined ? undefined : styles.withAccessory}>
+      <PageBody {...props} split={split} />
+      {split ? <PageAside>{props.aside}</PageAside> : null}
+      <TitleBar {...titleProps(props)} />
     </div>
   );
+}
+
+function titleProps({ title, accessory, start, end }: PageProps): TitleBarProps {
+  return { title, accessory, start, end };
 }

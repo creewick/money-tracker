@@ -5,4 +5,6 @@ export type Screen =
   | { name: 'category'; categoryId: string }
   | { name: 'categories' }
   | { name: 'merchants' }
+  | { name: 'operations' }
+  | { name: 'operation'; accountId: string; operationKey: string }
   | { name: 'search'; chips: readonly SearchChip[] };

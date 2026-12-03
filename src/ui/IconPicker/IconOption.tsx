@@ -1,16 +1,17 @@
-import type { AccountIcon } from '../../domain/accounts/AccountIcon';
 import { FilledIcon } from '../FilledIcon/FilledIcon';
-import { ACCOUNT_ICON_PATHS } from '../icons/ACCOUNT_ICON_PATHS';
+import type { IconName } from '../icons/IconName';
 import { withHaptic } from '../withHaptic';
+import type { IconPickerProps } from './IconPickerProps';
 import styles from './IconPicker.module.css';
 
-type Props = { icon: AccountIcon; selected: boolean; onSelect: (icon: AccountIcon) => void };
+type Props<T extends IconName> = { icon: T; picker: IconPickerProps<T> };
 
-export function IconOption({ icon, selected, onSelect }: Props): React.JSX.Element {
-  const state = { 'aria-label': icon, 'aria-pressed': selected };
+export function IconOption<T extends IconName>({ icon, picker }: Props<T>): React.JSX.Element {
+  const select = withHaptic(picker.onSelect, icon);
+  const state = { 'aria-label': icon, 'aria-pressed': icon === picker.selected, onClick: select };
   return (
-    <button type="button" className={styles.option} {...state} onClick={withHaptic(onSelect, icon)}>
-      <FilledIcon paths={ACCOUNT_ICON_PATHS[icon]} />
+    <button type="button" className={styles.option} {...state}>
+      <FilledIcon name={icon} />
     </button>
   );
 }

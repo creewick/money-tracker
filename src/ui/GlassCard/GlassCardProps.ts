@@ -8,6 +8,7 @@ export type GlassCardProps = {
   label?: string;
   onOpen?: () => void;
   art?: ReactNode;
+  artShape?: 'square' | 'wide';
   foot?: ReactNode;
   children?: ReactNode;
 };

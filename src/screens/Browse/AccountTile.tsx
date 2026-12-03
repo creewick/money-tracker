@@ -1,5 +1,5 @@
 import type { Account } from '../../domain/accounts/Account';
-import { AccountChip } from '../../ui/AccountChip/AccountChip';
+import { IconChip } from '../../ui/IconChip/IconChip';
 import { accountBalanceText } from '../../ui/accountBalanceText';
 import { TileText } from './TileText';
 import { useOpenAccount } from './useOpenAccount';
@@ -9,7 +9,7 @@ export function AccountTile({ account }: { account: Account }): React.JSX.Elemen
   const openEditor = useOpenAccount(account.id);
   return (
     <button type="button" className={styles.tile} onClick={openEditor}>
-      <AccountChip account={account} />
+      <IconChip color={account.color} icon={account.icon} />
       <TileText name={account.name} sub={accountBalanceText(account)} />
     </button>
   );

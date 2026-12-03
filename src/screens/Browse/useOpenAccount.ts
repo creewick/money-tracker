@@ -1,8 +1,5 @@
-import { useNavigation } from '../../app/useNavigation';
+import { useOpenScreen } from '../../app/useOpenScreen';
 
 export function useOpenAccount(accountId: string): () => void {
-  const { open } = useNavigation();
-  return () => {
-    open({ name: 'account', accountId });
-  };
+  return useOpenScreen({ name: 'account', accountId });
 }

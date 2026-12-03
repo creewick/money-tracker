@@ -6,6 +6,7 @@ import {
   FAKE_IBAN_FULL,
   operationRow,
   text,
+  ONE_DAY_CARD_STATEMENT,
 } from '../kaspiFixtures.testing';
 
 describe('parseStatement: card', () => {
@@ -67,5 +68,21 @@ describe('parseStatement: card', () => {
     const header = CARD_HEADER.filter((item) => item.y !== 700);
     const parsed = parseStatement(header);
     expect(parsed.kind === 'card' ? parsed.operations : null).toEqual([]);
+  });
+
+  it('tells the opening from the closing balance in a one-day statement', () => {
+    const oneDay = parseStatement(ONE_DAY_CARD_STATEMENT);
+    expect(oneDay).toMatchObject({
+      from: '2026-06-15',
+      to: '2026-06-15',
+      opening: 1000,
+      closing: 7000,
+    });
+    expect(
+      oneDay.kind === 'card' ? oneDay.operations.map((o) => [o.amount, o.type, o.merchant]) : null,
+    ).toEqual([
+      [-4000, 'buy', 'TEST SHOP'],
+      [10000, 'own_in', 'С депозита'],
+    ]);
   });
 });

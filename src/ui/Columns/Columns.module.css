@@ -1,0 +1,55 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+  gap: 12px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.label {
+  overflow: hidden;
+  color: var(--label-2);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.label[data-tinted='true'] {
+  color: oklch(
+    min(var(--cl, var(--chip-l)), var(--ink-l)) calc(var(--chip-c) * var(--k, 1)) var(--h, 155)
+  );
+}
+
+.column[data-dim='true'] .label {
+  color: var(--label-2);
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 6px 1px 0;
+  border-radius: 50%;
+  background: var(--c);
+  vertical-align: middle;
+}
+
+.value {
+  overflow: hidden;
+  font-family: ui-rounded, var(--font);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.column[data-dim='true'] .value {
+  color: var(--label-2);
+}

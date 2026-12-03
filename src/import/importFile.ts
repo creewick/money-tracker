@@ -1,4 +1,5 @@
 import { accountsState } from '../state/accountsState';
+import { loadLedgerState } from '../state/loadLedgerState';
 import { errorMessage } from '../state/errorMessage';
 import { showToast } from '../ui/Toast/showToast';
 import { toastState } from '../ui/Toast/toastState';
@@ -21,5 +22,6 @@ function report(result: ImportResult | null): void {
   toastState.set(null);
   if (result === null) return;
   accountsState.set(result.accounts);
+  void loadLedgerState();
   showToast(importSummary(result));
 }

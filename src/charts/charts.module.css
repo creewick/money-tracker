@@ -1,0 +1,146 @@
+.chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.line {
+  fill: none;
+  stroke: var(--bal);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dot {
+  fill: var(--bal);
+}
+
+.bar {
+  fill: var(--blue);
+}
+
+.chart[data-tone='saving'] .bar {
+  fill: var(--green);
+}
+
+.gaugeDeficit,
+.gaugeSurplus {
+  fill: none;
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.gaugeDeficit {
+  stroke: color-mix(in srgb, var(--blue) var(--gz-a), transparent);
+}
+
+.gaugeSurplus {
+  stroke: color-mix(in srgb, var(--green) var(--gz-a), transparent);
+}
+
+.gaugeMark {
+  fill: var(--green);
+  stroke: var(--cell);
+  stroke-width: 3;
+}
+
+.gaugeMark[data-side='deficit'] {
+  fill: var(--blue);
+}
+
+.donutTrack,
+.donutRing {
+  fill: none;
+  stroke-width: 16;
+  transform: rotate(-90deg);
+  transform-origin: 60px 60px;
+}
+
+.donutTrack {
+  stroke: transparent;
+}
+
+.donutRing {
+  fill: none !important;
+}
+
+.donutBand {
+  stroke: none !important;
+}
+
+.donutTrack[data-empty='true'] {
+  stroke: var(--fill);
+}
+
+.chart[data-motion='wipe'] {
+  animation: wipe 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.chart[data-motion='wipe'] .dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 0.5s cubic-bezier(0.34, 1.8, 0.64, 1) 0.75s backwards;
+}
+
+.bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grow 0.7s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--i, 0) * 40ms) backwards;
+}
+
+.gaugeRun {
+  transform: rotate(var(--angle));
+  transform-origin: 60px 60px;
+  animation: gauge-run 1s cubic-bezier(0.3, 1.25, 0.5, 1) 0.1s backwards;
+}
+
+.donutSweep {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 100 100;
+  transform: rotate(-90deg);
+  transform-origin: 60px 60px;
+  animation: sweep 0.9s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(-8px 100% -8px -8px);
+  }
+  to {
+    clip-path: inset(-8px -8px -8px -8px);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes gauge-run {
+  from {
+    transform: rotate(-135deg);
+  }
+}
+
+@keyframes sweep {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart,
+  .chart * {
+    animation: none !important;
+  }
+}

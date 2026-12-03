@@ -3,9 +3,16 @@
   flex-direction: column;
 }
 
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px 8px 18px;
+}
+
 .title {
   margin: 0;
-  padding: 0 4px 8px 18px;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;

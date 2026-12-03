@@ -1,11 +1,11 @@
 import { CardList } from '../../ui/GlassCard/CardList';
 import { Page } from '../../ui/Page/Page';
-import { SUMMARY_PREVIEW_CARDS } from './summaryPreviewCards';
+import { useSummaryCards } from './useSummaryCards';
 
 export function SummaryScreen(): React.JSX.Element {
   return (
     <Page title="Сводка">
-      <CardList cards={SUMMARY_PREVIEW_CARDS} />
+      <CardList cards={useSummaryCards()} />
     </Page>
   );
 }

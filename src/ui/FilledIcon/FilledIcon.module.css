@@ -3,3 +3,13 @@
   height: 100%;
   fill: currentColor;
 }
+
+.path[stroke-width] {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.path[data-open='true'] {
+  fill: none;
+}

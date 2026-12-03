@@ -1,5 +1,5 @@
 import type { Account } from '../../domain/accounts/Account';
-import { AccountChip } from '../../ui/AccountChip/AccountChip';
+import { IconChip } from '../../ui/IconChip/IconChip';
 import { accountBalanceText } from '../../ui/accountBalanceText';
 import { ListRow } from '../../ui/ListRow/ListRow';
 import type { AccountChoice } from '../ImportContext';
@@ -11,6 +11,6 @@ export function CandidateRow({ account, onChoose }: Props): React.JSX.Element {
     onChoose(account);
   };
   const value = accountBalanceText(account);
-  const icon = <AccountChip account={account} />;
+  const icon = <IconChip color={account.color} icon={account.icon} />;
   return <ListRow icon={icon} title={account.name} value={value} onClick={choose} />;
 }

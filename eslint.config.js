@@ -53,7 +53,7 @@ const typeRules = {
 };
 
 export default defineConfig([
-  globalIgnores(['dist', 'legacy', 'node_modules']),
+  globalIgnores(['dist', 'legacy', 'node_modules', 'scripts']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -74,10 +74,13 @@ export default defineConfig([
     rules: {
       'max-lines-per-function': 'off',
       'max-lines': 'off',
+      'max-statements': 'off',
+      complexity: 'off',
       'max-nested-callbacks': 'off',
       '@typescript-eslint/no-magic-numbers': 'off',
     },
   },
+  { files: ['**/*.generated.ts'], rules: { 'max-lines': 'off' } },
   {
     files: ['**/*.d.ts'],
     rules: {

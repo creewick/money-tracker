@@ -1,0 +1,35 @@
+.layer {
+  position: fixed;
+  z-index: 15;
+  inset: 0;
+  background: var(--bg);
+}
+
+.layer[data-motion='enter'] {
+  animation: slide-in 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.layer[data-motion='leave'] {
+  pointer-events: none;
+  animation: slide-out 0.3s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    box-shadow: -12px 0 32px rgb(0 0 0 / 0.18);
+  }
+}
+
+@keyframes slide-out {
+  to {
+    transform: translateX(100%);
+    box-shadow: -12px 0 32px rgb(0 0 0 / 0.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    animation: none !important;
+  }
+}

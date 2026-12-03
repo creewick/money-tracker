@@ -124,3 +124,17 @@
     animation: none;
   }
 }
+
+.caption {
+  margin: 0 0 8px;
+  padding: 0 16px;
+  color: var(--label-2);
+  font-size: 13px;
+  line-height: 1.38;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.group + .group {
+  margin-top: 20px;
+}

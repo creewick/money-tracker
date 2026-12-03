@@ -5,6 +5,10 @@
   gap: 12px;
 }
 
+.listSection[data-wide='true'] {
+  margin-top: -18px;
+}
+
 .chartSection {
   height: var(--fill-height, auto);
 }

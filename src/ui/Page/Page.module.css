@@ -22,7 +22,7 @@
 .aside {
   --fill-height: 100%;
   --aside-top: calc(var(--inset-top) + var(--title-accessory, 0px));
-  --aside-bottom: calc(var(--inset-bottom) + 16px);
+  --aside-bottom: var(--inset-bottom);
   --aside-padding-top: 18px;
   --aside-content-top: calc(var(--aside-top) + var(--aside-padding-top));
   --screen-center-shift: calc(var(--aside-bottom) / 2);

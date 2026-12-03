@@ -1,0 +1,81 @@
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.day {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 16px 6px;
+  color: var(--label-2);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.group {
+  composes: rim from '../../styles/glassRim.module.css';
+  --rim-opacity: 0.5;
+
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--cell) var(--gcard-a), transparent);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+  padding: 0 16px;
+}
+
+.row + .row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 60px;
+  border-top: 0.5px solid var(--sep);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.name,
+.sub {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.name {
+  font-size: 17px;
+}
+
+.sub {
+  color: var(--label-2);
+  font-size: 14px;
+}
+
+.amount {
+  font-size: 17px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount[data-tone='income'] {
+  color: var(--pos);
+}
+
+.amount[data-tone='internal'] {
+  color: var(--label-2);
+}

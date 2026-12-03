@@ -16,24 +16,54 @@
   justify-content: center;
 }
 
-.caption {
+.table {
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--aw) var(--aw);
+  column-gap: 8px;
+  align-items: baseline;
+  padding: 0 16px 8px 18px;
+}
+
+.headTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.headCell {
   color: var(--label-2);
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 13px;
+  text-align: right;
 }
 
 .row {
   position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: 32px minmax(0, 1fr) var(--aw, auto) var(--aw, auto);
   grid-template-rows: auto auto;
+  align-content: start;
   align-items: center;
-  gap: 7px 12px;
-  padding: 10px 16px 12px;
+  column-gap: 8px;
+  row-gap: 7.5px;
+  width: 100%;
+  height: 60px;
+  padding: 9.5px 16px 0;
+  border: 0;
+  background: none;
+  color: var(--label);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.row > :first-child {
-  grid-row: 1 / 3;
+.row:active {
+  background: var(--fill-2);
 }
 
 .row + .row::before {
@@ -41,21 +71,43 @@
   position: absolute;
   top: 0;
   right: 0;
-  left: 62px;
+  left: 60px;
   border-top: 0.5px solid var(--sep);
+}
+
+.row > :first-child {
+  grid-row: 1 / 3;
+  align-self: start;
+  margin-top: 5px;
 }
 
 .title {
   overflow: hidden;
+  margin-left: 4px;
   font-size: 17px;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
+.share {
+  color: var(--label-2);
+  font-size: 17px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount {
+  font-size: 17px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .track {
   grid-column: 2 / -1;
-  display: block;
   height: 5px;
+  margin-left: 4px;
   overflow: hidden;
   border-radius: 3px;
   background: var(--fill);
@@ -65,16 +117,4 @@
   display: block;
   height: 100%;
   border-radius: 3px;
-}
-
-.share {
-  color: var(--label-2);
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
-}
-
-.amount {
-  font-size: 17px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }

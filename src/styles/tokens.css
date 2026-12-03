@@ -19,6 +19,7 @@
   --chip-c: 0.2;
   --ink-l: 0.62;
   --green: #34c759;
+  --pos: #248a3d;
   --blue: #007aff;
   --gz-a: 24%;
   --bal: oklch(0.66 0.17 285);
@@ -53,6 +54,7 @@
     --chip-l: 0.64;
     --ink-l: 1;
     --green: #30d158;
+    --pos: #30d158;
     --blue: #0a84ff;
     --gz-a: 30%;
     --bal: oklch(0.72 0.17 285);
@@ -87,6 +89,7 @@
   --chip-l: 0.64;
   --ink-l: 1;
   --green: #30d158;
+  --pos: #30d158;
   --blue: #0a84ff;
   --gz-a: 30%;
   --bal: oklch(0.72 0.17 285);

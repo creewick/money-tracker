@@ -22,7 +22,7 @@ describe('category settings', () => {
   it('starts with the builtin categories', () => {
     const categories = effectiveCategories(EMPTY_CATEGORY_SETTINGS);
     expect(categories.find((c) => c.id === 'cafe')).toMatchObject({
-      name: 'Кафе и рестораны',
+      name: 'Рестораны',
       builtin: true,
     });
     expect(categories.filter((c) => c.required).map((c) => c.id)).toEqual([
@@ -43,7 +43,7 @@ describe('category settings', () => {
     expect(effectiveCategories(settings).find((c) => c.id === 'cafe')).toMatchObject({
       color: 'blue',
       required: true,
-      name: 'Кафе и рестораны',
+      name: 'Рестораны',
     });
   });
 

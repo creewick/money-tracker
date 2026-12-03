@@ -1,0 +1,20 @@
+.swiper {
+  display: flex;
+  margin: 0 -14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.swiper::-webkit-scrollbar {
+  display: none;
+}
+
+.page {
+  flex: 0 0 100%;
+  padding: 0 14px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}

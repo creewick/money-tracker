@@ -4,11 +4,11 @@ import type { IconName } from '../icons/IconName';
 import { paletteStyle } from '../paletteStyle';
 import styles from './IconChip.module.css';
 
-type Props = { color: PaletteColorId; icon: IconName };
+type Props = { color: PaletteColorId; icon: IconName; solid?: boolean };
 
-export function IconChip({ color, icon }: Props): React.JSX.Element {
+export function IconChip({ color, icon, solid = false }: Props): React.JSX.Element {
   return (
-    <span className={styles.chip} style={paletteStyle(color)}>
+    <span className={styles.chip} style={paletteStyle(color)} data-solid={solid}>
       <FilledIcon name={icon} />
     </span>
   );

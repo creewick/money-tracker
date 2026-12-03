@@ -1,12 +1,12 @@
 import { Page } from '../../ui/Page/Page';
-import { AccountsSection } from './AccountsSection';
-import { CategoriesSections } from './CategoriesSections';
+import { BrowseBody } from './BrowseBody';
+import { BrowseSearchField } from './BrowseSearchField';
 
 export function BrowseScreen(): React.JSX.Element {
   return (
     <Page title="Обзор">
-      <AccountsSection />
-      <CategoriesSections />
+      <BrowseSearchField />
+      <BrowseBody />
     </Page>
   );
 }

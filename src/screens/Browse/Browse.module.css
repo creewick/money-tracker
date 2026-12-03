@@ -1,0 +1,17 @@
+.count {
+  padding-right: 14px;
+  color: var(--label-2);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.more {
+  margin-top: 12px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}

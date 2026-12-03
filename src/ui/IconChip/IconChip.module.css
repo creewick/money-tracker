@@ -7,3 +7,12 @@
   padding: 2px;
   color: oklch(var(--cl, var(--chip-l)) calc(var(--chip-c) * var(--k, 1)) var(--h, 250));
 }
+
+.chip[data-solid='true'] {
+  width: 32px;
+  height: 32px;
+  padding: 6.5px;
+  border-radius: 8px;
+  background: oklch(var(--cl, var(--chip-l)) calc(var(--chip-c) * var(--k, 1)) var(--h, 250));
+  color: #fff;
+}

@@ -1,5 +1,11 @@
-import styles from './App.module.css';
+import { DetailsScreen } from '../screens/Details/DetailsScreen';
+import { HomeScreen } from '../screens/Home/HomeScreen';
+import { useBackButton } from '../telegram/useBackButton';
+import { useScreen } from './useScreen';
 
 export function App(): React.JSX.Element {
-  return <main className={styles.app}>Бюджет</main>;
+  const { screen, goHome, openDetails } = useScreen();
+  useBackButton(screen === 'home' ? null : goHome);
+  if (screen === 'home') return <HomeScreen onOpen={openDetails} />;
+  return <DetailsScreen onBack={goHome} />;
 }

@@ -80,6 +80,8 @@ export default defineConfig([
       '@typescript-eslint/no-magic-numbers': 'off',
     },
   },
+  // расширение глобальных типов (Window) возможно только через interface
+  { files: ['**/*.d.ts'], rules: { '@typescript-eslint/consistent-type-definitions': 'off' } },
   { files: ['*.config.{js,ts}'], rules: { '@typescript-eslint/no-magic-numbers': 'off' } },
   prettier,
 ]);

@@ -5,4 +5,5 @@ export type MonthSwiperProps = {
   selected: string;
   onSelect: (month: string) => void;
   page: (month: string) => ReactNode;
+  fullHeight?: boolean;
 };

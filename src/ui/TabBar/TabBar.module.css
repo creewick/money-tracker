@@ -68,7 +68,7 @@
 @media (orientation: landscape) and (min-width: 640px) {
   .bar {
     --tab-h: 38px;
-    --fold: 0.35s cubic-bezier(0.3, 0.7, 0.3, 1);
+    --fold: 0.55s cubic-bezier(0.34, 1.7, 0.5, 1);
 
     right: calc(var(--inset-right) + 16px);
     bottom: max(16px, var(--inset-bottom));
@@ -91,37 +91,39 @@
     white-space: nowrap;
     transition:
       max-width var(--fold),
-      height var(--fold),
+      height var(--fold-v, var(--fold)),
       padding var(--fold),
       opacity 0.2s;
   }
 
   .bar[data-folded='true'] {
-    --tab-h: 44px;
+    --tab-h: 54px;
+    --fold: 0.45s cubic-bezier(0.32, 1.25, 0.5, 1);
+    --fold-v: 0.55s cubic-bezier(0.34, 2, 0.5, 1);
 
     gap: 0;
   }
 
   .bar[data-folded='true'] .tab {
     max-width: var(--tab-h);
-    padding: 0 11px;
+    padding: 0 14.5px;
   }
 
   .bar[data-folded='true'] .tab svg {
-    width: 22px;
-    height: 22px;
+    width: 25px;
+    height: 25px;
   }
 
   .indicator {
     transition:
-      height var(--fold),
-      border-radius var(--fold);
+      height var(--fold-v, var(--fold)),
+      border-radius var(--fold-v, var(--fold));
   }
 
   .tab svg {
     transition:
-      width var(--fold),
-      height var(--fold);
+      width var(--fold-v, var(--fold)),
+      height var(--fold-v, var(--fold));
   }
 
   .tab > span {

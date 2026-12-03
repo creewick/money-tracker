@@ -1,0 +1,7 @@
+@media (orientation: landscape) and (min-width: 640px) {
+  .centered {
+    position: relative;
+    top: 50%;
+    translate: 0 calc(-50% + var(--screen-center-shift, 0px));
+  }
+}

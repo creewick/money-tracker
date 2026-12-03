@@ -15,8 +15,16 @@
 
 .page {
   flex: 0 0 100%;
+  min-width: 0;
   height: var(--fill-height, auto);
   padding: 0 14px;
   scroll-snap-align: start;
   scroll-snap-stop: always;
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .swiper[data-full-height='true'] {
+    height: calc(100% + var(--aside-content-top, 0px));
+    margin-top: calc(-1 * var(--aside-content-top, 0px));
+  }
 }

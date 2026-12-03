@@ -21,14 +21,25 @@
 
 .aside {
   --fill-height: 100%;
+  --aside-top: calc(var(--inset-top) + var(--title-accessory, 0px));
+  --aside-bottom: calc(var(--inset-bottom) + 16px);
+  --aside-padding-top: 18px;
+  --aside-content-top: calc(var(--aside-top) + var(--aside-padding-top));
+  --screen-center-shift: calc(var(--aside-bottom) / 2);
 
   position: fixed;
-  top: calc(var(--inset-top) + var(--title-accessory, 0px));
-  bottom: calc(var(--inset-bottom) + 16px);
+  z-index: 11;
+  top: 0;
+  bottom: var(--aside-bottom);
   left: var(--inset-left);
   display: flex;
   flex-direction: column;
   width: calc(50% - var(--inset-left));
-  padding: 18px 14px 0;
+  padding: var(--aside-content-top) 14px 0;
   overflow: hidden;
+  pointer-events: none;
+}
+
+.aside > * {
+  pointer-events: auto;
 }

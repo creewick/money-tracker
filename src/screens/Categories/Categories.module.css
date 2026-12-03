@@ -1,5 +1,8 @@
 .hero {
+  composes: centered from '../../ui/Page/screenCentered.module.css';
+
   position: relative;
+  container-type: inline-size;
   width: min(260px, 66vw);
   aspect-ratio: 1;
   margin: 8px auto 12px;
@@ -16,15 +19,11 @@
 
 .sum {
   font-family: ui-rounded, var(--font);
-  font-size: 34px;
+  font-size: min(34px, calc(70cqw / (var(--chars) * 0.62 + 1)));
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-}
-
-.sum[data-long='true'] {
-  font-size: 28px;
 }
 
 .sumUnit {
@@ -146,7 +145,7 @@
 @media (orientation: landscape) and (min-width: 640px) {
   .hero {
     width: auto;
-    height: min(260px, 100%);
+    height: min(260px, calc(100% - var(--aside-bottom, 0px)));
     margin: 0 auto;
   }
 }

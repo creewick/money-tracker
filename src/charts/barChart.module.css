@@ -1,4 +1,6 @@
 .chart {
+  position: relative;
+  overflow: hidden;
   height: var(--fill-height, 226px);
   -webkit-user-select: none;
   user-select: none;
@@ -6,6 +8,9 @@
 }
 
 .svg {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: block;
   overflow: visible;
 }

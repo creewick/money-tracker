@@ -1,0 +1,9 @@
+.chip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 2px;
+  color: oklch(var(--cl, var(--chip-l)) calc(var(--chip-c) * var(--k, 1)) var(--h, 250));
+}

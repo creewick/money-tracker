@@ -1,10 +1,10 @@
 import { Page } from '../../ui/Page/Page';
-import { Placeholder } from '../../ui/Placeholder/Placeholder';
+import { AccountsSection } from './AccountsSection';
 
 export function BrowseScreen(): React.JSX.Element {
   return (
     <Page title="Обзор">
-      <Placeholder text="Экран в разработке" />
+      <AccountsSection />
     </Page>
   );
 }

@@ -4,6 +4,17 @@
   gap: 10px;
 }
 
+.columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.columns > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .wrap {
   position: relative;
 }

@@ -70,9 +70,10 @@ export default defineConfig([
     rules: { ...sizeRules, ...cleanRules, ...typeRules },
   },
   {
-    files: ['**/*.test.{ts,tsx}'],
+    files: ['**/*.test.{ts,tsx}', '**/*.testing.{ts,tsx}'],
     rules: {
       'max-lines-per-function': 'off',
+      'max-lines': 'off',
       'max-nested-callbacks': 'off',
       '@typescript-eslint/no-magic-numbers': 'off',
     },

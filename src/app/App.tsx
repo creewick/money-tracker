@@ -1,14 +1,16 @@
-import { TabBar } from '../ui/TabBar/TabBar';
-import { TabScreen } from './TabScreen';
-import { TABS } from './tabs';
-import { useTab } from './useTab';
+import { Toast } from '../ui/Toast/Toast';
+import { AppTabBar } from './AppTabBar';
+import { CurrentScreen } from './CurrentScreen';
+import { NavigationContext } from './NavigationContext';
+import { useAppNavigation } from './useAppNavigation';
 
 export function App(): React.JSX.Element {
-  const { tab, selectTab } = useTab();
+  const navigation = useAppNavigation();
   return (
-    <>
-      <TabScreen tab={tab} />
-      <TabBar tabs={TABS} active={tab} onSelect={selectTab} />
-    </>
+    <NavigationContext value={navigation}>
+      <CurrentScreen />
+      <AppTabBar />
+      <Toast />
+    </NavigationContext>
   );
 }

@@ -25,4 +25,4 @@ dist-ssr
 TODO.md
 CLAUDE.md
 # Original artifact: contains personal data, kept locally only
-legacy/
+legacy/*

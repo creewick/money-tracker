@@ -14,16 +14,26 @@
   --blob-c: 0.17;
   --blob-o: 0.38;
   --glass: rgb(255 255 255 / 0.72);
+  --glass-solid: #f2f2f7;
+  --chip-l: 0.68;
+  --chip-c: 0.2;
+  --ink-l: 0.62;
+  --green: #34c759;
+  --red: #ff3b30;
   --rim-t: rgb(255 255 255 / 0.75);
   --rim-s: rgb(255 255 255 / 0.16);
   --rim-b: rgb(255 255 255 / 0.6);
   --tab-ind: var(--fill-2);
+  --sheet: rgb(244 244 248 / 0.8);
+  --sheet-edge: rgb(244 244 248 / 0.94);
+  --sheet-cell: rgb(255 255 255 / 0.75);
+  --sheet-btn: rgb(120 120 128 / 0.14);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: var(--tg-theme-secondary-bg-color, #000000);
+    --bg: #000000;
     --cell: var(--tg-theme-section-bg-color, #1c1c1e);
     --label: var(--tg-theme-text-color, #ffffff);
     --label-2: var(--tg-theme-hint-color, rgb(235 235 245 / 0.6));
@@ -36,16 +46,25 @@
     --blob-c: 0.2;
     --blob-o: 0.33;
     --glass: rgb(46 46 50 / 0.72);
+    --glass-solid: rgb(46 46 50);
+    --chip-l: 0.64;
+    --ink-l: 1;
+    --green: #30d158;
+    --red: #ff453a;
     --rim-t: rgb(255 255 255 / 0.28);
     --rim-s: rgb(255 255 255 / 0.05);
     --rim-b: rgb(255 255 255 / 0.17);
     --tab-ind: rgb(0 0 0 / 0.48);
+    --sheet: rgb(32 32 35 / 0.78);
+    --sheet-edge: rgb(32 32 35 / 0.94);
+    --sheet-cell: rgb(255 255 255 / 0.08);
+    --sheet-btn: rgb(255 255 255 / 0.12);
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: var(--tg-theme-secondary-bg-color, #000000);
+  --bg: #000000;
   --cell: var(--tg-theme-section-bg-color, #1c1c1e);
   --label: var(--tg-theme-text-color, #ffffff);
   --label-2: var(--tg-theme-hint-color, rgb(235 235 245 / 0.6));
@@ -58,9 +77,18 @@
   --blob-c: 0.2;
   --blob-o: 0.33;
   --glass: rgb(46 46 50 / 0.72);
+  --glass-solid: rgb(46 46 50);
+  --chip-l: 0.64;
+  --ink-l: 1;
+  --green: #30d158;
+  --red: #ff453a;
   --rim-t: rgb(255 255 255 / 0.28);
   --rim-s: rgb(255 255 255 / 0.05);
   --rim-b: rgb(255 255 255 / 0.17);
   --tab-ind: rgb(0 0 0 / 0.48);
+  --sheet: rgb(32 32 35 / 0.78);
+  --sheet-edge: rgb(32 32 35 / 0.94);
+  --sheet-cell: rgb(255 255 255 / 0.08);
+  --sheet-btn: rgb(255 255 255 / 0.12);
   color-scheme: dark;
 }

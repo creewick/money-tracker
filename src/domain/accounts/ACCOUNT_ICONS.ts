@@ -1,0 +1,18 @@
+export const ACCOUNT_ICONS = [
+  'wallet',
+  'piggy-bank',
+  'banknote',
+  'coins',
+  'hand-coins',
+  'landmark',
+  'briefcase',
+  'gem',
+  'shield-check',
+  'house',
+  'car',
+  'plane',
+  'gift',
+  'heart',
+  'graduation-cap',
+  'shopping-bag',
+] as const;

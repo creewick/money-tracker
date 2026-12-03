@@ -1,4 +1,3 @@
-import { applyChromeColors } from './applyChromeColors';
 import { disableSwipeToClose } from './disableSwipeToClose';
 import { enterFullscreen } from './enterFullscreen';
 import { getWebApp } from './getWebApp';
@@ -10,7 +9,6 @@ export function initTelegram(): void {
   app.ready();
   app.expand();
   syncColorScheme(app);
-  applyChromeColors(app);
   disableSwipeToClose(app);
   enterFullscreen(app);
 }

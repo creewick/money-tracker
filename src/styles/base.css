@@ -38,6 +38,8 @@ body {
   color: var(--label);
   font: 400 17px/1.29 var(--font);
   letter-spacing: -0.01em;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -6,7 +6,7 @@
   height: 36px;
   padding: 3px;
   border-radius: 18px;
-  background: var(--seg-bg);
+  background: var(--cell);
 }
 
 .indicator {

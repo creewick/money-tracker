@@ -1,0 +1,75 @@
+.bar {
+  composes: rim from '../../styles/glassRim.module.css';
+  --tab-w: 92px;
+  --tab-h: 54px;
+  --tab-gap: 2px;
+  --pad: 4px;
+
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: max(22px, calc(var(--inset-bottom) + 2px));
+  translate: -50% 0;
+  display: flex;
+  gap: var(--tab-gap);
+  padding: var(--pad);
+  border-radius: 32px;
+  background: var(--glass);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
+  touch-action: manipulation;
+}
+
+.indicator {
+  position: absolute;
+  top: var(--pad);
+  left: var(--pad);
+  width: var(--tab-w);
+  height: var(--tab-h);
+  border-radius: calc(var(--tab-h) / 2);
+  background: var(--tab-ind);
+  pointer-events: none;
+  transform: translateX(calc(var(--index) * (var(--tab-w) + var(--tab-gap))));
+  transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.3, 1.15);
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: var(--tab-w);
+  height: var(--tab-h);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--tab-h) / 2);
+  background: none;
+  color: var(--label);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+.tab[aria-current='page'] {
+  color: var(--accent);
+}
+
+.tab:active {
+  opacity: 0.6;
+}
+
+.tab svg {
+  width: 25px;
+  height: 25px;
+  fill: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition: none;
+  }
+}

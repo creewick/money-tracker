@@ -1,11 +1,14 @@
-import { DetailsScreen } from '../screens/Details/DetailsScreen';
-import { HomeScreen } from '../screens/Home/HomeScreen';
-import { useBackButton } from '../telegram/useBackButton';
-import { useScreen } from './useScreen';
+import { TabBar } from '../ui/TabBar/TabBar';
+import { TabScreen } from './TabScreen';
+import { TABS } from './tabs';
+import { useTab } from './useTab';
 
 export function App(): React.JSX.Element {
-  const { screen, goHome, openDetails } = useScreen();
-  useBackButton(screen === 'home' ? null : goHome);
-  if (screen === 'home') return <HomeScreen onOpen={openDetails} />;
-  return <DetailsScreen onBack={goHome} />;
+  const { tab, selectTab } = useTab();
+  return (
+    <>
+      <TabScreen tab={tab} />
+      <TabBar tabs={TABS} active={tab} onSelect={selectTab} />
+    </>
+  );
 }

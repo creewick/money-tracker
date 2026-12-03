@@ -1,0 +1,5 @@
+.text {
+  margin: 40px 16px;
+  text-align: center;
+  color: var(--label-2);
+}

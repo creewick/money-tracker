@@ -1,0 +1,23 @@
+.rim::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: var(--rim-opacity, 1);
+  background: linear-gradient(
+    180deg,
+    var(--rim-t) 0%,
+    var(--rim-s) 32%,
+    var(--rim-s) 68%,
+    var(--rim-b) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}

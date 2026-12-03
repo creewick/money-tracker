@@ -6,7 +6,6 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-// Размер и сложность: маленькие понятные блоки (см. CLAUDE.md)
 const sizeRules = {
   'max-lines-per-function': ['error', { max: 10, skipBlankLines: true, skipComments: true }],
   'max-lines': ['error', { max: 80, skipBlankLines: true, skipComments: true }],
@@ -17,7 +16,6 @@ const sizeRules = {
   complexity: ['error', 6],
 };
 
-// Чистота: явный, предсказуемый код без хитростей
 const cleanRules = {
   eqeqeq: ['error', 'always'],
   curly: ['error', 'multi-line'],
@@ -43,7 +41,6 @@ const cleanRules = {
   ],
 };
 
-// Типы: никаких any, утверждений и неявностей
 const typeRules = {
   '@typescript-eslint/no-explicit-any': 'error',
   '@typescript-eslint/no-non-null-assertion': 'error',
@@ -80,8 +77,13 @@ export default defineConfig([
       '@typescript-eslint/no-magic-numbers': 'off',
     },
   },
-  // расширение глобальных типов (Window) возможно только через interface
-  { files: ['**/*.d.ts'], rules: { '@typescript-eslint/consistent-type-definitions': 'off' } },
+  {
+    files: ['**/*.d.ts'],
+    rules: {
+      '@typescript-eslint/consistent-type-definitions': 'off',
+      '@typescript-eslint/consistent-indexed-object-style': 'off',
+    },
+  },
   { files: ['*.config.{js,ts}'], rules: { '@typescript-eslint/no-magic-numbers': 'off' } },
   prettier,
 ]);

@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--count), auto);
   height: 36px;
   padding: 3px;
   border-radius: 18px;
@@ -60,7 +60,6 @@
 
 .segmented[data-compact='true'] {
   display: inline-grid;
-  grid-template-columns: repeat(var(--count), auto);
   width: max-content;
   height: 32px;
 }

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
-import { listen } from '../listen';
 import { moveIndicator } from './moveIndicator';
+import { observeChildren } from './observeChildren';
 
 type BarRef = RefObject<HTMLElement | null>;
 type IndicatorRef = RefObject<HTMLSpanElement | null>;
@@ -11,12 +11,16 @@ export function useTabIndicator(active: string): { barRef: BarRef; indicatorRef:
   useLayoutEffect(() => {
     moveIndicator(barRef.current, indicatorRef.current, active !== '');
   }, [active]);
-  useEffect(() => followResize(barRef, indicatorRef), []);
+  useEffect(() => followResize(barRef.current, indicatorRef.current), []);
   return { barRef, indicatorRef };
 }
 
-function followResize(barRef: BarRef, indicatorRef: IndicatorRef): () => void {
-  return listen(window, 'resize', () => {
-    moveIndicator(barRef.current, indicatorRef.current, false);
+function followResize(
+  bar: HTMLElement | null,
+  indicator: HTMLElement | null,
+): (() => void) | undefined {
+  if (bar === null) return undefined;
+  return observeChildren(bar, () => {
+    moveIndicator(bar, indicator, false);
   });
 }

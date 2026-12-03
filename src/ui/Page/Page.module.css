@@ -24,7 +24,7 @@
 
   position: fixed;
   top: calc(var(--inset-top) + var(--title-accessory, 0px));
-  bottom: calc(var(--inset-bottom) + 84px);
+  bottom: calc(var(--inset-bottom) + 16px);
   left: var(--inset-left);
   display: flex;
   flex-direction: column;

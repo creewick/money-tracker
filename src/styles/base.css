@@ -40,3 +40,9 @@ body {
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
 }
+
+@media (orientation: landscape) and (min-width: 640px) {
+  :root {
+    --tabbar-clearance: 76px;
+  }
+}

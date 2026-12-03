@@ -1,0 +1,17 @@
+.surface {
+  composes: rim from './glassRim.module.css';
+  --rim-t: var(--glass-rim-edge);
+  --rim-s: var(--glass-rim-side);
+  --rim-b: var(--glass-rim-edge);
+
+  background: var(--glass-edges), var(--glass);
+  -webkit-backdrop-filter: saturate(180%) blur(8px);
+  backdrop-filter: saturate(180%) blur(8px);
+  box-shadow:
+    0 0 0 0.5px var(--glass-outline),
+    0 6px 24px rgb(0 0 0 / 0.12);
+}
+
+.surface::before {
+  padding: 1.5px;
+}

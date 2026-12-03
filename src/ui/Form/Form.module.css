@@ -85,3 +85,13 @@
   color: var(--label-2);
   white-space: nowrap;
 }
+
+.pickerLabel {
+  flex: none;
+}
+
+.picker {
+  flex: 1;
+  min-width: 0;
+  margin: -4px -16px -4px 0;
+}

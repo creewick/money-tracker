@@ -1,25 +1,17 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
-  gap: 4px;
-  padding: 10px;
-  border-radius: 14px;
-  background: var(--cell);
-}
-
 .option {
   display: grid;
   place-items: center;
-  height: 44px;
-  padding: 11px;
-  border: 0;
-  border-radius: 10px;
-  background: none;
+  width: 32px;
+  height: 32px;
+  padding: 6.5px;
+  border-radius: 8px;
   color: var(--label-2);
-  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
-.option[aria-pressed='true'] {
+.option[data-selected='true'] {
   background: oklch(var(--cl, var(--chip-l)) calc(var(--chip-c) * var(--k, 1)) var(--h));
   color: #fff;
 }

@@ -6,14 +6,38 @@
 }
 
 .center {
-  --value-size: 30px;
-
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+.sum {
+  font-family: ui-rounded, var(--font);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sumUnit {
+  margin-left: 4px;
+  color: var(--label-2);
+  font-size: 0.6em;
+  font-weight: 600;
+}
+
+.list {
+  composes: rim from '../../styles/glassRim.module.css';
+  --rim-opacity: 0.5;
+
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--cell) var(--gcard-a), transparent);
 }
 
 .table {

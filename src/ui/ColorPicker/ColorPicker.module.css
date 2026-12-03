@@ -1,26 +1,7 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
-  grid-auto-rows: 44px;
-  place-items: center;
-  gap: 4px;
-  padding: 10px;
-  border-radius: 14px;
-  background: var(--cell);
-}
-
 .swatch {
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 10px;
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   background: oklch(var(--cl, var(--chip-l)) calc(var(--chip-c) * var(--k, 1)) var(--h));
-  cursor: pointer;
-}
-
-.swatch[aria-pressed='true'] {
-  box-shadow:
-    0 0 0 3px var(--cell),
-    0 0 0 5px var(--label-3);
 }

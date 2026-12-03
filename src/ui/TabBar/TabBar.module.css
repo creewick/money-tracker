@@ -1,5 +1,5 @@
 .bar {
-  composes: rim from '../../styles/glassRim.module.css';
+  composes: surface from '../../styles/glassSurface.module.css';
   --tab-w: 92px;
   --tab-h: 54px;
   --tab-gap: 2px;
@@ -14,10 +14,6 @@
   gap: var(--tab-gap);
   padding: var(--pad);
   border-radius: 32px;
-  background: var(--glass);
-  -webkit-backdrop-filter: saturate(180%) blur(8px);
-  backdrop-filter: saturate(180%) blur(8px);
-  box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
   touch-action: manipulation;
 }
 

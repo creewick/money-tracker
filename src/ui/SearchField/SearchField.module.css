@@ -1,10 +1,11 @@
 .field {
   composes: rim from '../../styles/glassRim.module.css';
-  --rim-opacity: 0.5;
+  --rim-t: var(--glass-rim-edge);
+  --rim-s: var(--glass-rim-side);
+  --rim-b: var(--glass-rim-edge);
 
-  position: sticky;
-  z-index: 10;
-  top: 0;
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -14,8 +15,25 @@
   background: var(--glass);
   -webkit-backdrop-filter: saturate(180%) blur(8px);
   backdrop-filter: saturate(180%) blur(8px);
+  box-shadow:
+    0 0 0 0.5px var(--glass-outline),
+    0 6px 24px rgb(0 0 0 / 0.12);
   color: var(--label-2);
   font-size: 17px;
+}
+
+.field::before {
+  padding: 1.5px;
+}
+
+.field::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-edges);
+  pointer-events: none;
 }
 
 .icon {
@@ -92,4 +110,48 @@
   background: var(--fill-2);
   color: var(--label-2);
   cursor: pointer;
+}
+
+@supports (animation-timeline: scroll()) {
+  .field,
+  .field::before,
+  .field::after {
+    animation-timeline: --page-scroll;
+    animation-range: 0 24px;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+
+  .field {
+    animation-name: field-lift;
+  }
+
+  .field::before,
+  .field::after {
+    animation-name: field-edge-appear;
+  }
+
+  .field:is(:focus-within, [data-filled='true']),
+  .field:is(:focus-within, [data-filled='true'])::before,
+  .field:is(:focus-within, [data-filled='true'])::after {
+    animation-name: none;
+  }
+}
+
+@keyframes field-lift {
+  from {
+    background: var(--fill);
+    -webkit-backdrop-filter: saturate(100%) blur(0);
+    backdrop-filter: saturate(100%) blur(0);
+    box-shadow:
+      0 0 0 0.5px transparent,
+      0 6px 24px rgb(0 0 0 / 0);
+  }
+}
+
+@keyframes field-edge-appear {
+  from {
+    opacity: 0;
+  }
 }

@@ -1,10 +1,16 @@
-import { formatMoney } from '../../../domain/format/formatMoney';
+import { formatAmount } from '../../../domain/format/formatAmount';
 import type { MonthTotals } from '../../../domain/summary/MonthTotals';
 import type { ColumnItem } from '../../../ui/Columns/ColumnItem';
 
 export function totalsColumns({ income, expenses }: MonthTotals): ColumnItem[] {
   return [
-    { key: 'income', label: 'Доходы', value: formatMoney(income), dot: 'var(--green)' },
-    { key: 'expenses', label: 'Расходы', value: formatMoney(expenses), dot: 'var(--blue)' },
+    moneyColumn('income', 'Доходы', income, 'var(--green)'),
+    moneyColumn('expenses', 'Расходы', expenses, 'var(--blue)'),
   ];
+}
+
+type Column = [key: string, label: string, amount: number, dot: string];
+
+function moneyColumn(...[key, label, amount, dot]: Column): ColumnItem {
+  return { key, label, value: formatAmount(amount), unit: '₸', dot };
 }

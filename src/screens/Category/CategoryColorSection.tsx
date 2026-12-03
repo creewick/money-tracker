@@ -1,6 +1,6 @@
 import type { PaletteColorId } from '../../domain/palette/PaletteColorId';
 import { ColorPicker } from '../../ui/ColorPicker/ColorPicker';
-import { Section } from '../../ui/Section/Section';
+import { PickerField } from '../../ui/Form/PickerField';
 import type { CategorySectionProps } from './CategorySectionProps';
 
 export function CategoryColorSection({
@@ -11,5 +11,5 @@ export function CategoryColorSection({
     update({ color });
   };
   const picker = <ColorPicker selected={category.color} onSelect={onSelect} />;
-  return <Section title="Цвет">{picker}</Section>;
+  return <PickerField label="Цвет">{picker}</PickerField>;
 }

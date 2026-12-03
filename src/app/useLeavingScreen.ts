@@ -3,15 +3,21 @@ import { prefersLessMotion } from '../ui/prefersLessMotion';
 import type { Screen } from './Screen';
 
 type LeavingScreen = { leaving: Screen | null; clear: () => void };
+type Screens = readonly Screen[];
 
-export function useLeavingScreen(screen: Screen | null): LeavingScreen {
-  const [previous, setPrevious] = useState(screen);
+export function useLeavingScreen(screens: Screens): LeavingScreen {
+  const [previous, setPrevious] = useState(screens);
   const [leaving, setLeaving] = useState<Screen | null>(null);
-  if (screen !== previous) {
-    setPrevious(screen);
-    setLeaving(screen === null && !prefersLessMotion() ? previous : null);
+  if (screens !== previous) {
+    setPrevious(screens);
+    setLeaving(poppedScreen(previous, screens));
   }
   return { leaving, clear: clearer(setLeaving) };
+}
+
+function poppedScreen(previous: Screens, screens: Screens): Screen | null {
+  if (prefersLessMotion() || screens.length >= previous.length) return null;
+  return previous.at(-1) ?? null;
 }
 
 function clearer(set: (screen: Screen | null) => void): () => void {

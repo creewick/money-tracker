@@ -1,17 +1,15 @@
+import type { PaletteColorId } from '../../domain/palette/PaletteColorId';
 import { FilledIcon } from '../FilledIcon/FilledIcon';
 import type { IconName } from '../icons/IconName';
-import { withHaptic } from '../withHaptic';
-import type { IconPickerProps } from './IconPickerProps';
+import { paletteStyle } from '../paletteStyle';
 import styles from './IconPicker.module.css';
 
-type Props<T extends IconName> = { icon: T; picker: IconPickerProps<T> };
+type Props = { icon: IconName; color: PaletteColorId; selected: boolean };
 
-export function IconOption<T extends IconName>({ icon, picker }: Props<T>): React.JSX.Element {
-  const select = withHaptic(picker.onSelect, icon);
-  const state = { 'aria-label': icon, 'aria-pressed': icon === picker.selected, onClick: select };
+export function IconOption({ icon, color, selected }: Props): React.JSX.Element {
   return (
-    <button type="button" className={styles.option} {...state}>
+    <span className={styles.option} style={paletteStyle(color)} data-selected={selected}>
       <FilledIcon name={icon} />
-    </button>
+    </span>
   );
 }

@@ -1,23 +1,31 @@
 .bar {
-  --side-clearance: 96px;
-
   position: fixed;
   z-index: 10;
   top: 0;
   left: 0;
   right: 0;
-  height: var(--inset-top);
-  padding: var(--safe-top) var(--side-clearance) 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding-top: var(--safe-top);
 }
 
-.title {
+.titleRow {
+  --side-clearance: 96px;
+
+  display: block;
+  overflow: hidden;
+  height: var(--bar-height);
   margin: 0;
+  padding: 0 var(--side-clearance);
   font-size: 17px;
   font-weight: 600;
+  line-height: var(--bar-height);
+  text-align: center;
   white-space: nowrap;
-  overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.accessory {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--title-accessory-gap) calc(14px + var(--inset-right)) 0
+    calc(14px + var(--inset-left));
 }

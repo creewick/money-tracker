@@ -3,10 +3,11 @@ import type { Navigation } from './Navigation';
 import type { Route } from './Route';
 import { routeActions } from './routeActions';
 
-const START: Route = { tab: 'summary', screen: null };
+const START: Route = { tab: 'summary', screens: [] };
 
 export function useNavigationState(): Navigation {
   const [route, setRoute] = useState<Route>(START);
   const actions = useMemo(() => routeActions(setRoute), []);
-  return useMemo(() => ({ ...route, ...actions }), [route, actions]);
+  const screen = route.screens.at(-1) ?? null;
+  return useMemo(() => ({ ...route, screen, ...actions }), [route, screen, actions]);
 }

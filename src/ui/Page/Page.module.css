@@ -12,3 +12,9 @@
     max-width: 1120px;
   }
 }
+
+.withAccessory {
+  timeline-scope: --page-scroll;
+  --title-accessory-gap: 8px;
+  --title-accessory: calc(var(--title-accessory-gap) + 50px);
+}

@@ -53,3 +53,9 @@
 .column[data-dim='true'] .value {
   color: var(--label-2);
 }
+
+.unit {
+  margin-left: 4px;
+  color: var(--label-2);
+  font-weight: 600;
+}

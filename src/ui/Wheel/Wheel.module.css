@@ -1,0 +1,67 @@
+.wheel {
+  position: relative;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  gap: var(--wheel-gap);
+  padding: 6px calc(50% - var(--wheel-item) / 2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--wheel-item);
+  height: var(--wheel-item);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--label-2);
+  cursor: pointer;
+  scroll-snap-align: center;
+}
+
+.wheel::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--wheel-item) + 6px);
+  height: calc(var(--wheel-item) + 6px);
+  border: 2px solid var(--label-3);
+  border-radius: 12px;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: view()) {
+  .item {
+    animation: wheel-focus linear both;
+    animation-timeline: view(inline);
+  }
+}
+
+@keyframes wheel-focus {
+  0%,
+  100% {
+    opacity: 0.35;
+    scale: 0.72;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1;
+  }
+}

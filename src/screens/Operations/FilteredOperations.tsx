@@ -1,7 +1,7 @@
 import type { OperationFilter } from '../../domain/periods/OperationFilter';
 import type { OperationRecord } from '../../domain/search/OperationRecord';
 import { Placeholder } from '../../ui/Placeholder/Placeholder';
-import { PagedOperationList } from './PagedOperationList';
+import { EndlessOperationList } from '../../ui/OperationList/EndlessOperationList';
 
 const EMPTY_TEXT: Record<OperationFilter, string> = {
   all: 'Операций нет',
@@ -15,7 +15,7 @@ type Props = { records: readonly OperationRecord[]; filter: OperationFilter; tod
 export function FilteredOperations({ records, filter, today }: Props): React.JSX.Element {
   if (records.length === 0) return <Placeholder text={EMPTY_TEXT[filter]} />;
   return (
-    <PagedOperationList
+    <EndlessOperationList
       key={`${filter}:${String(records.length)}:${records[0]?.operation.key ?? ''}`}
       records={records}
       today={today}

@@ -1,0 +1,42 @@
+.icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+
+.balanceFill {
+  fill: color-mix(in srgb, var(--bal) 18%, transparent);
+}
+
+.balanceLine {
+  fill: none;
+  stroke: var(--bal);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.balanceDot {
+  fill: var(--bal);
+}
+
+.bar {
+  fill: var(--blue);
+}
+
+.day {
+  fill: var(--fill-2);
+}
+
+.day[data-flow='expense'] {
+  fill: var(--blue);
+}
+
+.day[data-flow='income'] {
+  fill: var(--green);
+}
+
+.arc {
+  fill: none;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+}

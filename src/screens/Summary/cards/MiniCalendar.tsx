@@ -8,8 +8,8 @@ import type { PlannedCardProps } from './PlannedCardProps';
 export function MiniCalendar({ input, month }: PlannedCardProps): React.JSX.Element {
   const flows = scheduleDays(monthSchedule(input, month));
   const { today } = input;
-  const rects = calendarCells(month).map((c) => (
-    <MiniCalendarDay key={c.date} {...c} today={today} flow={flows.get(c.date)} />
+  const rects = calendarCells(month).map((c, index) => (
+    <MiniCalendarDay key={c.date} {...c} index={index} today={today} flow={flows.get(c.date)} />
   ));
   return <MiniCalendarSvg month={month}>{rects}</MiniCalendarSvg>;
 }

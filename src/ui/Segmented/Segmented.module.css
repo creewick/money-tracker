@@ -65,7 +65,7 @@
 }
 
 .segmented[data-compact='true'] .button {
-  min-width: 48px;
+  min-width: 44px;
   padding: 0 10px;
   font-size: 13px;
 }

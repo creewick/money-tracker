@@ -119,3 +119,16 @@
   opacity: 0;
   cursor: pointer;
 }
+
+/* подсветка нажатия (WebKit, Telegram) повторяет скругление нажатого элемента, а не группы */
+.group > :first-child,
+.group > :first-child > :is(button, a, label) {
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.group > :last-child,
+.group > :last-child > :is(button, a, label) {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}

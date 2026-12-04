@@ -8,11 +8,13 @@ type Props = {
   column: number;
   flow: DayFlow | undefined;
   today: string;
+  index: number;
 };
 
-export function MiniCalendarDay({ date, row, column, flow, today }: Props): React.JSX.Element {
-  const { cell, step, radius } = MINI_CALENDAR;
-  const box = { x: column * step, y: row * step, width: cell, height: cell, rx: radius };
+export function MiniCalendarDay(props: Props): React.JSX.Element {
+  const { date, flow, today, index } = props;
+  const { cell, step, radius: rx } = MINI_CALENDAR;
+  const box = { x: props.column * step, y: props.row * step, width: cell, height: cell, rx };
   const state = { 'data-flow': flow, 'data-gone': date < today, 'data-today': date === today };
-  return <rect className={styles.day} {...box} {...state} />;
+  return <rect className={styles.day} style={{ '--i': index }} {...box} {...state} />;
 }

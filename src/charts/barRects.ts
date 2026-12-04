@@ -1,7 +1,7 @@
 import type { BarRect } from './BarRect';
 import { CHART_BOX } from './CHART_BOX';
 
-const GAP_SHARE = 0.35;
+const GAP_SHARE = 0.2;
 const MIN_HEIGHT = 3;
 
 export function barRects(values: readonly (number | null)[]): BarRect[] {

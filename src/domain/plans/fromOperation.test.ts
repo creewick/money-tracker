@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import type { OperationRecord } from '../search/OperationRecord';
 import { findSamePlan } from './findSamePlan';
 import { planFromOperation } from './planFromOperation';
-import { planOfOperation } from './planOfOperation';
+import { nextPlanDate } from './nextPlanDate';
+import { plansOfOperation } from './plansOfOperation';
 import { testPlan } from './plans.testing';
 
 const record: OperationRecord = {
@@ -32,12 +33,26 @@ describe('planFromOperation', () => {
   });
 });
 
-describe('planOfOperation', () => {
-  it('план того же продавца и того же направления', () => {
-    const plan = testPlan({ merchantKey: 'TEST SHOP' });
-    expect(planOfOperation([plan], record)).toBe(plan);
-    expect(planOfOperation([testPlan({ merchantKey: 'TEST SHOP', amount: 5 })], record)).toBeNull();
-    expect(planOfOperation([testPlan({ merchantKey: 'OTHER' })], record)).toBeNull();
+describe('plansOfOperation', () => {
+  it('все планы того же продавца и того же направления', () => {
+    const fifth = testPlan({ id: 'a', merchantKey: 'TEST SHOP' });
+    const twentieth = testPlan({ id: 'b', merchantKey: 'TEST SHOP' });
+    const others = [
+      testPlan({ merchantKey: 'TEST SHOP', amount: 5 }),
+      testPlan({ merchantKey: 'OTHER' }),
+    ];
+    expect(plansOfOperation([fifth, ...others, twentieth], record)).toEqual([fifth, twentieth]);
+  });
+});
+
+describe('nextPlanDate', () => {
+  it('ближайший платёж с сегодняшнего дня, у прошедшего разового — его дата', () => {
+    const monthly = testPlan({ date: '2026-01-20', repeat: 'month' });
+    expect(nextPlanDate(monthly, '2026-12-04')).toBe('2026-12-20');
+    expect(nextPlanDate(monthly, '2026-12-21')).toBe('2027-01-20');
+    expect(nextPlanDate(testPlan({ date: '2026-03-01', repeat: 'once' }), '2026-12-04')).toBe(
+      '2026-03-01',
+    );
   });
 });
 

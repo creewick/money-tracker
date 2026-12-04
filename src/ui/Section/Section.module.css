@@ -17,3 +17,18 @@
   font-weight: 700;
   letter-spacing: -0.02em;
 }
+
+.link {
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.link:active {
+  opacity: 0.5;
+}

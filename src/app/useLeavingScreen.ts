@@ -1,16 +1,17 @@
 import { useState } from 'react';
 import { prefersLessMotion } from '../ui/prefersLessMotion';
+import type { LeaveMotion } from './LeaveMotion';
 import type { Screen } from './Screen';
 
 type LeavingScreen = { leaving: Screen | null; clear: () => void };
 type Screens = readonly Screen[];
 
-export function useLeavingScreen(screens: Screens): LeavingScreen {
+export function useLeavingScreen(screens: Screens, leave: LeaveMotion): LeavingScreen {
   const [previous, setPrevious] = useState(screens);
   const [leaving, setLeaving] = useState<Screen | null>(null);
   if (screens !== previous) {
     setPrevious(screens);
-    setLeaving(poppedScreen(previous, screens));
+    setLeaving(leave === 'slide' ? poppedScreen(previous, screens) : null);
   }
   return { leaving, clear: clearer(setLeaving) };
 }

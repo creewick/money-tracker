@@ -1,12 +1,31 @@
 .layer {
+  --screen-shadow: -2px 0 12px rgb(0 0 0 / 0.07);
+  --screen-motion: cubic-bezier(0.2, 0.8, 0.2, 1);
+
   position: fixed;
   z-index: 15;
   inset: 0;
   background: var(--bg);
 }
 
-.layer[data-motion='enter'] {
-  animation: slide-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+.layer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 100%;
+  bottom: 0;
+  width: 100vw;
+  pointer-events: none;
+  background: rgb(0 0 0 / 0.22);
+}
+
+.layer[data-motion='enter'],
+.layer[data-motion='enter']::before {
+  animation: slide-in 0.4s var(--screen-motion);
+}
+
+.layer[data-motion='enter']::before {
+  animation-name: shade-in;
 }
 
 .layer[data-motion='leave'] {
@@ -14,22 +33,67 @@
   animation: slide-out 0.3s cubic-bezier(0.3, 0.7, 0, 1) forwards;
 }
 
+.layer[data-motion='leave']::before {
+  animation: shade-out 0.3s cubic-bezier(0.3, 0.7, 0, 1) forwards;
+}
+
+.layer[data-swipe] {
+  animation: none;
+  transform: translateX(var(--swipe-offset, 0px));
+  box-shadow: var(--screen-shadow);
+}
+
+.layer[data-swipe]::before {
+  animation: none;
+  opacity: var(--swipe-shade, 1);
+}
+
+.layer[data-swipe='settle'],
+.layer[data-swipe='dismiss'] {
+  pointer-events: none;
+  transition: transform var(--swipe-duration, 0.3s) var(--screen-motion);
+}
+
+.layer[data-swipe='settle']::before,
+.layer[data-swipe='dismiss']::before {
+  transition: opacity var(--swipe-duration, 0.3s) var(--screen-motion);
+}
+
+.layer[data-swipe='rest'] {
+  transform: none;
+  box-shadow: none;
+}
+
 @keyframes slide-in {
   from {
     transform: translateX(100%);
-    box-shadow: -12px 0 32px rgb(0 0 0 / 0.18);
+    box-shadow: var(--screen-shadow);
   }
 }
 
 @keyframes slide-out {
   to {
     transform: translateX(100%);
-    box-shadow: -12px 0 32px rgb(0 0 0 / 0.18);
+    box-shadow: var(--screen-shadow);
+  }
+}
+
+@keyframes shade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes shade-out {
+  to {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer {
+  .layer,
+  .layer::before {
     animation: none !important;
+    transition: none !important;
   }
 }

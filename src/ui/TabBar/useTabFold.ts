@@ -1,20 +1,26 @@
 import { useEffect, useState, type RefObject } from 'react';
-import { TWO_COLUMNS_QUERY } from '../TWO_COLUMNS_QUERY';
+import { FOLDED_TAB_BAR_QUERY } from './FOLDED_TAB_BAR_QUERY';
+import { useDelayedOn } from '../useDelayedOn';
 import { useMediaQuery } from '../useMediaQuery';
 import { closeOnOutsidePress } from './closeOnOutsidePress';
+import { TAB_FOLD_DELAY_MS } from './TAB_FOLD_DELAY_MS';
 import type { TabFold } from './TabFold';
 
 type BarRef = RefObject<HTMLElement | null>;
 
 export function useTabFold<T>(barRef: BarRef, onSelect: (id: T) => void): TabFold<T> {
   const [open, setOpen] = useState(false);
-  const folded = useMediaQuery(TWO_COLUMNS_QUERY) && !open;
+  const folded = useFoldable() && !open;
   useEffect(() => whileOpen(open, barRef.current, setOpen), [open, barRef]);
   const select = (id: T): void => {
     setOpen(folded);
     if (!folded) onSelect(id);
   };
   return { folded, onSelect: select };
+}
+
+function useFoldable(): boolean {
+  return useDelayedOn(useMediaQuery(FOLDED_TAB_BAR_QUERY), TAB_FOLD_DELAY_MS);
 }
 
 function whileOpen(

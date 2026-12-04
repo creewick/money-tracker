@@ -3,7 +3,7 @@ import type { Navigation } from './Navigation';
 import type { Route } from './Route';
 import { routeActions } from './routeActions';
 
-const START: Route = { tab: 'summary', screens: [] };
+const START: Route = { tab: 'summary', screens: [], leave: 'slide' };
 
 export function useNavigationState(): Navigation {
   const [route, setRoute] = useState<Route>(START);

@@ -1,6 +1,4 @@
 .hero {
-  composes: centered from '../../ui/Page/screenCentered.module.css';
-
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -8,10 +6,25 @@
 }
 
 .ring {
+  composes: centered from '../../ui/Page/screenCentered.module.css';
+
   position: relative;
   width: min(260px, 66vw);
   aspect-ratio: 1;
   margin: 8px auto 0;
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .hero {
+    height: calc(100% + var(--aside-content-top, 0px));
+    margin-top: calc(-1 * var(--aside-content-top, 0px));
+  }
+
+  .ring {
+    width: auto;
+    height: min(260px, calc(100% - var(--aside-bottom, 0px)));
+    margin: 0 auto;
+  }
 }
 
 .center {
@@ -43,8 +56,18 @@
   font-weight: 600;
 }
 
+.heading {
+  text-align: center;
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .heading {
+    text-align: left;
+  }
+}
+
 .title {
-  margin: 26px 18px 0;
+  margin: 0 18px;
   font-size: 26px;
   font-weight: 700;
   line-height: 1.15;

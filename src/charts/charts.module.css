@@ -169,3 +169,34 @@
     animation: none !important;
   }
 }
+
+.paydayTrack,
+.paydayArc {
+  fill: none;
+  stroke-width: 13;
+}
+
+.paydayTrack {
+  stroke: color-mix(in srgb, var(--orange) var(--gz-a), transparent);
+}
+
+.paydayArc {
+  stroke: var(--orange);
+  stroke-dasharray: var(--p) 100;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 60px 60px;
+  animation: payday-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes payday-draw {
+  from {
+    stroke-dasharray: 100 100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paydayArc {
+    animation: none;
+  }
+}

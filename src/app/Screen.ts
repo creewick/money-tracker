@@ -9,6 +9,7 @@ export type Screen =
   | { name: 'merchants' }
   | { name: 'operations' }
   | { name: 'operation'; accountId: string; operationKey: string }
+  | { name: 'payday' }
   | { name: 'plan'; planId: string }
   | { name: 'planned' }
   | { name: 'search'; chips: readonly SearchChip[] }

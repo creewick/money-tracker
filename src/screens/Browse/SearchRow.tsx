@@ -5,7 +5,7 @@ import styles from './Browse.module.css';
 
 export function SearchRow({ search }: { search: SearchSession }): React.JSX.Element {
   return (
-    <div className={styles.searchRow}>
+    <div className={styles.searchRow} data-tab-search>
       <SearchFieldFor search={search} />
       <ProfileButton />
     </div>

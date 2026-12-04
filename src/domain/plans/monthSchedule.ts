@@ -1,7 +1,6 @@
 import type { DateSpan } from '../analytics/DateSpan';
 import { lastDayOfMonth } from '../dates/lastDayOfMonth';
-import type { RecurringPayment } from '../forecast/RecurringPayment';
-import { recurringDue } from '../forecast/recurringDue';
+import { historyItems } from './historyItems';
 import { planOccurrences } from './planOccurrences';
 import type { ScheduledPlan } from './ScheduledPlan';
 import type { ScheduleInput } from './ScheduleInput';
@@ -23,15 +22,4 @@ function planItems(scheduled: ScheduledPlan, span: DateSpan): ScheduleItem[] {
     const payment = payments.get(date) ?? null;
     return { source: 'plan', date, amount, categoryId: plan.categoryId, plan, payment };
   });
-}
-
-function historyItems(payment: RecurringPayment, span: DateSpan, last: string): ScheduleItem[] {
-  const { merchantKey, name } = payment;
-  return recurringDue(payment, span, last).map((due) => ({
-    ...due,
-    source: 'history',
-    merchantKey,
-    name,
-    payment,
-  }));
 }

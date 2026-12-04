@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
-import { withoutBlankPlan } from '../../domain/plans/withoutBlankPlan';
-import { updatePlans } from '../../state/updatePlans';
+import { dropIfClosed } from './dropIfClosed';
+import { openPlanScreens } from './openPlanScreens';
 
 export function useDropBlankPlan(planId: string): void {
   useEffect(() => {
-    const drop = (): void => {
-      updatePlans((plans) => withoutBlankPlan(plans, planId));
+    openPlanScreens.set(planId, (openPlanScreens.get(planId) ?? 0) + 1);
+    return () => {
+      openPlanScreens.set(planId, (openPlanScreens.get(planId) ?? 1) - 1);
+      dropIfClosed(planId);
     };
-    return drop;
   }, [planId]);
 }

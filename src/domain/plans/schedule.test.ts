@@ -30,6 +30,8 @@ describe('monthSchedule', () => {
       ['plan', '2026-08-05', 500_000],
       ['history', '2026-08-20', -3_000],
     ]);
+    const history = august.find((i) => i.source === 'history');
+    expect(history?.source === 'history' && history.varies).toBe(false);
   });
 });
 

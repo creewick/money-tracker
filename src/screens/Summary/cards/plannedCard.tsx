@@ -8,7 +8,7 @@ import { PlannedValue } from './PlannedValue';
 import { scheduleInputFrom } from './scheduleInputFrom';
 import type { SummaryInput } from './SummaryInput';
 
-const LOOK = { title: 'Запланировано', hue: CARD_HUES.planned } as const;
+const LOOK = { title: 'Планы', hue: CARD_HUES.planned } as const;
 
 export function plannedCard(summary: SummaryInput): GlassCardProps | null {
   const input = scheduleInputFrom(summary);

@@ -1,1 +1,1 @@
-export const PLANNED_TITLE = 'Запланированные';
+export const PLANNED_TITLE = 'Планы';

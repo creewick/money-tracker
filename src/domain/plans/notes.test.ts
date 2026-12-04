@@ -46,6 +46,7 @@ describe('scheduleItemNote', () => {
       merchantKey: 'k',
       name: 'k',
       payment: recurringPayment([]),
+      varies: false,
     } as const;
     expect(plain(scheduleItemNote(history, moment))).toBe('20 июля · по истории');
     const once = { ...item('2026-07-20'), plan: testPlan({ repeat: 'once' }) };

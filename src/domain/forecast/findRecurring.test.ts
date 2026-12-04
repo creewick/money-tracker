@@ -82,10 +82,10 @@ describe('findRecurring', () => {
   });
 
   it('две подписки одного продавца в разные дни', () => {
-    const apple = { merchantKey: 'TEST APPLE' };
+    const media = { merchantKey: 'TEST MEDIA' };
     const ops = [
-      ...monthly(SIX_MONTHS, '06', { ...apple, amount: -1_490 }),
-      ...monthly(SIX_MONTHS, '10', { ...apple, amount: -2_990 }),
+      ...monthly(SIX_MONTHS, '06', { ...media, amount: -1_490 }),
+      ...monthly(SIX_MONTHS, '10', { ...media, amount: -2_990 }),
     ];
     expect(shapes(findRecurring(ops, window, SIX_MONTHS)).map((o) => o.day)).toEqual([6, 10]);
   });

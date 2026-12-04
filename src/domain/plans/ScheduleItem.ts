@@ -19,4 +19,5 @@ export type ScheduleItem =
       merchantKey: string;
       name: string;
       payment: RecurringPayment;
+      varies: boolean;
     };

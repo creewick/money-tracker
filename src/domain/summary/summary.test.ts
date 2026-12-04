@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Account } from '../accounts/Account';
 import type { CardMonth } from '../ledger/CardMonth';
 import type { StatementOperation } from '../statement/StatementOperation';
-import { balanceLine } from './balanceLine';
+import { balanceHistory } from '../balance/balanceHistory';
 import { budgetCardOperations } from './budgetCardOperations';
 import { depositMonthEnds } from './depositMonthEnds';
 import { lastStatementDate } from './lastStatementDate';
@@ -103,11 +103,9 @@ describe('summary', () => {
   });
 
   it('draws the month balance day by day, carrying a balance over days without one', () => {
-    expect(balanceLine(ledger, '2026-11-03')).toEqual([
-      { date: '2026-11-01', value: 2400 },
-      { date: '2026-11-02', value: 2600 },
-      { date: '2026-11-03', value: 7600 },
-    ]);
+    const history = balanceHistory(ledger, '2026-11-03');
+    const november = ['2026-11-01', '2026-11-02', '2026-11-03'].map((date) => history.get(date));
+    expect(november).toEqual([2400, 2600, 7600]);
   });
 
   it('gives the deposits at the end of each month, nothing before the first known balance', () => {

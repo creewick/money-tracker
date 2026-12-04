@@ -35,6 +35,10 @@
   --blue: #007aff;
   --gz-a: 24%;
   --bal: oklch(0.66 0.17 285);
+  --fc-a: color-mix(in srgb, var(--blue) 55%, var(--cell));
+  --fc-b: color-mix(in srgb, var(--blue) 22%, var(--cell));
+  --ic-a: color-mix(in srgb, var(--green) 60%, var(--cell));
+  --ic-b: color-mix(in srgb, var(--green) 25%, var(--cell));
   --red: #ff3b30;
   --rim-t: rgb(255 255 255 / 0.75);
   --rim-s: rgb(255 255 255 / 0.16);
@@ -77,6 +81,14 @@
     --blue: #0a84ff;
     --gz-a: 30%;
     --bal: oklch(0.72 0.17 285);
+    --fc-a: color-mix(in srgb, var(--blue) 85%, var(--cell));
+    --fc-b: color-mix(in srgb, var(--blue) 48%, var(--cell));
+    --ic-a: color-mix(in srgb, var(--green) 90%, var(--cell));
+    --ic-b: color-mix(in srgb, var(--green) 55%, var(--cell));
+    --fc-a: color-mix(in srgb, var(--blue) 85%, var(--cell));
+    --fc-b: color-mix(in srgb, var(--blue) 48%, var(--cell));
+    --ic-a: color-mix(in srgb, var(--green) 90%, var(--cell));
+    --ic-b: color-mix(in srgb, var(--green) 55%, var(--cell));
     --red: #ff453a;
     --rim-t: rgb(255 255 255 / 0.28);
     --rim-s: rgb(255 255 255 / 0.05);
@@ -119,6 +131,10 @@
   --blue: #0a84ff;
   --gz-a: 30%;
   --bal: oklch(0.72 0.17 285);
+  --fc-a: color-mix(in srgb, var(--blue) 85%, var(--cell));
+  --fc-b: color-mix(in srgb, var(--blue) 48%, var(--cell));
+  --ic-a: color-mix(in srgb, var(--green) 90%, var(--cell));
+  --ic-b: color-mix(in srgb, var(--green) 55%, var(--cell));
   --red: #ff453a;
   --rim-t: rgb(255 255 255 / 0.28);
   --rim-s: rgb(255 255 255 / 0.05);

@@ -1,16 +1,21 @@
 import { AccountScreen } from '../screens/Account/AccountScreen';
+import { BalanceScreen } from '../screens/Balance/BalanceScreen';
 import { CategoriesScreen } from '../screens/Categories/CategoriesScreen';
 import { CategoryScreen } from '../screens/Category/CategoryScreen';
 import { MerchantsScreen } from '../screens/Merchants/MerchantsScreen';
 import { OperationScreen } from '../screens/Operation/OperationScreen';
 import { OperationsScreen } from '../screens/Operations/OperationsScreen';
+import { PlanScreen } from '../screens/Plan/PlanScreen';
+import { PlannedScreen } from '../screens/Planned/PlannedScreen';
 import { SearchScreen } from '../screens/Search/SearchScreen';
 import type { Screen } from './Screen';
 
 const SIMPLE_SCREENS = {
+  balance: BalanceScreen,
   categories: CategoriesScreen,
   merchants: MerchantsScreen,
   operations: OperationsScreen,
+  planned: PlannedScreen,
 } as const;
 
 export function ScreenView({ screen }: { screen: Screen }): React.JSX.Element {
@@ -18,6 +23,7 @@ export function ScreenView({ screen }: { screen: Screen }): React.JSX.Element {
   if (screen.name === 'search') return <SearchScreen chips={screen.chips} />;
   if (screen.name === 'account') return <AccountScreen accountId={screen.accountId} />;
   if (screen.name === 'operation') return <OperationScreen {...screen} />;
+  if (screen.name === 'plan') return <PlanScreen planId={screen.planId} />;
   const Simple = SIMPLE_SCREENS[screen.name];
   return <Simple />;
 }

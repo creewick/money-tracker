@@ -13,6 +13,29 @@
   stroke-linecap: round;
 }
 
+.line[data-forecast='true'] {
+  stroke-width: 2;
+  stroke-dasharray: 2.5 5;
+}
+
+.area {
+  stroke: none;
+}
+
+.area[data-forecast='true'] {
+  opacity: 0.5;
+}
+
+.fillTop {
+  stop-color: var(--bal);
+  stop-opacity: 0.34;
+}
+
+.fillBottom {
+  stop-color: var(--bal);
+  stop-opacity: 0;
+}
+
 .dot {
   fill: var(--bal);
 }
@@ -78,10 +101,12 @@
   animation: wipe 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
-.chart[data-motion='wipe'] .dot {
+.chart[data-motion='wipe'] .dot,
+.chart[data-motion='wipe'] .cut {
   transform-box: fill-box;
   transform-origin: center;
-  animation: pop 0.5s cubic-bezier(0.34, 1.8, 0.64, 1) 0.75s backwards;
+  animation: pop 0.5s cubic-bezier(0.34, 1.8, 0.64, 1) backwards;
+  animation-delay: max(0s, calc(var(--dot-at, 0.92) * 0.9s - 0.08s));
 }
 
 .bar {

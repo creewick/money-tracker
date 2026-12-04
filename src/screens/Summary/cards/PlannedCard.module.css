@@ -1,0 +1,48 @@
+.calendar {
+  display: block;
+  width: 105px;
+  height: auto;
+  overflow: visible;
+}
+
+.day {
+  fill: var(--fill-2);
+}
+
+.day[data-flow='expense'] {
+  fill: var(--blue);
+}
+
+.day[data-flow='income'] {
+  fill: var(--green);
+}
+
+.day[data-gone='true'] {
+  opacity: 0.4;
+}
+
+.day[data-today='true'] {
+  stroke: var(--blue);
+  stroke-width: 1.6;
+}
+
+.next {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.amount {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount[data-tone='income'] {
+  color: var(--pos);
+}

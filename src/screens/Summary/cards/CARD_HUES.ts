@@ -4,4 +4,5 @@ export const CARD_HUES = {
   surplus: 145,
   deficit: 255,
   savings: 150,
+  planned: 250,
 } as const;

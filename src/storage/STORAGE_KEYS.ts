@@ -4,6 +4,7 @@ export const STORAGE_KEYS = {
   accounts: 'accounts',
   categories: 'categories',
   overrides: 'overrides',
+  plans: 'plans',
   cardMonthPrefix,
   cardMonth: (accountId: string, month: string): string =>
     `${cardMonthPrefix(accountId)}${month.replace('-', '_')}`,

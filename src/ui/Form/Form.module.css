@@ -95,3 +95,27 @@
   min-width: 0;
   margin: -4px -16px -4px 0;
 }
+
+.select {
+  composes: input;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  appearance: none;
+  text-align-last: right;
+}
+
+.caption {
+  margin: -16px 16px 0;
+  color: var(--label-2);
+  font-size: 13px;
+}
+
+.dateInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}

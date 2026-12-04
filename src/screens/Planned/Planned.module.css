@@ -1,0 +1,183 @@
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  padding: 3px 18px;
+}
+
+.weekday {
+  padding-bottom: 2px;
+  color: var(--label-3);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fill-2);
+  color: var(--label-2);
+  font-family: ui-rounded, var(--font);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.day[data-flow='expense'] {
+  background: var(--blue);
+  color: #fff;
+}
+
+.day[data-flow='income'] {
+  background: var(--green);
+  color: #fff;
+}
+
+.day[data-gone='true'] {
+  opacity: 0.4;
+}
+
+.day[data-today='true'] {
+  box-shadow: inset 0 0 0 2.5px var(--blue);
+  color: var(--blue);
+}
+
+.day[data-today='true'][data-flow] {
+  box-shadow:
+    inset 0 0 0 2.5px var(--blue),
+    inset 0 0 0 4.5px var(--bg);
+  color: #fff;
+}
+
+.day[data-selected='true'] {
+  box-shadow: 0 0 0 2.5px var(--label);
+  opacity: 1;
+}
+
+.day[data-today='true'][data-selected='true'] {
+  box-shadow:
+    inset 0 0 0 2.5px var(--blue),
+    0 0 0 2.5px var(--label);
+}
+
+.day[data-today='true'][data-flow][data-selected='true'] {
+  box-shadow:
+    inset 0 0 0 2.5px var(--blue),
+    inset 0 0 0 4.5px var(--bg),
+    0 0 0 2.5px var(--label);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px 8px 18px;
+}
+
+.monthSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.headTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.sums {
+  color: var(--label-2);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sums [data-tone='income'] {
+  color: var(--pos);
+}
+
+.group {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--cell);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 12px;
+}
+
+.row + .row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 60px;
+  border-top: 0.5px solid var(--sep);
+}
+
+.rowButton {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  height: 60px;
+  padding: 0 4px 0 16px;
+  border: 0;
+  background: none;
+  color: var(--label);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rowButton:active {
+  background: var(--fill-2);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.name,
+.note {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.name {
+  font-size: 17px;
+}
+
+.note {
+  color: var(--label-2);
+  font-size: 14px;
+}
+
+.amount {
+  font-size: 17px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount[data-tone='income'] {
+  color: var(--pos);
+}

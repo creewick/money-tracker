@@ -3,10 +3,12 @@ import { balanceCard } from './balanceCard';
 import { categoriesCard } from './categoriesCard';
 import { incomeExpenseCard } from './incomeExpenseCard';
 import { operationsCard } from './operationsCard';
+import { plannedCard } from './plannedCard';
 import { savingsCard } from './savingsCard';
 import type { SummaryInput } from './SummaryInput';
 
 export function summaryCards(input: SummaryInput): GlassCardProps[] {
-  const cards = [balanceCard(input.ledger), operationsCard(input), incomeExpenseCard(input)];
-  return [...cards, categoriesCard(input), savingsCard(input)].filter((card) => card !== null);
+  const cards = [balanceCard(input), operationsCard(input), incomeExpenseCard(input)];
+  const more = [plannedCard(input), categoriesCard(input), savingsCard(input)];
+  return [...cards, ...more].filter((card) => card !== null);
 }

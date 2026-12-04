@@ -1,13 +1,15 @@
 import { useEffect } from 'react';
 import { loadAppState } from '../state/loadAppState';
+import { lockState } from '../state/lock/lockState';
+import { useValueStore } from '../state/useValueStore';
 import { installGlassPress } from '../ui/glassPress/installGlassPress';
 import { useBackButton } from '../telegram/useBackButton';
 import type { Navigation } from './Navigation';
+import { useOnFirstOpen } from './useOnFirstOpen';
 
 export function useAppLifecycle(navigation: Navigation): void {
-  useBackButton(navigation.screen === null ? null : navigation.back);
-  useEffect(() => {
-    void loadAppState();
-  }, []);
+  const open = useValueStore(lockState) === 'open';
+  useBackButton(navigation.screen === null || !open ? null : navigation.back);
+  useOnFirstOpen(open, loadAppState);
   useEffect(installGlassPress, []);
 }

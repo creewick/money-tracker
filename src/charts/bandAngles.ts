@@ -9,5 +9,5 @@ export function bandAngles(start: number, length: number): Band {
   const span = (length / PERCENT) * 2 * Math.PI;
   const fits = Math.min((DONUT_RING.inner * span) / 2, (DONUT_RING.outer * span) / 2) - MARGIN;
   const corner = Math.max(0, Math.min(DONUT_RING.corner, fits));
-  return { from, to: from + span, corner, large: span > Math.PI ? 1 : 0 };
+  return { from, to: from + span, corner };
 }

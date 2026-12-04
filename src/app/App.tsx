@@ -1,4 +1,4 @@
-import { Toast } from '../ui/Toast/Toast';
+import { AppOverlays } from './AppOverlays';
 import { AppTabBar } from './AppTabBar';
 import { CurrentScreen } from './CurrentScreen';
 import { NavigationContext } from './NavigationContext';
@@ -10,7 +10,7 @@ export function App(): React.JSX.Element {
     <NavigationContext value={navigation}>
       <CurrentScreen />
       <AppTabBar />
-      <Toast />
+      <AppOverlays />
     </NavigationContext>
   );
 }

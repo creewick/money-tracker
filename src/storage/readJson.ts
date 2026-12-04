@@ -7,8 +7,8 @@ export async function readJson<T extends z.ZodType>(
   key: string,
   schema: T,
 ): Promise<z.output<T> | null> {
-  const text = await readChunked(store, key);
-  if (text === null) return null;
-  const json: unknown = JSON.parse(text);
-  return schema.parse(json);
+  const stored = await readChunked(store, key);
+  if (stored === null) return null;
+  const text = store.cipher === undefined ? stored : await store.cipher.open(key, stored);
+  return schema.parse(JSON.parse(text));
 }

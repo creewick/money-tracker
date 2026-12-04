@@ -14,9 +14,15 @@ function arc(radius: number, flags: string, to: string): string {
   return `A ${String(radius)} ${String(radius)} 0 ${flags} ${to}`;
 }
 
-function outerEdge({ from, to, corner, large }: Band): string {
+function largeArcFlag({ from, to, corner }: Band, radius: number): string {
+  return to - from - (2 * corner) / radius > Math.PI ? '1' : '0';
+}
+
+function outerEdge(band: Band): string {
+  const { from, to, corner } = band;
+  const end = ringPoint(outer, to - corner / outer);
   const begin = ringPoint(outer, from + corner / outer);
-  return `M ${begin} ${arc(outer, `${String(large)} 1`, ringPoint(outer, to - corner / outer))}`;
+  return `M ${begin} ${arc(outer, `${largeArcFlag(band, outer)} 1`, end)}`;
 }
 
 function endCorners({ to, corner }: Band): string {
@@ -25,8 +31,9 @@ function endCorners({ to, corner }: Band): string {
   return `${round} ${across} ${arc(corner, '0 1', ringPoint(inner, to - corner / inner))}`;
 }
 
-function innerEdge({ from, corner, large }: Band): string {
-  return arc(inner, `${String(large)} 0`, ringPoint(inner, from + corner / inner));
+function innerEdge(band: Band): string {
+  const end = ringPoint(inner, band.from + band.corner / inner);
+  return arc(inner, `${largeArcFlag(band, inner)} 0`, end);
 }
 
 function startCorners({ from, corner }: Band): string {

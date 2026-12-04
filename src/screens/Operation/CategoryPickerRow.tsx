@@ -1,6 +1,6 @@
 import type { OperationRecord } from '../../domain/search/OperationRecord';
 import { useCategoryOf } from '../../state/useCategoryOf';
-import { PickerField } from '../../ui/Form/PickerField';
+import { StackedPickerField } from '../../ui/Form/StackedPickerField';
 import { CategoryWheel } from './CategoryWheel';
 
 type Props = { record: OperationRecord; forMerchant: boolean };
@@ -8,8 +8,8 @@ type Props = { record: OperationRecord; forMerchant: boolean };
 export function CategoryPickerRow({ record, forMerchant }: Props): React.JSX.Element {
   const { name } = useCategoryOf(record.categoryId);
   return (
-    <PickerField label={name}>
+    <StackedPickerField label={name}>
       {<CategoryWheel record={record} forMerchant={forMerchant} />}
-    </PickerField>
+    </StackedPickerField>
   );
 }

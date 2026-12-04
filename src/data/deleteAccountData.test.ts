@@ -20,11 +20,11 @@ describe('deleteAccountData', () => {
     await deleteAccountData(store, 'a1');
     expect((await store.keys()).sort()).toEqual([
       'accounts',
-      'accounts_0',
+      'accounts_a0',
       'card_a12_2026_11',
-      'card_a12_2026_11_0',
+      'card_a12_2026_11_a0',
       'deposit_a12',
-      'deposit_a12_0',
+      'deposit_a12_a0',
     ]);
   });
 });

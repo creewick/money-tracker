@@ -33,8 +33,8 @@ describe('cipher in storage', () => {
 
   it('stores sealed text and reads the value back', async () => {
     await writeJson(sealedStore, 'plans', { name: 'TEST SHOP' });
-    const raw = await plainStore.get(['plans_0']);
-    expect(raw.plans_0?.startsWith(PREFIX)).toBe(true);
+    const raw = await plainStore.get(['plans_a0']);
+    expect(raw.plans_a0?.startsWith(PREFIX)).toBe(true);
     expect(await readJson(sealedStore, 'plans', schema)).toEqual({ name: 'TEST SHOP' });
   });
 

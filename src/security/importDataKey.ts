@@ -4,6 +4,6 @@ import { subtleCrypto } from './subtleCrypto';
 
 const USAGES: KeyUsage[] = ['encrypt', 'decrypt'];
 
-export function importDataKey(text: string): Promise<CryptoKey> {
+export async function importDataKey(text: string): Promise<CryptoKey> {
   return subtleCrypto().importKey('raw', fromBase64(text), ENCRYPTION.cipher, true, USAGES);
 }

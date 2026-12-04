@@ -1,14 +1,20 @@
 import type { z } from 'zod';
+import { firstReadablePrefix } from './firstReadablePrefix';
 import type { KeyValueStore } from './KeyValueStore';
-import { readChunked } from './readChunked';
+import { readParts } from './readParts';
 
 export async function readJson<T extends z.ZodType>(
   store: KeyValueStore,
   key: string,
   schema: T,
 ): Promise<z.output<T> | null> {
-  const stored = await readChunked(store, key);
-  if (stored === null) return null;
-  const text = store.cipher === undefined ? stored : await store.cipher.open(key, stored);
-  return schema.parse(JSON.parse(text));
+  const parts = await readParts(store, key);
+  return parts === null ? null : firstReadablePrefix(parts, jsonReader(store, key, schema));
+}
+
+function jsonReader<T extends z.ZodType>(store: KeyValueStore, key: string, schema: T) {
+  return async (stored: string): Promise<z.output<T>> => {
+    const text = store.cipher === undefined ? stored : await store.cipher.open(key, stored);
+    return schema.parse(JSON.parse(text));
+  };
 }

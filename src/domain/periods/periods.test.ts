@@ -57,6 +57,11 @@ describe('chart periods', () => {
     ).toEqual([100, 50]);
   });
 
+  it('keeps a bar at zero when refunds outweigh the spending', () => {
+    const byDay = new Map([['2026-12-01', -100]]);
+    expect(bucketTotals([{ from: '2026-12-01', to: '2026-12-02' }], byDay)).toEqual([0]);
+  });
+
   it('names periods and bars as the header and the tip show them', () => {
     expect(formatPeriod({ from: '2026-11-30', to: '2026-12-06' }, 'week')).toBe(
       `30 ноября – 6 декабря 2026`,

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Account } from '../accounts/Account';
+import { effectiveCategories } from '../categories/effectiveCategories';
+import { EMPTY_CATEGORY_SETTINGS } from '../categories/EMPTY_CATEGORY_SETTINGS';
 import type { CardMonth } from '../ledger/CardMonth';
 import type { StatementOperation } from '../statement/StatementOperation';
 import { balanceHistory } from '../balance/balanceHistory';
@@ -82,16 +84,34 @@ const ledger: Ledger = {
   ]),
 };
 
+const categories = effectiveCategories(EMPTY_CATEGORY_SETTINGS);
+const refund = op('2026-11-02', 120);
+
 describe('summary', () => {
   const operations = budgetCardOperations(ledger);
 
   it('counts income and expenses without transfers between own accounts', () => {
-    expect(sumMonthTotals(operations, '2026-11')).toEqual({ income: 5000, expenses: 300 });
+    expect(sumMonthTotals(operations, categories, '2026-11')).toEqual({
+      income: 5000,
+      expenses: 300,
+    });
+  });
+
+  it('takes a refund off the expenses instead of counting it as income', () => {
+    expect(sumMonthTotals([...operations, refund], categories, '2026-11')).toEqual({
+      income: 5000,
+      expenses: 180,
+    });
   });
 
   it('adds up what was spent on a day', () => {
-    expect(spendingOn(operations, '2026-11-02')).toBe(300);
-    expect(spendingOn(operations, '2026-11-03')).toBe(0);
+    expect(spendingOn(operations, categories, '2026-11-02')).toBe(300);
+    expect(spendingOn(operations, categories, '2026-11-03')).toBe(0);
+  });
+
+  it('takes refunds off the day spending, but not below zero', () => {
+    expect(spendingOn([...operations, refund], categories, '2026-11-02')).toBe(180);
+    expect(spendingOn([op('2026-11-04', 50)], categories, '2026-11-04')).toBe(0);
   });
 
   it('finds the last day the statements cover', () => {

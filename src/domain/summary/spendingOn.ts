@@ -1,8 +1,13 @@
+import type { Category } from '../categories/Category';
+import { spentAmount } from '../categories/spentAmount';
 import { roundMoney } from '../money/roundMoney';
 import type { StatementOperation } from '../statement/StatementOperation';
-import { isOwnTransfer } from './isOwnTransfer';
 
-export function spendingOn(operations: readonly StatementOperation[], date: string): number {
-  const spent = operations.filter((o) => o.date === date && o.amount < 0 && !isOwnTransfer(o));
-  return roundMoney(spent.reduce((sum, o) => sum - o.amount, 0));
+export function spendingOn(
+  operations: readonly StatementOperation[],
+  categories: readonly Category[],
+  date: string,
+): number {
+  const onDate = operations.filter((o) => o.date === date);
+  return Math.max(0, roundMoney(onDate.reduce((sum, o) => sum + spentAmount(o, categories), 0)));
 }

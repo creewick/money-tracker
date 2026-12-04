@@ -48,4 +48,19 @@ describe('sumCategoryExpenses', () => {
       { categoryId: 'none', amount: 450 },
     ]);
   });
+
+  it('takes refunds off their category and drops a category the refunds cover', () => {
+    const categories = effectiveCategories(EMPTY_CATEGORY_SETTINGS);
+    const refunds = [op(150, 'TEST COFFEE'), op(600, 'WOLT.COM')];
+    expect(
+      sumCategoryExpenses({
+        operations: [...operations, ...refunds],
+        categories,
+        month: '2026-06',
+      }),
+    ).toEqual([
+      { categoryId: 'cafe', amount: 250 },
+      { categoryId: 'none', amount: 50 },
+    ]);
+  });
 });

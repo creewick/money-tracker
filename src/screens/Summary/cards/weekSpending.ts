@@ -3,7 +3,7 @@ import { budgetCardOperations } from '../../../domain/summary/budgetCardOperatio
 import { spendingOn } from '../../../domain/summary/spendingOn';
 import type { SummaryInput } from './SummaryInput';
 
-export function weekSpending({ ledger, today }: SummaryInput): number[] {
+export function weekSpending({ ledger, categories, today }: SummaryInput): number[] {
   const operations = budgetCardOperations(ledger);
-  return weekDates(today).map((date) => spendingOn(operations, date));
+  return weekDates(today).map((date) => spendingOn(operations, categories, date));
 }

@@ -59,12 +59,13 @@
 }
 
 .segmented[data-compact='true'] {
-  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
-  width: 100%;
+  display: inline-grid;
+  width: max-content;
   height: 32px;
 }
 
 .segmented[data-compact='true'] .button {
+  min-width: 48px;
   padding: 0 10px;
   font-size: 13px;
 }

@@ -1,10 +1,11 @@
-import type { DatedValue } from '../../../dates/DatedValue';
-import type { DepositRow } from './DepositRow';
+import type { DatedValue } from '../dates/DatedValue';
+
+type BalanceAfter = { date: string; balanceAfter: number };
 
 export function endOfDayBalances(
   from: string,
   opening: number,
-  rows: readonly DepositRow[],
+  rows: readonly BalanceAfter[],
 ): DatedValue[] {
   const byDay = new Map<string, number>([[from, opening]]);
   rows.forEach((row) => byDay.set(row.date, row.balanceAfter));

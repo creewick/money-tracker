@@ -3,7 +3,7 @@ import type { CardStatement } from '../../CardStatement';
 import type { TextLine } from '../../TextLine';
 import { closingBalance } from './closingBalance';
 import { findTengeAccount } from './findTengeAccount';
-import { parseFreedomPeriod } from './parseFreedomPeriod';
+import { parseFreedomPeriod } from '../parseFreedomPeriod';
 import { readFreedomOperations } from './readFreedomOperations';
 
 export function parseFreedomCard(lines: readonly TextLine[]): CardStatement {

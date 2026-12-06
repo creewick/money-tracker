@@ -1,8 +1,8 @@
 import type { DepositRow } from './DepositRow';
 import type { DepositStatement } from '../../DepositStatement';
-import { endOfDayBalances } from './endOfDayBalances';
+import { endOfDayBalances } from '../../endOfDayBalances';
 import { findFirst } from '../../findFirst';
-import { interestByDay } from './interestByDay';
+import { sumByDay } from '../../sumByDay';
 import { depositBounds } from './depositBounds';
 import { parseDepositRows } from './parseDepositRows';
 import { parsePeriod } from '../parsePeriod';
@@ -30,5 +30,6 @@ function depositHistory(
   opening: number,
   rows: readonly DepositRow[],
 ): Pick<DepositStatement, 'balances' | 'interest'> {
-  return { balances: endOfDayBalances(from, opening, rows), interest: interestByDay(rows) };
+  const interest = rows.filter((row) => KASPI_DEPOSIT_PATTERNS.interest.test(row.operation));
+  return { balances: endOfDayBalances(from, opening, rows), interest: sumByDay(interest) };
 }

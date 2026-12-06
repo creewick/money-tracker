@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { classifyFreedomOperation } from './classifyFreedomOperation';
 import { parseFreedomAmount } from './parseFreedomAmount';
-import { parseLongDate } from './parseLongDate';
+import { parseLongDate } from '../parseLongDate';
 import { rowBoundary } from './rowBoundary';
 import { rowIndexOf } from './rowIndexOf';
 

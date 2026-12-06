@@ -42,7 +42,7 @@ export const operations = [
 ];
 
 export const ledger: Ledger = {
-  accounts: [deposit('dep-a', 'Копилка'), deposit('dep-b', 'Подушка')],
+  accounts: [deposit('dep-a', 'Отпуск'), deposit('dep-b', 'Подушка')],
   cardMonths: new Map([['card', new Map([['2026-10', cardMonth(operations)]])]]),
   deposits: new Map([
     [

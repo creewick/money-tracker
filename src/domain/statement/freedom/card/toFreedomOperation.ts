@@ -3,7 +3,7 @@ import { classifyFreedomOperation } from './classifyFreedomOperation';
 import { FREEDOM_CARD_PATTERNS } from './FREEDOM_CARD_PATTERNS';
 import type { FreedomRow } from './FreedomRow';
 import { parseFreedomAmount } from './parseFreedomAmount';
-import { parseLongDate } from './parseLongDate';
+import { parseLongDate } from '../parseLongDate';
 import { TENGE } from './TENGE';
 
 export function toFreedomOperation(row: FreedomRow): UnkeyedOperation[] {

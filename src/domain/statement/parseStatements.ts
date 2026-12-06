@@ -14,5 +14,4 @@ export function parseStatements(items: readonly TextItem[]): readonly Statement[
   return statements;
 }
 
-const UNKNOWN_DOCUMENT =
-  'Не узнал выписку: поддерживаются Kaspi Gold, депозиты Kaspi и карты Фридом Банка';
+const UNKNOWN_DOCUMENT = 'Не узнал выписку: поддерживаются карты и депозиты Kaspi и Фридом Банка';

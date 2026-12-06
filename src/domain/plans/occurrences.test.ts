@@ -72,6 +72,14 @@ describe('planOccurrences', () => {
     ]);
   });
 
+  it('выходной — платить позже, в том числе в следующем месяце', () => {
+    const plan = testPlan({ date: '2026-02-28', earlierOnDayOff: true, laterOnDayOff: true });
+    expect(planOccurrences(plan, { from: '2026-03-01', to: '2026-03-31' })).toEqual([
+      '2026-03-02',
+      '2026-03-30',
+    ]);
+  });
+
   it('платёж, сдвинутый в прошлый месяц, попадает в него', () => {
     const plan = testPlan({ date: '2026-03-01', earlierOnDayOff: true });
     expect(planOccurrences(plan, { from: '2026-02-01', to: '2026-02-28' })).toEqual(['2026-02-27']);

@@ -11,6 +11,7 @@ export function testPlan(draft: Partial<Plan> = {}): Plan {
     merchantKey: 'TEST SHOP',
     averaged: false,
     earlierOnDayOff: false,
+    laterOnDayOff: false,
     ...draft,
   };
 }

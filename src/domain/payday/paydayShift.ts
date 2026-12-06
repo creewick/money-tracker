@@ -6,7 +6,8 @@ import type { Payday } from './Payday';
 
 export function paydayShift({ date, usualDate }: Payday): string {
   if (usualDate === null) return '';
-  const days = daysBetween(date, usualDate);
+  const ahead = daysBetween(date, usualDate);
+  const days = Math.abs(ahead);
   const span = days === 1 ? 'день' : `${String(days)}${NBSP}${plural(days, DAY_FORMS)}`;
-  return `, на${NBSP}${span} раньше обычного`;
+  return `, на${NBSP}${span} ${ahead > 0 ? 'раньше' : 'позже'} обычного`;
 }

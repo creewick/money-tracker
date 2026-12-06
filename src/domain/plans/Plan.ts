@@ -10,4 +10,5 @@ export type Plan = {
   merchantKey: string;
   averaged: boolean;
   earlierOnDayOff: boolean;
+  laterOnDayOff: boolean;
 };

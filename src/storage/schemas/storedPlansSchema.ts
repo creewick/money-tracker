@@ -12,6 +12,7 @@ const plan = z.object({
   merchantKey: z.string(),
   averaged: z.boolean(),
   earlierOnDayOff: z.boolean(),
+  laterOnDayOff: z.boolean().default(false),
 }) satisfies z.ZodType<Plan>;
 
 export const storedPlansSchema = z.object({

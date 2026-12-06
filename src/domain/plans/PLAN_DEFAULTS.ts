@@ -8,4 +8,5 @@ export const PLAN_DEFAULTS: Omit<Plan, 'id' | 'date'> = {
   merchantKey: '',
   averaged: false,
   earlierOnDayOff: false,
+  laterOnDayOff: false,
 };

@@ -1,14 +1,16 @@
-import type { ReactNode } from 'react';
 import { ChevronIcon } from '../icons/ChevronIcon';
+import type { CardTitleProps } from './CardTitleProps';
+import { TitleBadge } from './TitleBadge';
+import { TitleIcon } from './TitleIcon';
 import styles from './GlassCard.module.css';
 
-type CardTitleProps = { chevron: boolean; children: ReactNode };
-
-export function CardTitle({ chevron, children }: CardTitleProps): React.JSX.Element {
+export function CardTitle(props: CardTitleProps): React.JSX.Element {
   return (
-    <span className={styles.title}>
-      {children}
-      {chevron ? <ChevronIcon className={styles.chevron} /> : null}
+    <span className={styles.title} data-tinted={props.tinted}>
+      <TitleIcon name={props.icon} />
+      {props.children}
+      {props.chevron ? <ChevronIcon className={styles.chevron} /> : null}
+      <TitleBadge text={props.badge} />
     </span>
   );
 }

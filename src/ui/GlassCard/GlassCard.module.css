@@ -144,6 +144,30 @@
   color: var(--label-2);
 }
 
+.title[data-tinted='true'] {
+  color: oklch(
+    min(var(--cl, var(--chip-l)), var(--ink-l)) calc(var(--chip-c) * var(--k, 1)) var(--h, 155)
+  );
+  white-space: nowrap;
+  width: max-content;
+  position: relative;
+  z-index: 1;
+}
+
+.titleIcon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  flex: none;
+}
+
+.badge {
+  margin-left: 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .chevron {
   width: 18px;
   height: 18px;

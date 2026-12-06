@@ -6,7 +6,7 @@ export function CardColumn({ cards }: { cards: readonly GlassCardProps[] }): Rea
   return (
     <CardStack>
       {cards.map((card, index) => (
-        <GlassCard key={card.title ?? index} {...card} />
+        <GlassCard key={card.id ?? card.title ?? index} {...card} />
       ))}
     </CardStack>
   );

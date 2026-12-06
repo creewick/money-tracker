@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { depositFlows } from './depositFlows';
 import { percentsOf } from './percentsOf';
+import { ruleHeadline } from './ruleHeadline';
 import { ruleMonth } from './ruleMonth';
 import { ruleVerdict } from './ruleVerdict';
 import { splitByNeed } from './splitByNeed';
@@ -86,5 +87,18 @@ describe('rule verdict', () => {
 
   it('notes savings well over the norm', () => {
     expect(ruleVerdict(month(salary)).title).toBe('Много сбережений');
+  });
+});
+
+describe('ruleHeadline', () => {
+  it('делит вывод на заголовок и сумму отклонения', () => {
+    const rule = month(salary, groceries, games);
+    const { title, subtitle } = ruleHeadline(rule);
+    expect(title).toBe('Желания больше нормы');
+    expect(subtitle).toBe(`на 100${NBSP}₸`);
+  });
+
+  it('без данных отдаёт обычный вывод', () => {
+    expect(ruleHeadline(month()).title).toBe('Нет данных');
   });
 });

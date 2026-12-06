@@ -6,7 +6,7 @@ import styles from './Rule.module.css';
 export function RuleTotalName({ kind }: { kind: RuleKind }): React.JSX.Element {
   return (
     <span className={styles.totalName}>
-      {RULE_NAMES[kind]}
+      <span className={styles.totalLabel}>{RULE_NAMES[kind]}</span>
       <RuleChevron />
     </span>
   );

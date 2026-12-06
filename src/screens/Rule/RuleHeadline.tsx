@@ -1,16 +1,17 @@
 import { formatMonthName } from '../../domain/format/formatMonthName';
-import type { VerdictText } from '../../domain/rule/VerdictText';
+import type { RuleBreakdown } from '../../domain/rule/RuleBreakdown';
+import { ruleHeadline } from '../../domain/rule/ruleHeadline';
 import styles from './Rule.module.css';
 
-type Props = { verdict: VerdictText; month: string };
+type Props = { rule: RuleBreakdown; month: string };
 
-export function RuleHeadline({ verdict, month }: Props): React.JSX.Element {
-  const { title, sub, sumOnly } = verdict;
+export function RuleHeadline({ rule, month }: Props): React.JSX.Element {
+  const { title, subtitle } = ruleHeadline(rule);
   return (
     <header className={styles.heading}>
       <span className={styles.month}>{formatMonthName(month)}</span>
-      <h2 className={styles.title}>{sumOnly ? sub : title}</h2>
-      {sumOnly ? null : <p className={styles.subtitle}>{sub}</p>}
+      <h2 className={styles.title}>{title}</h2>
+      <p className={styles.subtitle}>{subtitle}</p>
     </header>
   );
 }

@@ -1,12 +1,13 @@
 .segmented {
+  composes: fill from '../../styles/glassFill.module.css';
+
   position: relative;
   isolation: isolate;
   display: grid;
   grid-template-columns: repeat(var(--count), auto);
-  height: 36px;
+  height: 32px;
   padding: 3px;
-  border-radius: 18px;
-  background: var(--cell);
+  border-radius: 16px;
 }
 
 .indicator {
@@ -16,7 +17,7 @@
   bottom: 3px;
   left: var(--ind-left, 3px);
   width: var(--ind-width, 0);
-  border-radius: 15px;
+  border-radius: 13px;
   background: var(--seg-on);
   transition:
     left 0.35s cubic-bezier(0.3, 0.7, 0.3, 1),
@@ -31,7 +32,7 @@
   min-width: 0;
   padding: 0 6px;
   border: 0;
-  border-radius: 15px;
+  border-radius: 13px;
   background: none;
   color: var(--label);
   font: inherit;
@@ -61,7 +62,6 @@
 .segmented[data-compact='true'] {
   display: inline-grid;
   width: max-content;
-  height: 32px;
 }
 
 .segmented[data-compact='true'] .button {

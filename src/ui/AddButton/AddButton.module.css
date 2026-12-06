@@ -1,12 +1,13 @@
 .button {
+  composes: fill from '../../styles/glassFill.module.css';
+
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   padding: 8px;
   border: 0;
   border-radius: 50%;
-  background: var(--fill);
   color: var(--title-icon);
   cursor: pointer;
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { eatingOutShare } from './eatingOutShare';
+import { foodCardLine } from './foodCardLine';
 import { foodGaugeOf } from './foodGaugeOf';
 import { foodMonth } from './foodMonth';
 import { foodPerDay } from './foodPerDay';
@@ -103,5 +104,17 @@ describe('foodPerDay', () => {
 
   it('is nothing without days', () => {
     expect(foodPerDay(3100, 0)).toBe(0);
+  });
+});
+
+describe('foodCardLine', () => {
+  it('говорит траты в день и долю еды вне дома', () => {
+    const food = foodMonth({ operations: monthOperations, categories, month: MONTH });
+    expect(foodCardLine(food, 10)).toBe('100\u00a0₸ в\u00a0день, еда вне дома 40%');
+  });
+
+  it('без трат на еду сообщает об этом', () => {
+    const food = foodMonth({ operations: [], categories, month: MONTH });
+    expect(foodCardLine(food, 10)).toBe('Трат на еду пока нет');
   });
 });

@@ -61,7 +61,6 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 18px;
 }
 
 .part {
@@ -81,11 +80,8 @@
   padding: 0 16px 8px 18px;
 }
 
-.headName {
-  grid-column: 1 / 3;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.headCell:first-child {
+  grid-column: 3;
 }
 
 .headCell {
@@ -155,8 +151,19 @@ button.row:active {
 }
 
 .totalName {
+  display: flex;
+  align-items: center;
   margin-left: 0;
   font-weight: 600;
+}
+
+.totalLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.totalName .chevron {
+  flex: none;
 }
 
 .share,
@@ -256,4 +263,10 @@ button.row:active {
   right: 0;
   left: 60px;
   border-top: 0.5px solid var(--sep);
+}
+
+@media (orientation: landscape) and (min-width: 640px) {
+  .lists {
+    margin-top: -24px;
+  }
 }

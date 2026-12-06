@@ -16,8 +16,7 @@
 
 @media (orientation: landscape) and (min-width: 640px) {
   .hero {
-    height: calc(100% + var(--aside-content-top, 0px));
-    margin-top: calc(-1 * var(--aside-content-top, 0px));
+    height: 100%;
   }
 
   .ring {

@@ -99,7 +99,7 @@
   padding: 8px;
   border-radius: 50%;
   background: var(--fill);
-  color: var(--accent);
+  color: var(--title-icon);
   cursor: pointer;
 }
 

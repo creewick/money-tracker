@@ -142,3 +142,13 @@ button.stat:active {
   stroke-linejoin: round;
   vertical-align: baseline;
 }
+
+.month {
+  display: block;
+  margin: 0 18px 4px;
+  color: var(--label-2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}

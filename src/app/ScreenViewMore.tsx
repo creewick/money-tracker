@@ -9,6 +9,7 @@ import { ChangePasscodeScreen } from '../screens/Passcode/ChangePasscodeScreen';
 import { PaydayScreen } from '../screens/Payday/PaydayScreen';
 import { PlanScreen } from '../screens/Plan/PlanScreen';
 import { PlannedScreen } from '../screens/Planned/PlannedScreen';
+import { SavingsScreen } from '../screens/Savings/SavingsScreen';
 import { SettingsScreen } from '../screens/Settings/SettingsScreen';
 import type { Screen } from './Screen';
 
@@ -23,6 +24,7 @@ const SIMPLE_SCREENS = {
   operations: OperationsScreen,
   payday: PaydayScreen,
   planned: PlannedScreen,
+  savings: SavingsScreen,
   settings: SettingsScreen,
 } as const;
 

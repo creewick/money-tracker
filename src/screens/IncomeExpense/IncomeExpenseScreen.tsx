@@ -1,20 +1,12 @@
 import { Page } from '../../ui/Page/Page';
 import { Placeholder } from '../../ui/Placeholder/Placeholder';
-import { IncomeExpenseHeading } from './IncomeExpenseHeading';
-import { IncomeExpenseHero } from './IncomeExpenseHero';
-import { IncomeExpenseStats } from './IncomeExpenseStats';
-import { useIncomeExpense } from './useIncomeExpense';
+import { IncomeExpenseMonths } from './IncomeExpenseMonths';
+import { useIncomeExpenseData } from './useIncomeExpenseData';
 
-const TITLE = 'Доходы и расходы';
 const NO_DATA = 'Загрузите выписку, чтобы увидеть доходы, расходы и прогноз';
 
 export function IncomeExpenseScreen(): React.JSX.Element {
-  const view = useIncomeExpense();
-  if (view === null) return <Page title={TITLE}>{<Placeholder text={NO_DATA} />}</Page>;
-  return (
-    <Page title={TITLE} aside={<IncomeExpenseHero view={view} />}>
-      <IncomeExpenseHeading totals={view.totals} />
-      <IncomeExpenseStats view={view} />
-    </Page>
-  );
+  const data = useIncomeExpenseData();
+  if (data !== null) return <IncomeExpenseMonths data={data} />;
+  return <Page title="Доходы и расходы">{<Placeholder text={NO_DATA} />}</Page>;
 }

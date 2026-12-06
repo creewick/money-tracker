@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { nextReveal } from './nextReveal';
+import { GAUGE_MOTION, GAUGE_MOTION_END } from './GAUGE_MOTION';
+import { crossingSeconds } from './crossingSeconds';
+import { forecastRevealDelay } from './forecastRevealDelay';
+import { gaugeStyle } from './gaugeStyle';
 import { passedAngle } from './passedAngle';
 
-const start = { key: 'a', previous: -135, done: false };
-const run = (angle: number, state = start) =>
-  nextReveal(state, { key: 'a', angle, target: 60, forecast: 20 });
+const run = { from: -135, to: 60 };
 
 describe('passedAngle', () => {
   it('tells when a move crosses the mark', () => {
@@ -13,27 +14,39 @@ describe('passedAngle', () => {
   });
 });
 
-describe('nextReveal', () => {
-  it('keeps the forecast hidden until the mark has gone over its place', () => {
-    expect(run(-100).done).toBe(false);
-    expect(run(40, run(-100)).done).toBe(true);
+describe('crossingSeconds', () => {
+  it('finds when the mark goes over a place on its way', () => {
+    const at = crossingSeconds(run, 20);
+    expect(at).toBeGreaterThan(0);
+    expect(at).toBeLessThan(GAUGE_MOTION_END);
   });
 
-  it('keeps it shown while the mark bounces back', () => {
-    const shown = run(70, run(10, run(-100)));
-    expect(run(60, shown).done).toBe(true);
+  it('finds nothing for a place the mark never reaches', () => {
+    expect(crossingSeconds(run, -170)).toBeNull();
+  });
+});
+
+describe('forecastRevealDelay', () => {
+  const { forecastPause } = GAUGE_MOTION;
+
+  it('shows the forecast a moment after the mark has gone over its place', () => {
+    expect(forecastRevealDelay(run, 20)).toBe((crossingSeconds(run, 20) ?? 0) + forecastPause);
   });
 
-  it('shows it when the run ends short of its place', () => {
-    const reveal = nextReveal(start, { key: 'a', angle: 60, target: 60, forecast: 120 });
-    expect(reveal.done).toBe(true);
+  it('shows it after the run when it ends short of its place', () => {
+    expect(forecastRevealDelay(run, 130)).toBe(GAUGE_MOTION_END + forecastPause);
   });
 
-  it('starts hiding it again for a new run', () => {
-    const next = nextReveal(
-      { ...start, done: true },
-      { key: 'b', angle: 60, target: -40, forecast: 20 },
-    );
-    expect(next.done).toBe(false);
+  it('shows it after the pause alone when nothing moves', () => {
+    expect(forecastRevealDelay({ from: 60, to: 60 }, 20)).toBe(forecastPause);
+  });
+});
+
+describe('gaugeStyle', () => {
+  it('hands the run to the stylesheet with the overshoot peak between', () => {
+    const style = gaugeStyle(run);
+    expect(style['--angle-from']).toBe(-135);
+    expect(style['--angle-to']).toBe(60);
+    expect(Number(style['--angle-peak'])).toBeGreaterThan(60);
   });
 });

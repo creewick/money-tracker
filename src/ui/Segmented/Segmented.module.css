@@ -81,3 +81,7 @@
     transition: none;
   }
 }
+
+:root[data-reduce-motion='on'] .indicator {
+  transition: none;
+}

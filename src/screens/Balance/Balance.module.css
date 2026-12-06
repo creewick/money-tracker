@@ -276,6 +276,11 @@
   }
 }
 
+:root[data-reduce-motion='on'] .groupBody,
+:root[data-reduce-motion='on'] .chevron {
+  transition: none;
+}
+
 /* подсветка нажатия (WebKit, Telegram) повторяет скругление нажатого элемента, а не группы */
 .group > :first-child,
 .group > :first-child > :is(button, a, label) {

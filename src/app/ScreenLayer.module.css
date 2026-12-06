@@ -97,3 +97,9 @@
     transition: none !important;
   }
 }
+
+:root[data-reduce-motion='on'] .layer,
+:root[data-reduce-motion='on'] .layer::before {
+  animation: none !important;
+  transition: none !important;
+}

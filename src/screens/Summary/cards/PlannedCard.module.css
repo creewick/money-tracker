@@ -26,6 +26,10 @@
   }
 }
 
+:root[data-reduce-motion='on'] .day {
+  animation: none;
+}
+
 .day[data-flow='expense'] {
   fill: var(--blue);
 }

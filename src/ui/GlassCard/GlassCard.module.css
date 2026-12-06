@@ -243,3 +243,11 @@
     transition: none;
   }
 }
+
+:root[data-reduce-motion='on'] .link {
+  transition: none;
+}
+
+:root[data-reduce-motion='on'] .link:active {
+  transform: none;
+}

@@ -256,6 +256,11 @@ button.row:active {
   }
 }
 
+:root[data-reduce-motion='on'] .groupBody,
+:root[data-reduce-motion='on'] .chevron {
+  transition: none;
+}
+
 .groupBody .row:first-child::before {
   content: '';
   position: absolute;

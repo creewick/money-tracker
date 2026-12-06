@@ -12,16 +12,17 @@
 }
 
 .clip {
+  transform-origin: var(--center) var(--center);
   animation: grow 0.9s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--i) * 140ms) both;
 }
 
 @keyframes grow {
   from {
-    r: 34px;
+    transform: scale(var(--from));
   }
 
   to {
-    r: 69px;
+    transform: scale(1);
   }
 }
 
@@ -29,4 +30,8 @@
   .clip {
     animation: none;
   }
+}
+
+:root[data-reduce-motion='on'] .clip {
+  animation: none;
 }

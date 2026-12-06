@@ -20,8 +20,8 @@
   max-height: 92%;
   border-radius: 54px;
   background: var(--sheet);
-  -webkit-backdrop-filter: saturate(180%) blur(3px);
-  backdrop-filter: saturate(180%) blur(3px);
+  -webkit-backdrop-filter: var(--glass-filter-sheet);
+  backdrop-filter: var(--glass-filter-sheet);
   box-shadow: 0 12px 40px rgb(0 0 0 / 0.22);
   animation: up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -123,6 +123,10 @@
   .box {
     animation: none;
   }
+}
+
+:root[data-reduce-motion='on'] .box {
+  animation: none;
 }
 
 .caption {

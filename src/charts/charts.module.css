@@ -48,56 +48,6 @@
   fill: var(--green);
 }
 
-.gaugeExpense,
-.gaugeIncome {
-  fill: none;
-  stroke-width: 16;
-  stroke-linecap: round;
-}
-
-.gaugeExpense {
-  stroke: color-mix(in srgb, var(--blue) var(--gz-a), transparent);
-}
-
-.gaugeIncome {
-  stroke: color-mix(in srgb, var(--green) var(--gz-a), transparent);
-}
-
-.gaugeDelivery {
-  fill: color-mix(in srgb, var(--orange) var(--gz-a), transparent);
-}
-
-.gaugeRestaurants {
-  fill: color-mix(in srgb, var(--red) var(--gz-a), transparent);
-}
-
-.markDelivery {
-  fill: var(--orange);
-}
-
-.markGroceries {
-  fill: var(--green);
-}
-
-.markUsual {
-  fill-opacity: 0.5;
-}
-
-.gaugeForecastMark {
-  fill-opacity: 0.5;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition:
-    opacity 0.25s ease-out,
-    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.gaugeForecastMark[data-visible='false'] {
-  opacity: 0;
-  transform: scale(0.3);
-  transition: none;
-}
-
 .donutTrack,
 .donutRing {
   fill: none;
@@ -120,10 +70,6 @@
 
 .donutTrack[data-empty='true'] {
   stroke: var(--fill);
-}
-
-.chart[data-motion='wipe'] {
-  animation: wipe 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 .chart[data-motion='wipe'] .dot,
@@ -149,15 +95,6 @@
   animation: sweep 0.9s cubic-bezier(0.4, 0, 0.2, 1) backwards;
 }
 
-@keyframes wipe {
-  from {
-    clip-path: inset(-8px 100% -8px -8px);
-  }
-  to {
-    clip-path: inset(-8px -8px -8px -8px);
-  }
-}
-
 @keyframes pop {
   from {
     transform: scale(0);
@@ -181,6 +118,11 @@
   .chart * {
     animation: none !important;
   }
+}
+
+:root[data-reduce-motion='on'] .chart,
+:root[data-reduce-motion='on'] .chart * {
+  animation: none !important;
 }
 
 .paydayTrack,
@@ -212,4 +154,8 @@
   .paydayArc {
     animation: none;
   }
+}
+
+:root[data-reduce-motion='on'] .paydayArc {
+  animation: none;
 }

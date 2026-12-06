@@ -63,3 +63,9 @@ select,
   user-select: text;
   -webkit-touch-callout: default;
 }
+
+:root[data-reduce-motion='on'] *,
+:root[data-reduce-motion='on'] *::before,
+:root[data-reduce-motion='on'] *::after {
+  transition: none !important;
+}

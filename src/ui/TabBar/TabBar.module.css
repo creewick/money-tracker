@@ -28,6 +28,68 @@
   pointer-events: none;
 }
 
+@property --flow {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+.indicator[data-flow] {
+  --flow: 1;
+  --spread: clamp(0, calc(var(--flow) / 0.42), 1);
+  --pass: clamp(0, calc((var(--flow) - 0.42) / 0.36), 1);
+  --settle: clamp(0, calc((var(--flow) - 0.78) / 0.22), 1);
+
+  left: calc(
+    var(--from-left) + var(--spread) * (var(--span-left) - var(--from-left)) + var(--pass) *
+      (var(--past-left) - var(--span-left)) + var(--settle) * (var(--to-left) - var(--past-left))
+  );
+  width: calc(
+    var(--from-width) + var(--spread) * (var(--span-width) - var(--from-width)) + var(--pass) *
+      (var(--past-width) - var(--span-width)) + var(--settle) *
+      (var(--to-width) - var(--past-width))
+  );
+  transform: scaleY(calc(1 + var(--spread) * -0.14 + var(--pass) * 0.18 + var(--settle) * -0.04));
+}
+
+.indicator[data-flow='a'] {
+  animation: flow-a 0.46s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.indicator[data-flow='b'] {
+  animation: flow-b 0.46s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+@keyframes flow-a {
+  from {
+    --flow: 0;
+  }
+
+  to {
+    --flow: 1;
+  }
+}
+
+@keyframes flow-b {
+  from {
+    --flow: 0;
+  }
+
+  to {
+    --flow: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator[data-flow] {
+    animation: none;
+  }
+}
+
+:root[data-reduce-motion='on'] .indicator[data-flow] {
+  animation: none;
+}
+
 .tab {
   position: relative;
   z-index: 1;

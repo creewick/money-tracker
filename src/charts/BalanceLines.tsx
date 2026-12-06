@@ -11,5 +11,5 @@ export function BalanceLines({ data, geo }: BalanceChartLayer): React.JSX.Elemen
     forecast === null ? null : <path key="f" className={styles.line} d={forecast} data-forecast />;
   const solid = fact === null ? null : <path key="s" className={styles.line} d={fact} />;
   const single = dot && <circle key="d" className={styles.dot} {...dot} />;
-  return <g className={styles.lines}>{[dashed, solid, single]}</g>;
+  return <g>{[dashed, solid, single]}</g>;
 }

@@ -3,6 +3,7 @@ export const BALANCE_CHART = {
   top: 10,
   bottom: 26,
   dot: 3.5,
+  nowDot: 5,
   selectedDot: 5,
   labelInset: 4,
   labelBottom: 7,

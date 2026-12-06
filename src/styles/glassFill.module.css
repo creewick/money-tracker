@@ -1,5 +1,5 @@
 .fill {
-  background: var(--fill);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-filter-fill);
+  backdrop-filter: var(--glass-filter-fill);
 }

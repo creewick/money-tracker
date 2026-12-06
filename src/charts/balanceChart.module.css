@@ -15,6 +15,16 @@
   overflow: visible;
 }
 
+.linesBox {
+  position: absolute;
+  top: 0;
+}
+
+.linesSvg {
+  display: block;
+  overflow: visible;
+}
+
 .grid {
   stroke: var(--grid);
   stroke-width: 1;
@@ -42,10 +52,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.lines {
-  animation: draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-
 .line {
   fill: none;
   stroke: var(--bal);
@@ -69,7 +75,10 @@
   fill: var(--bal);
   stroke: var(--bg);
   stroke-width: 2;
-  animation: now-dot-in 0.3s ease-out 0.7s backwards;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: now-dot-pop 0.5s cubic-bezier(0.34, 1.8, 0.64, 1) backwards;
+  animation-delay: max(0s, calc(var(--dot-at, 0.92) * 0.9s - 0.08s));
 }
 
 .highlight {
@@ -78,24 +87,23 @@
   opacity: 0.14;
 }
 
-@keyframes draw {
-  from {
-    clip-path: inset(-20px 100% -20px -6px);
-  }
-  to {
-    clip-path: inset(-20px -6px -20px -6px);
-  }
+.nowDotStill {
+  composes: nowDot;
+  animation: none;
 }
 
-@keyframes now-dot-in {
+@keyframes now-dot-pop {
   from {
-    opacity: 0;
+    transform: scale(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lines,
   .nowDot {
     animation: none;
   }
+}
+
+:root[data-reduce-motion='on'] .nowDot {
+  animation: none;
 }

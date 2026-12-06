@@ -1,7 +1,5 @@
-import { flowKeyframes } from './flowKeyframes';
+import { flowVars } from './flowVars';
 import type { IndicatorBox } from './IndicatorBox';
-
-const FLOW = { duration: 460, easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)' } as const;
 
 type Element = HTMLElement | null;
 
@@ -9,9 +7,22 @@ export function moveIndicator(bar: Element, indicator: Element, animate: boolean
   const tab = currentTab(bar);
   if (tab === null || indicator === null) return;
   const to = { left: tab.offsetLeft, width: tab.offsetWidth };
-  const from = placedBox(indicator) ?? to;
-  place(indicator, to);
-  if (animate && shouldFlow(from, to)) flow(indicator, from, to);
+  const placed = placedBox(indicator);
+  if (isPlaced(placed, to)) return;
+  if (canFlow(animate, placed, to)) flow(indicator, placed, to);
+  else place(indicator, to);
+}
+
+function canFlow(
+  animate: boolean,
+  placed: IndicatorBox | null,
+  to: IndicatorBox,
+): placed is IndicatorBox {
+  return animate && placed !== null && placed.left !== to.left;
+}
+
+function isPlaced(placed: IndicatorBox | null, to: IndicatorBox): boolean {
+  return placed !== null && placed.left === to.left && placed.width === to.width;
 }
 
 function currentTab(bar: Element): HTMLElement | null {
@@ -19,25 +30,26 @@ function currentTab(bar: Element): HTMLElement | null {
 }
 
 function placedBox(indicator: HTMLElement): IndicatorBox | null {
-  if (indicator.style.left === '') return null;
+  const left = indicator.style.getPropertyValue('--to-left');
+  if (left === '') return null;
   return {
-    left: Number.parseFloat(indicator.style.left),
-    width: Number.parseFloat(indicator.style.width),
+    left: Number.parseFloat(left),
+    width: Number.parseFloat(indicator.style.getPropertyValue('--to-width')),
   };
 }
 
-function place(indicator: HTMLElement, box: IndicatorBox): void {
-  indicator.style.setProperty('left', `${String(box.left)}px`);
-  indicator.style.setProperty('width', `${String(box.width)}px`);
+function setVars(indicator: HTMLElement, vars: Record<string, string>): void {
+  Object.entries(vars).forEach(([name, value]) => {
+    indicator.style.setProperty(name, value);
+  });
 }
 
-function shouldFlow(from: IndicatorBox, to: IndicatorBox): boolean {
-  return from.left !== to.left && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function place(indicator: HTMLElement, box: IndicatorBox): void {
+  setVars(indicator, flowVars(box, box));
+  if (!indicator.hasAttribute('data-flow')) indicator.setAttribute('data-flow', 'a');
 }
 
 function flow(indicator: HTMLElement, from: IndicatorBox, to: IndicatorBox): void {
-  indicator.getAnimations().forEach((animation) => {
-    animation.cancel();
-  });
-  indicator.animate(flowKeyframes(from, to), FLOW);
+  setVars(indicator, flowVars(from, to));
+  indicator.setAttribute('data-flow', indicator.dataset.flow === 'a' ? 'b' : 'a');
 }

@@ -1,13 +1,14 @@
-import { BalanceChartLayers } from './BalanceChartLayers';
+import { BalanceBackdrop } from './BalanceBackdrop';
 import type { BalanceChartLayer } from './BalanceChartLayer';
-import styles from './balanceChart.module.css';
+import { BalanceFront } from './BalanceFront';
+import { BalanceLinesReveal } from './BalanceLinesReveal';
 
 export function BalanceChartSvg(layer: BalanceChartLayer): React.JSX.Element {
-  const { width, height } = layer.geo;
-  const viewBox = `0 0 ${String(width)} ${String(height)}`;
   return (
-    <svg className={styles.svg} {...{ width, height, viewBox }} aria-hidden="true">
-      <BalanceChartLayers {...layer} />
-    </svg>
+    <>
+      <BalanceBackdrop {...layer} />
+      <BalanceLinesReveal {...layer} />
+      <BalanceFront {...layer} />
+    </>
   );
 }

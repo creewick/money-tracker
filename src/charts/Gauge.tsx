@@ -1,19 +1,16 @@
-import { GAUGE_VIEW_BOX } from './GAUGE_VIEW_BOX';
+import { GaugeFrame } from './GaugeFrame';
 import { GaugeLayers } from './GaugeLayers';
+import { gaugeRunKey } from './gaugeRunKey';
 import { shareAngle } from './shareAngle';
-import { useForecastReveal } from './useForecastReveal';
-import { useGaugeAngle } from './useGaugeAngle';
-import styles from './charts.module.css';
+import { useGaugeRun } from './useGaugeRun';
 
 type Props = { share: number; forecastShare?: number | undefined };
 
 export function Gauge({ share, forecastShare }: Props): React.JSX.Element {
-  const target = shareAngle(share);
-  const angle = useGaugeAngle(target);
-  const revealed = useForecastReveal({ angle, target, forecastShare });
+  const run = useGaugeRun(shareAngle(share));
   return (
-    <svg className={styles.chart} viewBox={GAUGE_VIEW_BOX} aria-hidden="true">
-      <GaugeLayers angle={angle} forecastShare={forecastShare} revealed={revealed} />
-    </svg>
+    <GaugeFrame key={gaugeRunKey(run)} run={run}>
+      <GaugeLayers run={run} forecastShare={forecastShare} />
+    </GaugeFrame>
   );
 }

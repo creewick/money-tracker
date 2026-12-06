@@ -1,4 +1,14 @@
 :root {
+  --glass-alpha: 0.6;
+  --glass-filter: saturate(180%) blur(8px);
+  --glass-filter-fill: saturate(180%) blur(20px);
+  --glass-filter-sheet: saturate(180%) blur(3px);
+  --glass-fill: var(--fill);
+  --header-blur-1: blur(1px);
+  --header-blur-2: blur(2px);
+  --header-blur-3: blur(4px);
+  --header-blur-4: blur(8px);
+  --header-fade: none;
   --bg: var(--tg-theme-secondary-bg-color, #f2f2f7);
   --cell: var(--tg-theme-section-bg-color, #ffffff);
   --label: var(--tg-theme-text-color, #000000);
@@ -14,7 +24,7 @@
   --blob-l: 0.78;
   --blob-c: 0.17;
   --blob-o: 0.38;
-  --glass: rgb(255 255 255 / 0.6);
+  --glass: rgb(255 255 255 / var(--glass-alpha));
   --glass-solid: #f2f2f7;
   --glass-tint: var(--glass-solid);
   --glass-edges: linear-gradient(
@@ -56,7 +66,7 @@
   --glass-rim-side: rgb(255 255 255 / 0);
   --glass-outline: rgb(120 120 128 / 0.3);
   --tab-ind: var(--fill-2);
-  --sheet: rgb(244 244 248 / 0.8);
+  --sheet: rgb(244 244 248 / var(--sheet-alpha, 0.8));
   --sheet-edge: rgb(244 244 248 / 0.94);
   --sheet-cell: rgb(255 255 255 / 0.75);
   --sheet-btn: rgb(120 120 128 / 0.14);
@@ -78,7 +88,7 @@
     --blob-l: 0.56;
     --blob-c: 0.2;
     --blob-o: 0.33;
-    --glass: rgb(46 46 50 / 0.6);
+    --glass: rgb(46 46 50 / var(--glass-alpha));
     --glass-solid: rgb(46 46 50);
     --glass-tint: var(--glass-solid);
     --chip-l: 0.64;
@@ -114,7 +124,7 @@
     --glass-rim-side: rgb(255 255 255 / 0);
     --glass-outline: transparent;
     --tab-ind: rgb(0 0 0 / 0.48);
-    --sheet: rgb(32 32 35 / 0.78);
+    --sheet: rgb(32 32 35 / var(--sheet-alpha, 0.78));
     --sheet-edge: rgb(32 32 35 / 0.94);
     --sheet-cell: rgb(255 255 255 / 0.08);
     --sheet-btn: rgb(255 255 255 / 0.12);
@@ -136,7 +146,7 @@
   --blob-l: 0.56;
   --blob-c: 0.2;
   --blob-o: 0.33;
-  --glass: rgb(46 46 50 / 0.6);
+  --glass: rgb(46 46 50 / var(--glass-alpha));
   --glass-solid: rgb(46 46 50);
   --glass-tint: var(--glass-solid);
   --chip-l: 0.64;
@@ -168,9 +178,28 @@
   --glass-rim-side: rgb(255 255 255 / 0);
   --glass-outline: transparent;
   --tab-ind: rgb(0 0 0 / 0.48);
-  --sheet: rgb(32 32 35 / 0.78);
+  --sheet: rgb(32 32 35 / var(--sheet-alpha, 0.78));
   --sheet-edge: rgb(32 32 35 / 0.94);
   --sheet-cell: rgb(255 255 255 / 0.08);
   --sheet-btn: rgb(255 255 255 / 0.12);
   color-scheme: dark;
+}
+
+:root[data-reduce-transparency='on'] {
+  --glass-alpha: 1;
+  --sheet-alpha: 1;
+  --glass-filter: none;
+  --glass-filter-fill: none;
+  --glass-filter-sheet: none;
+  --glass-fill: linear-gradient(var(--fill), var(--fill)), var(--bg);
+  --header-blur-1: none;
+  --header-blur-2: none;
+  --header-blur-3: none;
+  --header-blur-4: none;
+  --header-fade: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 95%, transparent),
+    color-mix(in srgb, var(--bg) 80%, transparent) 55%,
+    transparent
+  );
 }

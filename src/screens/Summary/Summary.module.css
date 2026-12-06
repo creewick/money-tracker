@@ -26,6 +26,10 @@
   }
 }
 
+:root[data-reduce-motion='on'] .shaking {
+  animation: none;
+}
+
 .dim {
   opacity: 0.4;
 }

@@ -1,13 +1,14 @@
 import { GaugeArcs } from './GaugeArcs';
 import { GaugeForecastMark } from './GaugeForecastMark';
+import type { GaugeRun } from './GaugeRun';
 
-type Props = { id: string; angle: number; forecastShare: number | undefined; revealed: boolean };
+type Props = { id: string; run: GaugeRun; forecastShare: number | undefined };
 
-export function GaugeMasked({ id, angle, forecastShare, revealed }: Props): React.JSX.Element {
+export function GaugeMasked({ id, run, forecastShare }: Props): React.JSX.Element {
   return (
     <g mask={`url(#${id})`}>
-      <GaugeArcs angle={angle} />
-      <GaugeForecastMark share={forecastShare} revealed={revealed} />
+      <GaugeArcs />
+      <GaugeForecastMark share={forecastShare} run={run} />
     </g>
   );
 }

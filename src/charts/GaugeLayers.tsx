@@ -1,17 +1,18 @@
+import type { GaugeRun } from './GaugeRun';
 import { GaugeMark } from './GaugeMark';
 import { GaugeMasked } from './GaugeMasked';
 import { GaugeMask } from './GaugeMask';
 import { useGaugeMaskId } from './useGaugeMaskId';
 
-type Props = { angle: number; forecastShare: number | undefined; revealed: boolean };
+type Props = { run: GaugeRun; forecastShare: number | undefined };
 
-export function GaugeLayers({ angle, ...rest }: Props): React.JSX.Element {
+export function GaugeLayers({ run, forecastShare }: Props): React.JSX.Element {
   const id = useGaugeMaskId();
   return (
     <>
-      <GaugeMask id={id} angle={angle} />
-      <GaugeMasked id={id} angle={angle} {...rest} />
-      <GaugeMark angle={angle} />
+      <GaugeMask id={id} />
+      <GaugeMasked id={id} run={run} forecastShare={forecastShare} />
+      <GaugeMark />
     </>
   );
 }

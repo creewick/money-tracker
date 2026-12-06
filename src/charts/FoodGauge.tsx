@@ -1,16 +1,16 @@
 import type { FoodGaugeData } from '../domain/food/FoodGaugeData';
 import { foodAngle } from './foodAngle';
+import { foodBandStyle } from './foodBandStyle';
 import { FoodGaugeLayers } from './FoodGaugeLayers';
-import { GAUGE_VIEW_BOX } from './GAUGE_VIEW_BOX';
-import { useGaugeAngle } from './useGaugeAngle';
-import styles from './charts.module.css';
+import { GaugeFrame } from './GaugeFrame';
+import { gaugeRunKey } from './gaugeRunKey';
+import { useGaugeRun } from './useGaugeRun';
 
 export function FoodGauge({ gauge }: { gauge: FoodGaugeData }): React.JSX.Element {
-  const target = foodAngle(gauge.share);
-  const angle = useGaugeAngle(target);
+  const run = useGaugeRun(foodAngle(gauge.share));
   return (
-    <svg className={styles.chart} viewBox={GAUGE_VIEW_BOX} aria-hidden="true">
-      <FoodGaugeLayers gauge={gauge} angle={angle} target={target} />
-    </svg>
+    <GaugeFrame key={gaugeRunKey(run)} run={run} extra={foodBandStyle(gauge.delivery)}>
+      <FoodGaugeLayers gauge={gauge} run={run} />
+    </GaugeFrame>
   );
 }

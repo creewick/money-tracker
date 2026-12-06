@@ -1,0 +1,45 @@
+.mask {
+  --reveal-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  overflow: hidden;
+  width: calc(100% + 2 * var(--bleed));
+  height: calc(100% + 2 * var(--bleed));
+  margin: calc(-1 * var(--bleed));
+  animation: reveal-mask 0.9s var(--reveal-ease) both;
+}
+
+.content {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: var(--bleed);
+  animation: reveal-content 0.9s var(--reveal-ease) both;
+}
+
+.still {
+  animation: none;
+}
+
+@keyframes reveal-mask {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes reveal-content {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mask,
+  .content {
+    animation: none;
+  }
+}
+
+:root[data-reduce-motion='on'] .mask,
+:root[data-reduce-motion='on'] .content {
+  animation: none;
+}

@@ -206,6 +206,11 @@
   }
 }
 
+:root[data-reduce-motion='on'] .dots[data-shaking='true'] {
+  animation-duration: 0.3s;
+  animation-name: blink;
+}
+
 @keyframes shake {
   15% {
     translate: -16px;

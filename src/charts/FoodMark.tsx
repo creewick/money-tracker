@@ -1,13 +1,15 @@
-import { cx } from '../ui/cx';
-import { GAUGE_SHAPE } from './GAUGE_SHAPE';
-import { gaugePoint } from './gaugePoint';
-import styles from './charts.module.css';
+import { FoodMarkDot } from './FoodMarkDot';
+import { findFoodMarkSides } from './findFoodMarkSides';
+import type { GaugeRun } from './GaugeRun';
+import styles from './gauge.module.css';
 
-type Props = { angle: number; usual?: boolean };
-
-export function FoodMark({ angle, usual = false }: Props): React.JSX.Element {
-  const { x, y } = gaugePoint(angle);
-  const r = usual ? GAUGE_SHAPE.usualMarkRadius : GAUGE_SHAPE.markRadius;
-  const side = angle < 0 ? styles.markDelivery : styles.markGroceries;
-  return <circle className={cx(side, usual && styles.markUsual)} cx={x} cy={y} r={r} />;
+export function FoodMark({ run }: { run: GaugeRun }): React.JSX.Element {
+  const { first, last, cross } = findFoodMarkSides(run);
+  if (cross === null) return <FoodMarkDot side={last} />;
+  return (
+    <>
+      <FoodMarkDot side={first} phase={styles.leaving} cross={cross} />
+      <FoodMarkDot side={last} phase={styles.arriving} cross={cross} />
+    </>
+  );
 }

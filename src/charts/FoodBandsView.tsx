@@ -1,15 +1,17 @@
+import { GAUGE_DIAL } from './GAUGE_DIAL';
+import { GAUGE_END_CAP } from './GAUGE_END_CAP';
 import { foodBands } from './foodBands';
-import { gaugeBand } from './gaugeBand';
-import styles from './charts.module.css';
+import styles from './gauge.module.css';
 
-type Props = { angle: number; delivery: number };
+const CAP_CLASS = { delivery: styles.capDelivery, restaurants: styles.capRestaurants } as const;
 
-export function FoodBandsView({ angle, delivery }: Props): React.JSX.Element {
-  const bands = foodBands(angle, delivery);
+export function FoodBandsView({ delivery }: { delivery: number }): React.JSX.Element {
+  const cap = CAP_CLASS[foodBands(delivery).cap];
   return (
     <>
-      <path className={styles.gaugeDelivery} d={gaugeBand(bands.delivery)} />
-      <path className={styles.gaugeRestaurants} d={gaugeBand(bands.restaurants)} />
+      <path className={styles.delivery} d={GAUGE_DIAL} />
+      <path className={styles.restaurants} d={GAUGE_DIAL} />
+      <path className={cap} d={GAUGE_END_CAP} />
     </>
   );
 }

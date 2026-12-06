@@ -37,3 +37,7 @@
     animation: none;
   }
 }
+
+:root[data-reduce-motion='on'] .spinner {
+  animation: none;
+}

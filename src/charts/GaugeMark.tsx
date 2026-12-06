@@ -1,16 +1,11 @@
-import { GAUGE_SHAPE } from './GAUGE_SHAPE';
-import { gaugeHue } from './gaugeHue';
-import { gaugePoint } from './gaugePoint';
-import styles from './charts.module.css';
+import { GAUGE_MARK_SHAPE } from './GAUGE_MARK_SHAPE';
+import { GaugeTurn } from './GaugeTurn';
+import styles from './gauge.module.css';
 
-type Props = { angle: number; forecast?: boolean; visible?: boolean };
-
-export function GaugeMark({ angle, forecast = false, visible = true }: Props): React.JSX.Element {
-  const { x, y } = gaugePoint(angle);
-  const r = forecast ? GAUGE_SHAPE.forecastMarkRadius : GAUGE_SHAPE.markRadius;
-  const fill = `oklch(var(--mk-l) var(--mk-c) ${String(gaugeHue(angle))})`;
-  const className = forecast ? styles.gaugeForecastMark : undefined;
+export function GaugeMark(): React.JSX.Element {
   return (
-    <circle className={className} cx={x} cy={y} r={r} style={{ fill }} data-visible={visible} />
+    <GaugeTurn>
+      <circle className={styles.mark} {...GAUGE_MARK_SHAPE} />
+    </GaugeTurn>
   );
 }

@@ -1,0 +1,169 @@
+@property --angle {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.gauge {
+  --angle: var(--angle-to);
+  --start: calc(var(--arc-k) * (var(--angle) + var(--sweep)));
+  --split: calc(var(--angle) + (var(--sweep) - var(--angle)) * var(--share, 0));
+  --hue: calc(var(--hue-from) - var(--hue-span) * (var(--angle) + var(--sweep)) / var(--whole));
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-in-out: cubic-bezier(0.37, 0, 0.63, 1);
+
+  animation:
+    rise var(--rise) var(--ease-out) forwards,
+    settle var(--settle) var(--rise) var(--ease-in-out) forwards;
+}
+
+@keyframes rise {
+  from {
+    --angle: var(--angle-from);
+  }
+
+  to {
+    --angle: var(--angle-peak);
+  }
+}
+
+@keyframes settle {
+  from {
+    --angle: var(--angle-peak);
+  }
+
+  to {
+    --angle: var(--angle-to);
+  }
+}
+
+.turn {
+  transform: rotate(calc(var(--angle) * 1deg));
+  transform-origin: var(--center) var(--center);
+}
+
+.income,
+.expense,
+.delivery,
+.restaurants {
+  fill: none;
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.income {
+  stroke: color-mix(in srgb, var(--green) var(--gz-a), transparent);
+  stroke-dasharray: var(--start) var(--arc-length);
+}
+
+.expense {
+  stroke: color-mix(in srgb, var(--blue) var(--gz-a), transparent);
+  stroke-dasharray: var(--arc-length) var(--arc-length);
+  stroke-dashoffset: calc(-1 * var(--start));
+}
+
+.delivery,
+.restaurants {
+  stroke-linecap: butt;
+}
+
+.delivery {
+  stroke: color-mix(in srgb, var(--orange) var(--gz-a), transparent);
+  stroke-dasharray: max(0, calc(var(--arc-k) * (var(--split) - var(--gap-after) - var(--angle))))
+    var(--arc-length);
+  stroke-dashoffset: calc(-1 * var(--start));
+}
+
+.restaurants {
+  stroke: color-mix(in srgb, var(--red) var(--gz-a), transparent);
+  stroke-dasharray: max(0, calc(var(--arc-k) * (var(--sweep) - var(--split) - var(--gap-before))))
+    var(--arc-length);
+  stroke-dashoffset: calc(-1 * var(--arc-k) * (var(--split) + var(--gap-before) + var(--sweep)));
+}
+
+.capDelivery {
+  fill: color-mix(in srgb, var(--orange) var(--gz-a), transparent);
+}
+
+.capRestaurants {
+  fill: color-mix(in srgb, var(--red) var(--gz-a), transparent);
+}
+
+.mark {
+  fill: oklch(var(--mk-l) var(--mk-c) var(--hue));
+}
+
+.markDelivery {
+  fill: var(--orange);
+}
+
+.markGroceries {
+  fill: var(--green);
+}
+
+.markUsual {
+  fill-opacity: 0.5;
+}
+
+.leaving {
+  animation: mark-hide 0.01s steps(1, end) var(--cross) forwards;
+}
+
+.arriving {
+  animation: mark-show 0.01s steps(1, end) var(--cross) both;
+}
+
+@keyframes mark-hide {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes mark-show {
+  from {
+    opacity: 0;
+  }
+}
+
+.forecastMark {
+  fill-opacity: 0.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    forecast-fade 0.25s ease-out var(--reveal-delay) backwards,
+    forecast-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) var(--reveal-delay) backwards;
+}
+
+@keyframes forecast-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes forecast-pop {
+  from {
+    transform: scale(0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gauge,
+  .forecastMark,
+  .arriving {
+    animation: none;
+  }
+
+  .leaving {
+    display: none;
+  }
+}
+
+:root[data-reduce-motion='on'] .gauge,
+:root[data-reduce-motion='on'] .forecastMark,
+:root[data-reduce-motion='on'] .arriving {
+  animation: none;
+}
+
+:root[data-reduce-motion='on'] .leaving {
+  display: none;
+}

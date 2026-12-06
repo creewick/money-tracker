@@ -1,9 +1,8 @@
 .blur {
-  --fade: 24px;
-
   position: absolute;
   z-index: -1;
-  inset: 0 0 calc(var(--fade) * -1);
+  inset: 0 0 auto;
+  height: calc(var(--inset-top) + var(--title-accessory-gap, 8px));
   background: var(--header-fade);
   pointer-events: none;
 }

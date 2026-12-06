@@ -5,5 +5,5 @@ import { parseKaspiCard } from './parseKaspiCard';
 
 export const kaspiCardParser: StatementParser = {
   recognizes: (text) => isKaspiStatement(text) && !KASPI_DEPOSIT_PATTERNS.marker.test(text),
-  parse: parseKaspiCard,
+  parse: (lines, text) => [parseKaspiCard(lines, text)],
 };

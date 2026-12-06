@@ -5,5 +5,5 @@ import { parseKaspiDeposit } from './parseKaspiDeposit';
 
 export const kaspiDepositParser: StatementParser = {
   recognizes: (text) => isKaspiStatement(text) && KASPI_DEPOSIT_PATTERNS.marker.test(text),
-  parse: parseKaspiDeposit,
+  parse: (lines, text) => [parseKaspiDeposit(lines, text)],
 };

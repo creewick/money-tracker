@@ -3,5 +3,5 @@ import type { TextLine } from './TextLine';
 
 export type StatementParser = {
   recognizes: (text: string) => boolean;
-  parse: (lines: readonly TextLine[], text: string) => Statement;
+  parse: (lines: readonly TextLine[], text: string) => readonly Statement[];
 };

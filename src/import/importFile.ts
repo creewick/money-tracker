@@ -1,3 +1,4 @@
+import type { Statement } from '../domain/statement/Statement';
 import { accountsState } from '../state/accountsState';
 import { errorMessage } from '../state/errorMessage';
 import { loadLedgerState } from '../state/loadLedgerState';
@@ -13,12 +14,16 @@ import { savingMessage } from './savingMessage';
 export async function importFile(file: File, context: ImportContext): Promise<void> {
   try {
     showToast(`Читаю «${file.name}»…`, true);
-    const statement = await readStatementFile(file);
-    showToast(savingMessage(statement), true);
-    report(await importStatement(statement, context));
+    const statements = await readStatementFile(file);
+    for (const statement of statements) await importOne(statement, context);
   } catch (error) {
     showToast(`«${file.name}»: ${errorMessage(error)}`);
   }
+}
+
+async function importOne(statement: Statement, context: ImportContext): Promise<void> {
+  showToast(savingMessage(statement), true);
+  report(await importStatement(statement, context));
 }
 
 function report(result: ImportResult | null): void {

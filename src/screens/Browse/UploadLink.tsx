@@ -6,7 +6,7 @@ type Props = { onFiles: (files: readonly File[]) => void };
 export function UploadLink({ onFiles }: Props): React.JSX.Element {
   return (
     <label className={styles.link}>
-      Загрузить
+      Загрузить выписку
       <ResettingFileInput onFiles={onFiles} />
     </label>
   );

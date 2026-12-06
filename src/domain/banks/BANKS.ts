@@ -15,4 +15,17 @@ export const BANKS: Record<BankId, Bank> = {
       },
     },
   },
+  freedom: {
+    name: 'Фридом Банк',
+    accounts: {
+      card: {
+        typeName: 'Карта Фридом',
+        defaults: { name: 'Фридом', color: 'green', icon: 'wallet' },
+      },
+      deposit: {
+        typeName: 'Фридом Депозит',
+        defaults: { name: 'Депозит Фридом', color: 'teal', icon: 'piggy-bank' },
+      },
+    },
+  },
 };

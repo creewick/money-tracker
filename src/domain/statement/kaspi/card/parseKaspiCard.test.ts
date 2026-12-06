@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseStatement } from '../../parseStatement';
+import { parseSingle } from '../../parseSingle.testing';
 import {
   CARD_HEADER,
   CARD_STATEMENT,
@@ -9,8 +9,8 @@ import {
   ONE_DAY_CARD_STATEMENT,
 } from '../kaspiFixtures.testing';
 
-describe('parseStatement: card', () => {
-  const statement = parseStatement(CARD_STATEMENT);
+describe('parseSingle: card', () => {
+  const statement = parseSingle(CARD_STATEMENT);
 
   it('reads the period, the account and the balances', () => {
     expect(statement).toMatchObject({
@@ -52,7 +52,7 @@ describe('parseStatement: card', () => {
   });
 
   it('rejects a document that is not a Kaspi statement', () => {
-    expect(() => parseStatement(text(800, 'Просто документ'))).toThrow('Не узнал выписку');
+    expect(() => parseSingle(text(800, 'Просто документ'))).toThrow('Не узнал выписку');
   });
 
   it('rejects a statement without a period', () => {
@@ -61,17 +61,17 @@ describe('parseStatement: card', () => {
       ...text(790, 'ВЫПИСКА'),
       ...operationRow(680, ['01.11.26', '- 1,00 ₸', 'Покупка', 'X']),
     ];
-    expect(() => parseStatement(items)).toThrow('период');
+    expect(() => parseSingle(items)).toThrow('период');
   });
 
   it('returns no operations when the table is missing', () => {
     const header = CARD_HEADER.filter((item) => item.y !== 700);
-    const parsed = parseStatement(header);
+    const parsed = parseSingle(header);
     expect(parsed.kind === 'card' ? parsed.operations : null).toEqual([]);
   });
 
   it('tells the opening from the closing balance in a one-day statement', () => {
-    const oneDay = parseStatement(ONE_DAY_CARD_STATEMENT);
+    const oneDay = parseSingle(ONE_DAY_CARD_STATEMENT);
     expect(oneDay).toMatchObject({
       from: '2026-06-15',
       to: '2026-06-15',

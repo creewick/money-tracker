@@ -1,0 +1,16 @@
+export const RULE_RINGS = {
+  size: 120,
+  center: 60,
+  inner: 35,
+  outer: 57,
+  corner: 6,
+  minCorner: 0.8,
+  gap: 4.5,
+  spill: 8,
+  minSolid: 2.2,
+  spillGrowth: 2.5,
+  startDegrees: 18,
+  clipFrom: 34,
+  clipTo: 69,
+  clipMargin: 4,
+} as const;

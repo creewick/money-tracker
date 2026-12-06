@@ -1,7 +1,14 @@
 import { ChartArtBalance } from './ChartArtBalance';
 import { ChartArtCategories } from './ChartArtCategories';
+import { ChartArtExpense } from './ChartArtExpense';
+import { ChartArtIncome } from './ChartArtIncome';
+import { ChartArtIncomeExpense } from './ChartArtIncomeExpense';
+import { ChartArtNet } from './ChartArtNet';
 import { ChartArtOperations } from './ChartArtOperations';
+import { ChartArtPayday } from './ChartArtPayday';
 import { ChartArtPlanned } from './ChartArtPlanned';
+import { ChartArtRule } from './ChartArtRule';
+import { ChartArtSavings } from './ChartArtSavings';
 import type { ChartArt } from './CHART_PAGES';
 import styles from './ChartArt.module.css';
 
@@ -10,6 +17,13 @@ const ARTS = {
   operations: ChartArtOperations,
   planned: ChartArtPlanned,
   categories: ChartArtCategories,
+  incomeExpense: ChartArtIncomeExpense,
+  income: ChartArtIncome,
+  expense: ChartArtExpense,
+  net: ChartArtNet,
+  rule: ChartArtRule,
+  savings: ChartArtSavings,
+  payday: ChartArtPayday,
 } as const;
 
 /** Маленькая картинка графика 34×34, как у иконок плиток. */

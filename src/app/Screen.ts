@@ -15,6 +15,7 @@ export type Screen =
   | { name: 'payday' }
   | { name: 'plan'; planId: string }
   | { name: 'planned' }
+  | { name: 'rule' }
   | { name: 'savings' }
   | { name: 'search'; chips: readonly SearchChip[] }
   | { name: 'settings' };

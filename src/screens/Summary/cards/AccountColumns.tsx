@@ -6,7 +6,7 @@ import { ColumnRows } from '../../../ui/Columns/ColumnRows';
 import { paletteStyle } from '../../../ui/paletteStyle';
 
 const NO_BALANCE = '—';
-const MAX_ACCOUNTS_IN_COLUMNS = 2;
+const MAX_ACCOUNTS_IN_COLUMNS = 3;
 
 export function AccountColumns({ accounts }: { accounts: readonly Account[] }): React.JSX.Element {
   const items = accounts.map(toColumn);

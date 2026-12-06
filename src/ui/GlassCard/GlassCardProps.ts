@@ -13,7 +13,7 @@ export type GlassCardProps = {
   label?: string;
   onOpen?: (() => void) | undefined;
   art?: ReactNode;
-  artShape?: 'square' | 'wide' | 'fit';
+  artShape?: 'square' | 'wide' | 'fit' | 'spaced';
   foot?: ReactNode;
   footBeside?: boolean;
   children?: ReactNode;

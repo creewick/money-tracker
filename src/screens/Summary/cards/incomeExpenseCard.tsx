@@ -1,8 +1,10 @@
 import { bindScreen } from '../../../app/bindScreen';
+import { gaugeHue } from '../../../charts/gaugeHue';
+import { shareAngle } from '../../../charts/shareAngle';
 import { monthEndVerdict } from '../../../domain/summary/monthEndVerdict';
 import type { MonthTotals } from '../../../domain/summary/MonthTotals';
 import type { GlassCardProps } from '../../../ui/GlassCard/GlassCardProps';
-import { CARD_HUES } from './CARD_HUES';
+import { gaugeShare } from './gaugeShare';
 import { incomeExpenseArt } from './incomeExpenseArt';
 import { IncomeExpenseValue } from './IncomeExpenseValue';
 import { monthProjectionOf } from './monthProjectionOf';
@@ -10,7 +12,7 @@ import { monthTotalsOf } from './monthTotalsOf';
 import { monthVerdict } from './monthVerdict';
 import type { SummaryInput } from './SummaryInput';
 
-const TITLE = 'Доходы и расходы';
+const LOOK = { title: 'Доходы и расходы', artShape: 'spaced' } as const;
 
 export function incomeExpenseCard(input: SummaryInput): GlassCardProps {
   const totals = monthTotalsOf(input);
@@ -23,11 +25,8 @@ function cardParts(input: SummaryInput, totals: MonthTotals, projection: MonthTo
   const children = <IncomeExpenseValue totals={totals} />;
   const art = incomeExpenseArt(totals, projection);
   const foot = footOf(input, totals, projection);
-  return { title: TITLE, hue: hueOf(totals), children, art, foot };
-}
-
-function hueOf({ income, expenses }: MonthTotals): number {
-  return income >= expenses ? CARD_HUES.surplus : CARD_HUES.deficit;
+  const hue = gaugeHue(shareAngle(gaugeShare(totals)));
+  return { ...LOOK, hue, children, art, foot };
 }
 
 function footOf(input: SummaryInput, totals: MonthTotals, projection: MonthTotals | null): string {

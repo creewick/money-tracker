@@ -33,5 +33,6 @@
 }
 
 :root[data-reduce-motion='on'] .clip {
-  animation: none;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
 }

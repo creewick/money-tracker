@@ -36,6 +36,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.columns[data-compact='true'] .value {
+  font-size: 17px;
+}
+
 .unit {
   margin-left: 4px;
   color: var(--label-2);

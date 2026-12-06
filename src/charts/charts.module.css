@@ -122,7 +122,8 @@
 
 :root[data-reduce-motion='on'] .chart,
 :root[data-reduce-motion='on'] .chart * {
-  animation: none !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
 }
 
 .paydayTrack,
@@ -157,5 +158,6 @@
 }
 
 :root[data-reduce-motion='on'] .paydayArc {
-  animation: none;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
 }

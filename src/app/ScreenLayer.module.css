@@ -100,6 +100,7 @@
 
 :root[data-reduce-motion='on'] .layer,
 :root[data-reduce-motion='on'] .layer::before {
-  animation: none !important;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
   transition: none !important;
 }

@@ -10,5 +10,9 @@ export function TrendsScreen(): React.JSX.Element {
   const hasAccounts = useValueStore(accountsState).length > 0;
   const cards = useTrendCards();
   const empty = <Placeholder text={hasAccounts ? NOTHING_CHANGED : NO_STATEMENTS} />;
-  return <Page title="Тренды">{cards.length === 0 ? empty : <CardList cards={cards} />}</Page>;
+  return (
+    <Page title="Тренды" snug>
+      {cards.length === 0 ? empty : <CardList cards={cards} />}
+    </Page>
+  );
 }

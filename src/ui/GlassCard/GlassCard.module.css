@@ -251,3 +251,11 @@
 :root[data-reduce-motion='on'] .link:active {
   transform: none;
 }
+
+.wrap[data-still='true'],
+.wrap[data-still='true'] *,
+.wrap[data-still='true'] *::before,
+.wrap[data-still='true'] *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+}

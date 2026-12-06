@@ -7,6 +7,10 @@
   padding: 18px 14px var(--tabbar-clearance);
 }
 
+.page[data-snug='true'] {
+  padding-top: 8px;
+}
+
 @media (orientation: landscape) and (min-width: 640px) {
   .page {
     max-width: 1120px;

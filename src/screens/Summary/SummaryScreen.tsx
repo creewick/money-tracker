@@ -7,7 +7,7 @@ export function SummaryScreen(): React.JSX.Element {
   const content = useSummaryContent();
   if (content.editable) return <EditableSummary entries={content.entries} />;
   return (
-    <Page title="Сводка">
+    <Page title="Сводка" snug>
       <CardList cards={content.cards} />
     </Page>
   );

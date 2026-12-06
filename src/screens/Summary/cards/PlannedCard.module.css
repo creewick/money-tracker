@@ -27,7 +27,8 @@
 }
 
 :root[data-reduce-motion='on'] .day {
-  animation: none;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
 }
 
 .day[data-flow='expense'] {

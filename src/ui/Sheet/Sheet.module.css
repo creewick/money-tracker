@@ -126,7 +126,8 @@
 }
 
 :root[data-reduce-motion='on'] .box {
-  animation: none;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
 }
 
 .caption {

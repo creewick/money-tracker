@@ -105,5 +105,6 @@
 }
 
 :root[data-reduce-motion='on'] .nowDot {
-  animation: none;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
 }

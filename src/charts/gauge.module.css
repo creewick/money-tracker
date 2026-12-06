@@ -161,7 +161,8 @@
 :root[data-reduce-motion='on'] .gauge,
 :root[data-reduce-motion='on'] .forecastMark,
 :root[data-reduce-motion='on'] .arriving {
-  animation: none;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
 }
 
 :root[data-reduce-motion='on'] .leaving {

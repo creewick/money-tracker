@@ -87,7 +87,8 @@
 }
 
 :root[data-reduce-motion='on'] .indicator[data-flow] {
-  animation: none;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
 }
 
 .tab {

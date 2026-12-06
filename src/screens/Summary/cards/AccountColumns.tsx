@@ -11,7 +11,7 @@ const MAX_ACCOUNTS_IN_COLUMNS = 2;
 export function AccountColumns({ accounts }: { accounts: readonly Account[] }): React.JSX.Element {
   const items = accounts.map(toColumn);
   if (items.length > MAX_ACCOUNTS_IN_COLUMNS) return <ColumnRows items={items} />;
-  return <Columns items={items} />;
+  return <Columns items={items} compact />;
 }
 
 function toColumn(account: Account): ColumnItem {

@@ -10,7 +10,7 @@ export function EditableSummary({ entries }: Props): React.JSX.Element {
   const { on, show, hide } = useSwitch();
   const end = <EditDone editing={on} onDone={hide} />;
   return (
-    <Page title="Сводка" end={end}>
+    <Page title="Сводка" end={end} snug>
       <SummaryBody entries={entries} editing={on} onEdit={show} />
     </Page>
   );

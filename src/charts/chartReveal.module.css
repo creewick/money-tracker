@@ -41,5 +41,6 @@
 
 :root[data-reduce-motion='on'] .mask,
 :root[data-reduce-motion='on'] .content {
-  animation: none;
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
 }

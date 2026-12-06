@@ -8,7 +8,7 @@ export function CardContent(props: GlassCardProps): React.JSX.Element {
     <>
       <CardMain {...props} />
       <CardArt art={props.art} shape={props.artShape} />
-      <CardFoot foot={props.foot} />
+      <CardFoot foot={props.foot} beside={props.footBeside === true} />
     </>
   );
 }

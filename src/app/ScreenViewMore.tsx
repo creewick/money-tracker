@@ -1,0 +1,35 @@
+import { BalanceScreen } from '../screens/Balance/BalanceScreen';
+import { CategoriesScreen } from '../screens/Categories/CategoriesScreen';
+import { IncomeExpenseScreen } from '../screens/IncomeExpense/IncomeExpenseScreen';
+import { MerchantsScreen } from '../screens/Merchants/MerchantsScreen';
+import { MonthsScreen } from '../screens/Months/MonthsScreen';
+import { OperationScreen } from '../screens/Operation/OperationScreen';
+import { OperationsScreen } from '../screens/Operations/OperationsScreen';
+import { ChangePasscodeScreen } from '../screens/Passcode/ChangePasscodeScreen';
+import { PaydayScreen } from '../screens/Payday/PaydayScreen';
+import { PlanScreen } from '../screens/Plan/PlanScreen';
+import { PlannedScreen } from '../screens/Planned/PlannedScreen';
+import { SettingsScreen } from '../screens/Settings/SettingsScreen';
+import type { Screen } from './Screen';
+
+type Rest = Exclude<Screen, { name: 'category' | 'search' | 'account' }>;
+
+const SIMPLE_SCREENS = {
+  balance: BalanceScreen,
+  categories: CategoriesScreen,
+  changePasscode: ChangePasscodeScreen,
+  incomeExpense: IncomeExpenseScreen,
+  merchants: MerchantsScreen,
+  operations: OperationsScreen,
+  payday: PaydayScreen,
+  planned: PlannedScreen,
+  settings: SettingsScreen,
+} as const;
+
+export function ScreenViewMore({ screen }: { screen: Rest }): React.JSX.Element {
+  if (screen.name === 'operation') return <OperationScreen {...screen} />;
+  if (screen.name === 'months') return <MonthsScreen kind={screen.kind} />;
+  if (screen.name === 'plan') return <PlanScreen planId={screen.planId} />;
+  const Simple = SIMPLE_SCREENS[screen.name];
+  return <Simple />;
+}

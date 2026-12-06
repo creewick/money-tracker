@@ -1,14 +1,16 @@
 import { GAUGE_SHAPE } from './GAUGE_SHAPE';
-import { GaugeDot } from './GaugeDot';
+import { gaugeHue } from './gaugeHue';
+import { gaugePoint } from './gaugePoint';
 import styles from './charts.module.css';
 
-export function GaugeMark({ share }: { share: number }): React.JSX.Element {
-  const angle = Math.max(-1, Math.min(1, share)) * GAUGE_SHAPE.sweep;
-  const run = { '--angle': `${String(angle)}deg` };
-  const dot = <GaugeDot side={share < 0 ? 'deficit' : 'surplus'} />;
+type Props = { angle: number; forecast?: boolean; visible?: boolean };
+
+export function GaugeMark({ angle, forecast = false, visible = true }: Props): React.JSX.Element {
+  const { x, y } = gaugePoint(angle);
+  const r = forecast ? GAUGE_SHAPE.forecastMarkRadius : GAUGE_SHAPE.markRadius;
+  const fill = `oklch(var(--mk-l) var(--mk-c) ${String(gaugeHue(angle))})`;
+  const className = forecast ? styles.gaugeForecastMark : undefined;
   return (
-    <g className={styles.gaugeRun} style={run}>
-      {dot}
-    </g>
+    <circle className={className} cx={x} cy={y} r={r} style={{ fill }} data-visible={visible} />
   );
 }

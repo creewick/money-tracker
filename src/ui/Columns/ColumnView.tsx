@@ -5,7 +5,7 @@ import styles from './Columns.module.css';
 
 export function ColumnView({ item }: { item: ColumnItem }): React.JSX.Element {
   return (
-    <div className={styles.column} data-dim={item.dim === true}>
+    <div className={styles.column}>
       <ColumnLabel item={item} />
       <span className={styles.value}>
         {<ValueWithUnit value={item.value} unit={item.unit} unitClass={styles.unit} />}

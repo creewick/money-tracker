@@ -1,3 +1,4 @@
+import type { MonthKind } from '../domain/monthly/MonthKind';
 import type { SearchChip } from '../domain/search/SearchChip';
 
 export type Screen =
@@ -5,8 +6,10 @@ export type Screen =
   | { name: 'balance' }
   | { name: 'category'; categoryId: string }
   | { name: 'categories' }
+  | { name: 'incomeExpense' }
   | { name: 'changePasscode' }
   | { name: 'merchants' }
+  | { name: 'months'; kind: MonthKind }
   | { name: 'operations' }
   | { name: 'operation'; accountId: string; operationKey: string }
   | { name: 'payday' }

@@ -26,8 +26,9 @@ function balanceArt({ forecast, today }: SummaryInput): Pick<GlassCardProps, 'ar
 }
 
 function balanceFoot({ ledger, forecast, today }: SummaryInput): Pick<GlassCardProps, 'foot'> {
-  const split = budgetAccounts(ledger).length >= MIN_ACCOUNTS_TO_SPLIT;
+  const accounts = budgetAccounts(ledger);
+  const split = accounts.length >= MIN_ACCOUNTS_TO_SPLIT;
   const monthEnd = forecast === null ? null : monthEndBalance(forecast.timeline, monthOf(today));
   if (!split && monthEnd === null) return {};
-  return { foot: <BalanceFoot accounts={split ? ledger.accounts : null} monthEnd={monthEnd} /> };
+  return { foot: <BalanceFoot accounts={split ? accounts : null} monthEnd={monthEnd} /> };
 }

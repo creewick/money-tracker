@@ -83,3 +83,26 @@
 .emptyPage {
   height: var(--fill-height, 226px);
 }
+
+.titleEnd {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.upload {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.upload:active {
+  opacity: 0.5;
+}

@@ -65,6 +65,13 @@
   stroke-width: 2;
 }
 
+.nowDot {
+  fill: var(--bal);
+  stroke: var(--bg);
+  stroke-width: 2;
+  animation: now-dot-in 0.3s ease-out 0.7s backwards;
+}
+
 .highlight {
   stroke: var(--label);
   stroke-width: 2;
@@ -80,8 +87,15 @@
   }
 }
 
+@keyframes now-dot-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .lines {
+  .lines,
+  .nowDot {
     animation: none;
   }
 }

@@ -26,20 +26,6 @@
   );
 }
 
-.column[data-dim='true'] .label {
-  color: var(--label-2);
-}
-
-.dot {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin: 0 6px 1px 0;
-  border-radius: 50%;
-  background: var(--c);
-  vertical-align: middle;
-}
-
 .value {
   overflow: hidden;
   font-family: ui-rounded, var(--font);
@@ -50,12 +36,31 @@
   font-variant-numeric: tabular-nums;
 }
 
-.column[data-dim='true'] .value {
-  color: var(--label-2);
-}
-
 .unit {
   margin-left: 4px;
   color: var(--label-2);
   font-weight: 600;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.rowValue {
+  flex-shrink: 0;
+  font-family: ui-rounded, var(--font);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }

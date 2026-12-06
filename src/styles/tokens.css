@@ -34,6 +34,8 @@
   --seg-on: var(--fill-2);
   --blue: #007aff;
   --gz-a: 24%;
+  --mk-l: 0.66;
+  --mk-c: 0.17;
   --bal: oklch(0.66 0.17 285);
   --fc-a: color-mix(in srgb, var(--blue) 55%, var(--cell));
   --fc-b: color-mix(in srgb, var(--blue) 22%, var(--cell));
@@ -80,6 +82,7 @@
     --seg-on: #000;
     --blue: #0a84ff;
     --gz-a: 30%;
+    --mk-l: 0.72;
     --bal: oklch(0.72 0.17 285);
     --fc-a: color-mix(in srgb, var(--blue) 85%, var(--cell));
     --fc-b: color-mix(in srgb, var(--blue) 48%, var(--cell));
@@ -130,6 +133,7 @@
   --seg-on: #000;
   --blue: #0a84ff;
   --gz-a: 30%;
+  --mk-l: 0.72;
   --bal: oklch(0.72 0.17 285);
   --fc-a: color-mix(in srgb, var(--blue) 85%, var(--cell));
   --fc-b: color-mix(in srgb, var(--blue) 48%, var(--cell));

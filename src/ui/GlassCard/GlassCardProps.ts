@@ -10,5 +10,6 @@ export type GlassCardProps = {
   art?: ReactNode;
   artShape?: 'square' | 'wide' | 'fit';
   foot?: ReactNode;
+  footBeside?: boolean;
   children?: ReactNode;
 };

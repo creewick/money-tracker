@@ -5,7 +5,5 @@ export type ColumnItem = {
   label: string;
   value: string;
   unit?: string;
-  dot?: string;
   tint?: CSSProperties;
-  dim?: boolean;
 };

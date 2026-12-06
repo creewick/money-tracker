@@ -1,15 +1,13 @@
-import { Section } from '../../ui/Section/Section';
 import { TileGrid } from '../../ui/Tile/TileGrid';
 import { AccountTiles } from './AccountTiles';
-import { StatementUpload } from './StatementUpload';
+import { StatementUploadSection } from './StatementUploadSection';
 
 export function AccountsSection(): React.JSX.Element {
   return (
-    <Section title="Счета">
+    <StatementUploadSection>
       <TileGrid>
-        <StatementUpload />
         <AccountTiles />
       </TileGrid>
-    </Section>
+    </StatementUploadSection>
   );
 }

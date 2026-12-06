@@ -66,15 +66,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.actionIcon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 26px;
-  color: var(--accent);
-}
-
 .chevron {
   width: 20px;
   height: 20px;

@@ -16,7 +16,7 @@ const base = { categories: BUILTIN_CATEGORIES, today: '2026-12-03' };
 describe('operationsVerdict', () => {
   it('asks for a fresh statement when the last one is a few days old', () => {
     expect(operationsVerdict({ ...base, operations: [], lastStatement: '2026-11-28' })).toBe(
-      'Выписка не обновлялась 5 дней',
+      'Загрузите выписку с\u00A029\u00A0ноября',
     );
     expect(operationsVerdict({ ...base, operations: [], lastStatement: null })).toBe(
       'Загрузите выписку по карте',

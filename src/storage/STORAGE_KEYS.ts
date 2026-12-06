@@ -5,6 +5,7 @@ export const STORAGE_KEYS = {
   categories: 'categories',
   overrides: 'overrides',
   plans: 'plans',
+  summaryLayout: 'summary_layout',
   vault: 'vault',
   lockout: 'lockout',
   cardMonthPrefix,

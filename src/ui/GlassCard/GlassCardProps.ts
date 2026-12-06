@@ -6,7 +6,7 @@ export type GlassCardProps = {
   chroma?: number;
   warm?: boolean;
   label?: string;
-  onOpen?: () => void;
+  onOpen?: (() => void) | undefined;
   art?: ReactNode;
   artShape?: 'square' | 'wide' | 'fit';
   foot?: ReactNode;

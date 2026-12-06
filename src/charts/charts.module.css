@@ -63,6 +63,26 @@
   stroke: color-mix(in srgb, var(--green) var(--gz-a), transparent);
 }
 
+.gaugeDelivery {
+  fill: color-mix(in srgb, var(--orange) var(--gz-a), transparent);
+}
+
+.gaugeRestaurants {
+  fill: color-mix(in srgb, var(--red) var(--gz-a), transparent);
+}
+
+.markDelivery {
+  fill: var(--orange);
+}
+
+.markGroceries {
+  fill: var(--green);
+}
+
+.markUsual {
+  fill-opacity: 0.5;
+}
+
 .gaugeForecastMark {
   fill-opacity: 0.5;
   transform-box: fill-box;

@@ -6,6 +6,7 @@ export type Screen =
   | { name: 'balance' }
   | { name: 'category'; categoryId: string }
   | { name: 'categories' }
+  | { name: 'food' }
   | { name: 'incomeExpense' }
   | { name: 'changePasscode' }
   | { name: 'merchants' }

@@ -11,6 +11,7 @@ export type ChartArt =
   | 'net'
   | 'rule'
   | 'savings'
+  | 'food'
   | 'payday';
 export type ChartPage = { art: ChartArt; title: string; screen: Screen };
 
@@ -25,6 +26,7 @@ export const CHART_PAGES: readonly ChartPage[] = [
   { art: 'expense', title: 'Расходы', screen: { name: 'months', kind: 'expense' } },
   { art: 'net', title: 'Баланс', screen: { name: 'months', kind: 'net' } },
   { art: 'rule', title: '50/30/20', screen: { name: 'rule' } },
+  { art: 'food', title: 'Питание', screen: { name: 'food' } },
   { art: 'savings', title: 'Накопления', screen: { name: 'savings' } },
   { art: 'payday', title: 'До зарплаты', screen: { name: 'payday' } },
 ];

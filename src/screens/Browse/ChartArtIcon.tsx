@@ -1,6 +1,7 @@
 import { ChartArtBalance } from './ChartArtBalance';
 import { ChartArtCategories } from './ChartArtCategories';
 import { ChartArtExpense } from './ChartArtExpense';
+import { ChartArtFood } from './ChartArtFood';
 import { ChartArtIncome } from './ChartArtIncome';
 import { ChartArtIncomeExpense } from './ChartArtIncomeExpense';
 import { ChartArtNet } from './ChartArtNet';
@@ -23,6 +24,7 @@ const ARTS = {
   net: ChartArtNet,
   rule: ChartArtRule,
   savings: ChartArtSavings,
+  food: ChartArtFood,
   payday: ChartArtPayday,
 } as const;
 

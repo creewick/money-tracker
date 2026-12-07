@@ -19,6 +19,7 @@ describe('parseFreedomDeposit', () => {
         { date: '2030-03-03', value: 2512.5 },
       ],
       interest: [{ date: '2030-03-03', value: 12.5 }],
+      topUps: [{ date: '2030-03-02', value: 2000 }],
     });
   });
 

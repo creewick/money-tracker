@@ -4,5 +4,6 @@ export const FREEDOM_DEPOSIT_PATTERNS = {
   closing: /Остаток на конец месяца:\s*(-?[\d\s]+\.\d{2})/,
   rowDate: /^\d{2}\.\d{2}\.\d{4}$/,
   amount: /^-?\d[\d\s]*,\d{2}\s*₸$/,
+  topUp: /Прием вклада/,
   interest: /Выплата процентов/,
 } as const;

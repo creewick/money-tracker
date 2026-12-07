@@ -1,4 +1,5 @@
 import type { Category } from '../../../domain/categories/Category';
+import { badgeCut } from './badgeCut';
 import { MissingChip } from './MissingChip';
 import { OperationChips } from './OperationChips';
 import type { operationsParts } from './operationsParts';
@@ -35,8 +36,10 @@ function SortedPicture(chips: Omit<Props, 'state'>): React.JSX.Element {
 }
 
 function UnsortedPicture({ count }: { count: number }): React.JSX.Element {
+  const { width, mask } = badgeCut(count);
+  const style = { '--badge-width': `${String(width)}px`, '--badge-cut': mask };
   return (
-    <span className={styles.counted}>
+    <span className={styles.counted} style={style}>
       <UnknownChip />
       <span className={styles.badge}>{count}</span>
     </span>

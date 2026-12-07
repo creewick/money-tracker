@@ -1,13 +1,12 @@
 import type { TextLine } from '../../TextLine';
 import type { UnkeyedOperation } from '../../UnkeyedOperation';
-import { assembleRows } from './assembleRows';
-import { findFreedomTable } from './findFreedomTable';
-import { tableCells } from './tableCells';
+import { readFreedomRows } from './readFreedomRows';
 import { toFreedomOperation } from './toFreedomOperation';
 
-export function readFreedomOperations(lines: readonly TextLine[]): UnkeyedOperation[] {
-  const table = findFreedomTable(lines);
-  if (table === null) return [];
-  const rows = assembleRows(tableCells(table.items, table.columns));
-  return rows.flatMap(toFreedomOperation).reverse();
+export function readFreedomOperations(
+  lines: readonly TextLine[],
+  dollarRate: number | null,
+): UnkeyedOperation[] {
+  const rows = readFreedomRows(lines);
+  return rows.flatMap((row) => toFreedomOperation(row, dollarRate)).reverse();
 }

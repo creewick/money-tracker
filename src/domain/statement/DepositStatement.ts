@@ -11,4 +11,5 @@ export type DepositStatement = StatementPeriod & {
   closing: number;
   balances: readonly DatedValue[];
   interest: readonly DatedValue[];
+  topUps?: readonly DatedValue[];
 };

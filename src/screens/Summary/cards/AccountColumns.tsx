@@ -2,16 +2,15 @@ import type { Account } from '../../../domain/accounts/Account';
 import { formatAmount } from '../../../domain/format/formatAmount';
 import { Columns } from '../../../ui/Columns/Columns';
 import type { ColumnItem } from '../../../ui/Columns/ColumnItem';
-import { ColumnRows } from '../../../ui/Columns/ColumnRows';
+import { byBalance } from '../../../domain/accounts/byBalance';
 import { paletteStyle } from '../../../ui/paletteStyle';
 
 const NO_BALANCE = '—';
-const MAX_ACCOUNTS_IN_COLUMNS = 3;
+const ACCOUNT_COLUMNS = 3;
 
 export function AccountColumns({ accounts }: { accounts: readonly Account[] }): React.JSX.Element {
-  const items = accounts.map(toColumn);
-  if (items.length > MAX_ACCOUNTS_IN_COLUMNS) return <ColumnRows items={items} />;
-  return <Columns items={items} compact />;
+  const items = byBalance(accounts).map(toColumn);
+  return <Columns items={items} max={ACCOUNT_COLUMNS} compact fixed />;
 }
 
 function toColumn(account: Account): ColumnItem {

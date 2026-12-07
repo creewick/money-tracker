@@ -7,5 +7,6 @@ export const FREEDOM_CARD_PATTERNS = {
   rowDate: new RegExp(`^${date}$`),
   amount: /^([+-])\s*([\d,]+\.\d{2})/,
   currency: /^[A-Z]{3}$/,
+  purchaseTotal: /^Покупка (-?[\d,]+\.\d{2})\s*₸/m,
   refundPrefix: /^Возврат\.\s*Отмена покупки\s*/,
 } as const;

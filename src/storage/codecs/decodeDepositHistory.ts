@@ -3,5 +3,9 @@ import type { StoredDepositHistory } from '../schemas/storedDepositHistorySchema
 import { fromDatedTuple } from './fromDatedTuple';
 
 export function decodeDepositHistory(stored: StoredDepositHistory): DepositHistory {
-  return { balances: stored.b.map(fromDatedTuple), interest: stored.i.map(fromDatedTuple) };
+  const history = {
+    balances: stored.b.map(fromDatedTuple),
+    interest: stored.i.map(fromDatedTuple),
+  };
+  return stored.t === undefined ? history : { ...history, topUps: stored.t.map(fromDatedTuple) };
 }

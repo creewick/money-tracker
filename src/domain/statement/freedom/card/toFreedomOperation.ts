@@ -4,15 +4,20 @@ import { FREEDOM_CARD_PATTERNS } from './FREEDOM_CARD_PATTERNS';
 import type { FreedomRow } from './FreedomRow';
 import { parseFreedomAmount } from './parseFreedomAmount';
 import { parseLongDate } from '../parseLongDate';
-import { TENGE } from './TENGE';
+import { toTenge } from './toTenge';
 
-export function toFreedomOperation(row: FreedomRow): UnkeyedOperation[] {
+type Money = { amount: number; note: string };
+
+export function toFreedomOperation(row: FreedomRow, rate: number | null): UnkeyedOperation[] {
   const [, sign, digits] = FREEDOM_CARD_PATTERNS.amount.exec(row.amount) ?? [];
-  if (row.currency !== TENGE || sign === undefined || digits === undefined) return [];
-  const amount = parseFreedomAmount(sign, digits);
-  const type = classifyFreedomOperation({ operation: row.operation, details: row.details, amount });
-  const merchant = merchantOf(row.details);
-  return [{ date: parseLongDate(row.date), amount, type, merchant, note: '' }];
+  if (sign === undefined || digits === undefined) return [];
+  const money = toTenge(row, parseFreedomAmount(sign, digits), rate);
+  return money === null ? [] : [describedOperation(row, money)];
+}
+
+function describedOperation(row: FreedomRow, money: Money): UnkeyedOperation {
+  const type = classifyFreedomOperation({ ...row, amount: money.amount });
+  return { date: parseLongDate(row.date), type, merchant: merchantOf(row.details), ...money };
 }
 
 function merchantOf(details: string): string {

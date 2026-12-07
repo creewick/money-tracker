@@ -3,7 +3,7 @@ import { useBalanceForecast } from '../../state/useBalanceForecast';
 import styles from './Browse.module.css';
 import { PlacedTip } from '../../ui/Tooltip/PlacedTip';
 
-const LOOK = { id: 'recurring', icon: 'repeat', title: 'Проверьте регулярные платежи' } as const;
+const LOOK = { id: 'recurring', icon: 'repeat', title: 'Проверь регулярные платежи' } as const;
 
 export function FoundRecurringTip(): React.JSX.Element | null {
   const count = useBalanceForecast()?.model.recurring.length ?? 0;

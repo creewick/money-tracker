@@ -9,5 +9,5 @@ const OPERATIONS = [
 
 export function recurringTipText(count: number): string {
   const found = `${String(count)} ${plural(count, OPERATIONS)}`;
-  return bindShortWords(`Нашли ${found} по выписке. Удалите лишние или добавьте свои.`);
+  return bindShortWords(`Нашли ${found} по выписке. Удали лишние или добавь свои.`);
 }

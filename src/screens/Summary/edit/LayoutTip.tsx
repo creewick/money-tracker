@@ -7,8 +7,8 @@ import styles from './LayoutTip.module.css';
 const TIP = {
   id: 'layout',
   icon: 'hand-heart',
-  title: 'Настройте Сводку под себя',
-  text: bindShortWords('Удерживайте карточку, чтобы изменить порядок или скрыть ненужные.'),
+  title: 'Настрой Сводку под себя',
+  text: bindShortWords('Удерживай карточку, чтобы изменить порядок или скрыть ненужные.'),
 } as const;
 
 export function LayoutTip(): React.JSX.Element | null {

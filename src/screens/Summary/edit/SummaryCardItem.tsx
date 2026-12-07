@@ -1,8 +1,8 @@
 import type { ArrangedCard } from '../ArrangedCard';
-import type { ItemHandlers } from './ItemHandlers';
+import type { ItemHandlers } from '../../../ui/Reorder/ItemHandlers';
 import { ItemFrame } from './ItemFrame';
 import type { FrameState } from './ItemFrame';
-import { useItemPress } from './useItemPress';
+import { useItemPress } from '../../../ui/Reorder/useItemPress';
 
 type Props = ItemHandlers & FrameState & { item: ArrangedCard };
 

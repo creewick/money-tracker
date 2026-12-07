@@ -26,4 +26,5 @@ export const categorySettingsSchema = z.object({
   edits: z.record(z.string(), edit),
   deleted: z.array(z.string()),
   created: z.array(category),
+  order: z.array(z.string()).exactOptional(),
 }) satisfies z.ZodType<CategorySettings>;

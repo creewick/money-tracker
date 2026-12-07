@@ -1,7 +1,7 @@
 import { Page } from '../../../ui/Page/Page';
 import { useSwitch } from '../../../ui/useSwitch';
 import type { ArrangedCard } from '../ArrangedCard';
-import { EditDone } from './EditDone';
+import { EditDone } from '../../../ui/Reorder/EditDone';
 import { SummaryBody } from './SummaryBody';
 
 type Props = { entries: readonly ArrangedCard[] };

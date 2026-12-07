@@ -5,4 +5,5 @@ export type CategorySettings = {
   edits: Readonly<Record<string, CategoryEdit>>;
   deleted: readonly string[];
   created: readonly Category[];
+  order?: readonly string[];
 };

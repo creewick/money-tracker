@@ -1,13 +1,9 @@
 import { useBrowseSearch } from '../../state/useBrowseSearch';
-import { Page } from '../../ui/Page/Page';
-import { BrowseBody } from './BrowseBody';
-import { SearchRow } from './SearchRow';
+import { useSwitch } from '../../ui/useSwitch';
+import { BrowsePage } from './BrowsePage';
 
 export function BrowseScreen(): React.JSX.Element {
   const search = useBrowseSearch();
-  return (
-    <Page title="Обзор" accessory={<SearchRow search={search} />}>
-      <BrowseBody search={search} />
-    </Page>
-  );
+  const { on, show, hide } = useSwitch();
+  return <BrowsePage search={search} editing={on} onEdit={show} onDone={hide} />;
 }

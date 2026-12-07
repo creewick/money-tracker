@@ -1,7 +1,7 @@
 import type { LongPress } from '../../../ui/LongPress/LongPress';
 import type { ArrangedCard } from '../ArrangedCard';
-import { CARD_ID_ATTRIBUTE } from './CARD_ID_ATTRIBUTE';
-import { frameLook } from './frameLook';
+import { CARD_ID_ATTRIBUTE } from '../../../ui/Reorder/CARD_ID_ATTRIBUTE';
+import { frameLook } from '../../../ui/Reorder/frameLook';
 import { ItemCard } from './ItemCard';
 
 export type FrameState = { index: number; editing: boolean; dragging: boolean };

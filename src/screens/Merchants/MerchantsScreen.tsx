@@ -1,12 +1,13 @@
+import { sortMerchantsByName } from '../../domain/merchants/sortMerchantsByName';
 import { useMerchants } from '../../state/useMerchants';
 import { Page } from '../../ui/Page/Page';
-import { TileGrid } from '../../ui/Tile/TileGrid';
-import { MerchantTiles } from '../Browse/MerchantTiles';
+import { EndlessMerchantTiles } from './EndlessMerchantTiles';
 
 export function MerchantsScreen(): React.JSX.Element {
+  const merchants = sortMerchantsByName(useMerchants());
   return (
     <Page title="Продавцы">
-      <TileGrid>{<MerchantTiles merchants={useMerchants()} />}</TileGrid>
+      <EndlessMerchantTiles merchants={merchants} />
     </Page>
   );
 }

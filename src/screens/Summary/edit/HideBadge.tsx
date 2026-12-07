@@ -2,7 +2,7 @@ import { toggleCardHidden } from '../../../domain/summaryLayout/toggleCardHidden
 import { updateSummaryLayout } from '../../../state/updateSummaryLayout';
 import { MinusIcon } from '../../../ui/icons/MinusIcon';
 import { PlusIcon } from '../../../ui/icons/PlusIcon';
-import styles from '../Summary.module.css';
+import styles from '../../../ui/Reorder/Reorder.module.css';
 
 type Props = { id: string; hidden: boolean };
 

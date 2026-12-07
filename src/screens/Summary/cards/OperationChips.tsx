@@ -12,9 +12,11 @@ type Props = {
 
 export function OperationChips({ operations, categories, count }: Props): React.JSX.Element {
   const find = categoryLookup(categories);
-  const chips = operations.slice(0, count).map((operation) => {
+  const chips = operations.slice(0, count).map((operation, index) => {
     const { color, icon } = find(categoryOf(operation, categories));
-    return <IconChip key={operation.key} color={color} icon={icon} solid large />;
+    return (
+      <IconChip key={`${operation.key}:${String(index)}`} color={color} icon={icon} solid large />
+    );
   });
   return <>{chips.reverse()}</>;
 }

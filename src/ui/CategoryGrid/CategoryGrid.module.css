@@ -1,0 +1,107 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 42px);
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 42px;
+  margin: 6px 12px;
+  overflow: hidden;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--label-2);
+  cursor: pointer;
+}
+
+.layer,
+.entering,
+.leaving {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+}
+
+.entering {
+  animation: pop-in 0.34s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.leaving {
+  animation: fade-out 0.2s ease-out both;
+  pointer-events: none;
+}
+
+.cell[data-appearing='true'] {
+  animation: pop-in 0.36s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  animation-delay: calc(var(--appear-order) * 12ms);
+}
+
+.cell span[data-solid] {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    padding 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.cell[data-tapped='true'][aria-pressed='true'] span[data-solid] {
+  animation: pick 0.34s ease-out;
+}
+
+.arrow {
+  width: 22px;
+  height: 22px;
+  rotate: 90deg;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes pick {
+  40% {
+    scale: 0.82;
+  }
+
+  70% {
+    scale: 1.14;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .leaving {
+    display: none;
+  }
+}
+
+:root[data-reduce-motion='on'] .grid * {
+  animation: none !important;
+  transition: none !important;
+}
+
+:root[data-reduce-motion='on'] .leaving {
+  display: none;
+}

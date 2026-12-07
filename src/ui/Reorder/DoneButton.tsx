@@ -1,5 +1,5 @@
-import { CheckIcon } from '../../../ui/icons/CheckIcon';
-import styles from '../../../ui/AddButton/AddButton.module.css';
+import { CheckIcon } from '../icons/CheckIcon';
+import styles from '../AddButton/AddButton.module.css';
 
 const BUTTON = { type: 'button', className: styles.button, 'aria-label': 'Готово' } as const;
 

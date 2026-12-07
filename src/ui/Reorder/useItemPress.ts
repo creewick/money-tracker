@@ -1,8 +1,8 @@
 import { useRef } from 'react';
-import { hapticSelection } from '../../../telegram/hapticSelection';
-import type { LongPress } from '../../../ui/LongPress/LongPress';
-import type { PressFire } from '../../../ui/LongPress/PressFire';
-import { useLongPress } from '../../../ui/LongPress/useLongPress';
+import { hapticSelection } from '../../telegram/hapticSelection';
+import type { LongPress } from '../LongPress/LongPress';
+import type { PressFire } from '../LongPress/PressFire';
+import { useLongPress } from '../LongPress/useLongPress';
 import { dragStartOf } from './dragStartOf';
 import { EDIT_TIMING } from './EDIT_TIMING';
 import type { ItemHandlers } from './ItemHandlers';

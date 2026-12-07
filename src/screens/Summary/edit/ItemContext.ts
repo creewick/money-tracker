@@ -1,9 +1,9 @@
 import type { ArrangedCard } from '../ArrangedCard';
-import type { CardDrag } from './useCardDrag';
+import type { Drag } from '../../../ui/Reorder/Drag';
 
 export type ItemContext = {
   items: readonly ArrangedCard[];
   editing: boolean;
   onEdit: () => void;
-  drag: CardDrag;
+  drag: Drag;
 };

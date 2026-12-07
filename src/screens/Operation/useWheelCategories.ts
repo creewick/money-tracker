@@ -1,9 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
+import { orderForPicker } from '../../domain/categories/orderForPicker';
 import { useCategories } from '../../state/useCategories';
-import { wheelCategories } from './wheelCategories';
+import { categoryLookup } from '../../ui/categoryLookup';
 
-export function useWheelCategories(currentId: string): ReturnType<typeof wheelCategories> {
+type WheelCategories = { ids: string[]; nameOf: (id: string) => string };
+
+export function useWheelCategories(currentId: string, amount: number): WheelCategories {
   const categories = useCategories();
-  const [openedWithId] = useState(currentId);
-  return useMemo(() => wheelCategories(categories, openedWithId), [categories, openedWithId]);
+  const [openedWith] = useState({ currentId, amount });
+  const ids = orderForPicker(categories, openedWith).map((c) => c.id);
+  const lookup = categoryLookup(categories);
+  return { ids, nameOf: (id) => lookup(id).name };
 }

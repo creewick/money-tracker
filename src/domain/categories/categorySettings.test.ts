@@ -29,8 +29,8 @@ describe('category settings', () => {
       'groceries',
       'transport',
       'health',
-      'household',
       'home',
+      'household',
     ]);
   });
 

@@ -1,4 +1,4 @@
-import type { PressFire } from '../../../ui/LongPress/PressFire';
+import type { PressFire } from '../LongPress/PressFire';
 import type { DragState } from './DragState';
 
 export function dragStartOf(id: string, element: HTMLElement, press: PressFire): DragState {

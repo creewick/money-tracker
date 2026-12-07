@@ -1,0 +1,77 @@
+.item {
+  position: relative;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.shaking {
+  animation: shake var(--shake-time) ease-in-out var(--shake-delay) infinite alternate;
+}
+
+@keyframes shake {
+  from {
+    transform: rotate(-0.55deg) translate(0.4px, -0.3px);
+  }
+
+  to {
+    transform: rotate(0.55deg) translate(-0.4px, 0.3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shaking {
+    animation: none;
+  }
+}
+
+:root[data-reduce-motion='on'] .shaking {
+  animation: none;
+}
+
+.dim {
+  opacity: 0.4;
+}
+
+.badge {
+  position: absolute;
+  z-index: 2;
+  top: -9px;
+  left: -9px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cell);
+  box-shadow:
+    0 0 0 0.5px var(--glass-outline),
+    0 2px 8px rgb(0 0 0 / 0.25);
+  color: var(--label);
+  cursor: pointer;
+}
+
+.badge:active {
+  opacity: 0.6;
+}
+
+.ghost {
+  display: grid;
+  position: fixed;
+  z-index: 100;
+  transform: scale(1.04);
+  filter: drop-shadow(0 12px 24px rgb(0 0 0 / 0.3));
+  pointer-events: none;
+}
+
+.slot {
+  display: grid;
+  min-width: 0;
+}
+
+.slot[data-editing='true'] > :first-child {
+  pointer-events: none;
+}

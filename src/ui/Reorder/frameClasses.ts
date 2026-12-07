@@ -1,5 +1,5 @@
-import { cx } from '../../../ui/cx';
-import styles from '../Summary.module.css';
+import { cx } from '../cx';
+import styles from './Reorder.module.css';
 
 type Look = { editing: boolean; dragging: boolean; hidden: boolean };
 

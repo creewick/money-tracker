@@ -8,9 +8,9 @@ type Props = { overview: OverviewText; editing: boolean; hidden: boolean };
 
 export function OverviewBlock({ overview, editing, hidden }: Props): React.JSX.Element {
   return (
-    <section className={styles.overview}>
+    <div className={styles.overview}>
       <OverviewWords overview={overview} dim={hidden} />
       {editing ? <HideBadge id={OVERVIEW_ID} hidden={hidden} /> : null}
-    </section>
+    </div>
   );
 }

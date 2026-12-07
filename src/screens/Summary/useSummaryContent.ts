@@ -15,5 +15,5 @@ export function useSummaryContent(): SummaryContent {
   if (input.ledger.accounts.length === 0) {
     return { editable: false, cards: [emptySummaryCard(openBrowse)] };
   }
-  return { editable: true, entries: arrangeCards(summaryEntries(input), layout) };
+  return { editable: true, input, entries: arrangeCards(summaryEntries(input), layout) };
 }

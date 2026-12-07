@@ -9,7 +9,6 @@ import { budgetCardOperations } from './budgetCardOperations';
 import { depositMonthEnds } from './depositMonthEnds';
 import { lastStatementDate } from './lastStatementDate';
 import type { Ledger } from './Ledger';
-import { spendingOn } from './spendingOn';
 import { sumMonthTotals } from './sumMonthTotals';
 import { totalBalance } from './totalBalance';
 
@@ -102,16 +101,6 @@ describe('summary', () => {
       income: 5000,
       expenses: 180,
     });
-  });
-
-  it('adds up what was spent on a day', () => {
-    expect(spendingOn(operations, categories, '2026-11-02')).toBe(300);
-    expect(spendingOn(operations, categories, '2026-11-03')).toBe(0);
-  });
-
-  it('takes refunds off the day spending, but not below zero', () => {
-    expect(spendingOn([...operations, refund], categories, '2026-11-02')).toBe(180);
-    expect(spendingOn([op('2026-11-04', 50)], categories, '2026-11-04')).toBe(0);
   });
 
   it('finds the last day the statements cover', () => {

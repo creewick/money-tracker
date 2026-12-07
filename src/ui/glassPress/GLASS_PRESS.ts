@@ -1,5 +1,4 @@
 const SPRING_CURVE = 'cubic-bezier(0.3, 1.6, 0.5, 1)';
-const FOLLOW_CURVE = 'cubic-bezier(0.2, 0.8, 0.3, 1)';
 
 const transitionOf = (duration: string, curve: string): string =>
   `scale ${duration} ${curve}, transform ${duration} ${curve}`;
@@ -12,6 +11,7 @@ export const GLASS_PRESS = {
   squeeze: 0.5,
   shiftX: 9,
   shiftY: 6,
-  follow: transitionOf('0.18s', FOLLOW_CURVE),
+  followMs: 45,
+  restShape: [1, 1, 0, 0],
   spring: transitionOf('0.5s', SPRING_CURVE),
 } as const;

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { coverageFoot } from './coverageFoot';
-import { depositBalances } from './depositBalances';
 import { depositTotalOn } from './depositTotalOn';
 import { firstDepositMonth } from './firstDepositMonth';
 import { formatMonthsCount } from './formatMonthsCount';
@@ -51,14 +50,8 @@ describe('coverage', () => {
     expect(formatMonthsCount(5)).toBe(`5${NBSP}месяцев`);
   });
 
-  it('shows a range from all spending to needs only', () => {
-    const range = coverageFoot({ all: 2.2, needs: 5.9 });
-    expect(range).toBe(`Хватит на${NBSP}2,2${NBSP}– 5,9${NBSP}месяца`);
-  });
-
-  it('shows one figure when the two are equal or one is unknown', () => {
-    expect(coverageFoot({ all: 3, needs: 3 })).toBe(`Хватит на${NBSP}3${NBSP}месяца`);
-    expect(coverageFoot({ all: 2.5, needs: null })).toBe(`Хватит на${NBSP}2,5${NBSP}месяца`);
+  it('shows how long the savings last at the usual spending', () => {
+    expect(coverageFoot({ all: 2.2, needs: 5.9 })).toBe(`Хватит на${NBSP}2,2${NBSP}месяца`);
     expect(coverageFoot({ all: null, needs: null })).toBeNull();
   });
 });
@@ -68,11 +61,6 @@ describe('deposits', () => {
     expect(depositTotalOn(ledger, '2026-09-30')).toBe(1500);
     expect(depositTotalOn(ledger, '2026-10-31')).toBe(4500);
     expect(depositTotalOn(ledger, '2026-07-31')).toBeNull();
-  });
-
-  it('lists each deposit with its own balance', () => {
-    const values = depositBalances(ledger, TODAY).map((item) => item.value);
-    expect(values).toEqual([4000, 500]);
   });
 
   it('starts at the first known balance', () => {

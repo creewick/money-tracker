@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   overrides: 'overrides',
   plans: 'plans',
   summaryLayout: 'summary_layout',
+  overview: 'overview',
   appearance: 'appearance',
   vault: 'vault',
   lockout: 'lockout',

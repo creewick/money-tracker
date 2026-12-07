@@ -13,7 +13,7 @@ function toggler(id: string): () => void {
 }
 
 export function HideBadge({ id, hidden }: Props): React.JSX.Element {
-  const label = hidden ? 'Вернуть карточку' : 'Скрыть карточку';
+  const label = hidden ? 'Вернуть на сводку' : 'Скрыть со сводки';
   return (
     <button type="button" className={styles.badge} aria-label={label} onClick={toggler(id)}>
       {hidden ? <PlusIcon /> : <MinusIcon />}

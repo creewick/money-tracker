@@ -10,7 +10,7 @@ export function operationsVerdict(state: OperationsState): string {
   if (state.kind === 'empty') return 'Загрузите выписку по карте';
   if (state.kind === 'stale') return uploadFrom(state.lastStatement);
   if (state.kind === 'sorted') return 'Все операции разобраны';
-  return `Разобрать: ${String(state.count)} ${plural(state.count, OPERATIONS)}`;
+  return `Разобрать ${String(state.count)} ${plural(state.count, OPERATIONS)}`;
 }
 
 function uploadFrom(lastStatement: string): string {

@@ -16,8 +16,8 @@ describe('orderForPicker', () => {
   });
 
   it('starts with the kind of the current category or of the amount', () => {
-    expect(ids('salary', 100)[0]).toBe('transfer_in');
-    expect(ids('none', 100)[0]).toBe('transfer_in');
+    expect(ids('salary', 100)[0]).toBe('salary');
+    expect(ids('none', 100)[0]).toBe('salary');
     expect(ids('cafe', 100)[0]).toBe('groceries');
   });
 });

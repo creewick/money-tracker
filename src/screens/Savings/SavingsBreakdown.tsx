@@ -7,5 +7,5 @@ const DEPOSIT_COLUMNS = 2;
 
 export function SavingsBreakdown({ ledger, today }: SavingsInput): React.JSX.Element {
   const items = depositColumns(depositBalances(ledger, today));
-  return <Columns items={items} max={DEPOSIT_COLUMNS} />;
+  return <Columns items={items} max={DEPOSIT_COLUMNS} large />;
 }

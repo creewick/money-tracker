@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { CARD_HUES } from './CARD_HUES';
+import { effectiveCategories } from '../../../domain/categories/effectiveCategories';
+import { EMPTY_CATEGORY_SETTINGS } from '../../../domain/categories/EMPTY_CATEGORY_SETTINGS';
+import { findPaletteColor } from '../../../domain/palette/findPaletteColor';
+import { categoryLookup } from '../../../ui/categoryLookup';
 import { foodGlow } from './foodGlow';
 
+const categories = effectiveCategories(EMPTY_CATEGORY_SETTINGS);
+const hueOf = (id: string): number => findPaletteColor(categoryLookup(categories)(id).color).hue;
+
 describe('foodGlow', () => {
-  it('is green when food is mostly at home', () => {
-    expect(foodGlow(0.2)).toEqual({ hue: CARD_HUES.foodHome, warm: false });
+  it('takes the groceries color when food is mostly at home', () => {
+    expect(foodGlow(0.2, categories).hue).toBe(hueOf('groceries'));
   });
 
-  it('is yellow when food is mostly out', () => {
-    expect(foodGlow(0.8)).toEqual({ hue: CARD_HUES.foodOut, warm: true });
+  it('takes the delivery color when food is mostly out', () => {
+    expect(foodGlow(0.8, categories).hue).toBe(hueOf('delivery'));
   });
 });

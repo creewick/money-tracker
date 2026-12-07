@@ -1,8 +1,15 @@
 import { foodAngle } from '../../../charts/foodAngle';
 import { foodSideOf } from '../../../charts/foodSideOf';
-import { CARD_HUES } from './CARD_HUES';
+import type { Category } from '../../../domain/categories/Category';
+import { FOOD_CATEGORY_IDS } from '../../../domain/food/FOOD_CATEGORY_IDS';
+import { findPaletteColor } from '../../../domain/palette/findPaletteColor';
+import { categoryLookup } from '../../../ui/categoryLookup';
 
-export function foodGlow(share: number): { hue: number; warm: boolean } {
+type Glow = { hue: number; chroma: number; warm: boolean };
+
+export function foodGlow(share: number, categories: readonly Category[]): Glow {
   const out = foodSideOf(foodAngle(share)) === 'delivery';
-  return { hue: out ? CARD_HUES.foodOut : CARD_HUES.foodHome, warm: out };
+  const id = out ? FOOD_CATEGORY_IDS.delivery : FOOD_CATEGORY_IDS.groceries;
+  const { hue, chroma } = findPaletteColor(categoryLookup(categories)(id).color);
+  return { hue, chroma, warm: out };
 }

@@ -40,6 +40,14 @@
   font-size: 17px;
 }
 
+.columns[data-large='true'] .label {
+  font-size: 16px;
+}
+
+.columns[data-large='true'] .value {
+  font-size: 22px;
+}
+
 .unit {
   margin-left: 4px;
   color: var(--label-2);

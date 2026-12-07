@@ -11,5 +11,5 @@ export function SavingsCoverage(input: SavingsInput): React.JSX.Element | null {
   const saved = depositTotalOn(input.ledger, input.today) ?? 0;
   const items = coverageColumns(savingsCoverage(saved, usualOutlayOf(input)));
   if (items.length === 0) return null;
-  return <Columns items={items} max={COVERAGE_COLUMNS} />;
+  return <Columns items={items} max={COVERAGE_COLUMNS} large />;
 }

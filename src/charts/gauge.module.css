@@ -43,6 +43,7 @@
 }
 
 .income,
+.groceries,
 .expense,
 .delivery,
 .restaurants {
@@ -53,6 +54,11 @@
 
 .income {
   stroke: color-mix(in srgb, var(--green) var(--gz-a), transparent);
+  stroke-dasharray: var(--start) var(--arc-length);
+}
+
+.groceries {
+  stroke: color-mix(in srgb, var(--food-groceries) var(--gz-a), transparent);
   stroke-dasharray: var(--start) var(--arc-length);
 }
 
@@ -68,25 +74,25 @@
 }
 
 .delivery {
-  stroke: color-mix(in srgb, var(--orange) var(--gz-a), transparent);
+  stroke: color-mix(in srgb, var(--food-delivery) var(--gz-a), transparent);
   stroke-dasharray: max(0, calc(var(--arc-k) * (var(--split) - var(--gap-after) - var(--angle))))
     var(--arc-length);
   stroke-dashoffset: calc(-1 * var(--start));
 }
 
 .restaurants {
-  stroke: color-mix(in srgb, var(--red) var(--gz-a), transparent);
+  stroke: color-mix(in srgb, var(--food-restaurants) var(--gz-a), transparent);
   stroke-dasharray: max(0, calc(var(--arc-k) * (var(--sweep) - var(--split) - var(--gap-before))))
     var(--arc-length);
   stroke-dashoffset: calc(-1 * var(--arc-k) * (var(--split) + var(--gap-before) + var(--sweep)));
 }
 
 .capDelivery {
-  fill: color-mix(in srgb, var(--orange) var(--gz-a), transparent);
+  fill: color-mix(in srgb, var(--food-delivery) var(--gz-a), transparent);
 }
 
 .capRestaurants {
-  fill: color-mix(in srgb, var(--red) var(--gz-a), transparent);
+  fill: color-mix(in srgb, var(--food-restaurants) var(--gz-a), transparent);
 }
 
 .mark {
@@ -94,11 +100,11 @@
 }
 
 .markDelivery {
-  fill: var(--orange);
+  fill: var(--food-delivery);
 }
 
 .markGroceries {
-  fill: var(--green);
+  fill: var(--food-groceries);
 }
 
 .markUsual {

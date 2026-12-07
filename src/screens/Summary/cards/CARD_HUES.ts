@@ -5,8 +5,6 @@ export const CARD_HUES = {
   planned: 263,
   payday: 65,
   rule: 268,
-  foodOut: 85,
-  foodHome: 145,
   ruleNeed: 268,
   ruleWant: 35,
   ruleSave: 180,

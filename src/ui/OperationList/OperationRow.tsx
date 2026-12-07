@@ -11,7 +11,7 @@ export function OperationRow({ record }: { record: OperationRecord }): React.JSX
   return (
     <button type="button" className={styles.row} onClick={useOpenOperation(record)}>
       <IconChip color={color} icon={icon} solid />
-      <OperationText operation={record.operation} categoryName={name} />
+      <OperationText record={record} categoryName={name} />
       <OperationAmount amount={record.operation.amount} internal={kind === 'internal'} />
     </button>
   );

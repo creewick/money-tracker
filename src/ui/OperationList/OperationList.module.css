@@ -73,6 +73,26 @@
   font-size: 14px;
 }
 
+.subline {
+  display: flex;
+  min-width: 0;
+}
+
+.account {
+  flex: none;
+  max-width: 50%;
+  overflow: hidden;
+  color: var(--label-2);
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.account::before {
+  content: '·';
+  margin: 0 4px;
+}
+
 .amount {
   font-size: 17px;
   white-space: nowrap;

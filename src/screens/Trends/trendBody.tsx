@@ -6,7 +6,7 @@ import { TrendFigures } from './TrendFigures';
 export function trendBody(trend: Trend, color: string): GlassCardProps {
   return {
     children: <TrendFigures trend={trend} />,
-    art: <TrendBars values={trend.values} usual={trend.usual} color={color} />,
+    art: <TrendBars {...trend} color={color} />,
     artShape: 'fit',
   };
 }

@@ -1,16 +1,14 @@
 import { Page } from '../../ui/Page/Page';
-import { AppearanceSection } from './AppearanceSection';
-import { DataSection } from './DataSection';
+import { EraseButton } from './EraseButton';
 import { PasscodeSection } from './PasscodeSection';
-import { SummarySection } from './SummarySection';
+import { PreferenceSections } from './PreferenceSections';
 
 export function SettingsScreen(): React.JSX.Element {
   return (
     <Page title="Настройки">
       <PasscodeSection />
-      <AppearanceSection />
-      <SummarySection />
-      <DataSection />
+      <PreferenceSections />
+      <EraseButton />
     </Page>
   );
 }

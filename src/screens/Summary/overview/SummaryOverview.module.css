@@ -6,7 +6,7 @@
 .title {
   overflow: hidden;
   margin: 0 0 6px;
-  font-size: 34px;
+  font-size: min(34px, 9vw);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;

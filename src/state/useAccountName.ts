@@ -1,7 +1,6 @@
-import { accountsState } from './accountsState';
-import { useValueStore } from './useValueStore';
+import { useAccounts } from './useAccounts';
 
 export function useAccountName(accountId: string): string {
-  const accounts = useValueStore(accountsState);
+  const accounts = useAccounts();
   return accounts.find((account) => account.id === accountId)?.name ?? '';
 }

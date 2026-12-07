@@ -1,0 +1,8 @@
+.underCard {
+  --arrow-right: calc(50% - 9px);
+
+  position: relative;
+  z-index: 5;
+  height: 0;
+  margin-top: -10px;
+}

@@ -4,7 +4,7 @@ import { NBSP } from '../format/NBSP';
 import { plural } from '../format/plural';
 import type { OperationsState } from './OperationsState';
 
-const OPERATIONS = ['операция', 'операции', 'операций'] as const;
+const OPERATIONS = ['операцию', 'операции', 'операций'] as const;
 
 export function operationsVerdict(state: OperationsState): string {
   if (state.kind === 'empty') return 'Загрузите выписку по карте';

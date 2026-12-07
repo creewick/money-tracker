@@ -1,11 +1,10 @@
 import type { Snapshot } from '../storage/readSnapshot';
-import { loadAppearanceState } from './loadAppearanceState';
 import { loadAccountsState } from './loadAccountsState';
 import { loadCategoriesState } from './loadCategoriesState';
 import { loadLedgerState } from './loadLedgerState';
 import { loadOverridesState } from './loadOverridesState';
 import { loadPlansState } from './loadPlansState';
-import { loadSummaryState } from './loadSummaryState';
+import { loadViewState } from './loadViewState';
 import { snapshotStore } from './snapshotStore';
 
 export async function loadStateFrom(snapshot: Snapshot): Promise<void> {
@@ -13,8 +12,7 @@ export async function loadStateFrom(snapshot: Snapshot): Promise<void> {
   await loadCategoriesState(store);
   await loadOverridesState(store);
   await loadPlansState(store);
-  await loadSummaryState(store);
-  await loadAppearanceState(store);
+  await loadViewState(store);
   await loadAccountsState(store);
   await loadLedgerState(store);
 }

@@ -7,6 +7,7 @@ export const STORAGE_KEYS = {
   plans: 'plans',
   summaryLayout: 'summary_layout',
   overview: 'overview',
+  tips: 'tips',
   appearance: 'appearance',
   vault: 'vault',
   lockout: 'lockout',

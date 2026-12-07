@@ -33,6 +33,9 @@ describe('operationsVerdict', () => {
         findOperationsState({ ...fresh, operations: [op('TEST SHOP'), op('UNKNOWN PLACE')] }),
       ),
     ).toBe('Разобрать 2 операции');
+    expect(
+      operationsVerdict(findOperationsState({ ...fresh, operations: [op('UNKNOWN PLACE')] })),
+    ).toBe('Разобрать 1 операцию');
     expect(operationsVerdict(findOperationsState({ ...fresh, operations: [op('WOLT.COM')] }))).toBe(
       'Все операции разобраны',
     );

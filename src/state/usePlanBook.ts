@@ -1,8 +1,8 @@
-import { hiddenRecurringState } from './hiddenRecurringState';
-import { plansState } from './plansState';
-import { useValueStore } from './useValueStore';
 import type { PlanBook } from '../domain/plans/PlanBook';
+import { hiddenRecurringState } from './hiddenRecurringState';
+import { usePlans } from './usePlans';
+import { useValueStore } from './useValueStore';
 
 export function usePlanBook(): PlanBook {
-  return { plans: useValueStore(plansState), hidden: useValueStore(hiddenRecurringState) };
+  return { plans: usePlans(), hidden: useValueStore(hiddenRecurringState) };
 }

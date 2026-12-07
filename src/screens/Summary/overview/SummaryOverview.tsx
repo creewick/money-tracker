@@ -1,11 +1,11 @@
-import { useSummaryLayout } from '../../../state/useSummaryLayout';
+import { welcomeOverview } from '../../../domain/overview/welcomeOverview';
+import { useDemoLedger } from '../../../state/useDemoLedger';
+import { currentTelegramUser } from '../../../telegram/currentTelegramUser';
+import { ChosenOverview } from './ChosenOverview';
 import { OverviewBlock } from './OverviewBlock';
-import { OVERVIEW_ID } from './OVERVIEW_ID';
-import { useOverview } from './useOverview';
 
-export function SummaryOverview({ editing }: { editing: boolean }): React.JSX.Element | null {
-  const overview = useOverview();
-  const hidden = useSummaryLayout().hidden.includes(OVERVIEW_ID);
-  if (overview === null || (hidden && !editing)) return null;
-  return <OverviewBlock overview={overview} editing={editing} hidden={hidden} />;
+export function SummaryOverview({ editing }: { editing: boolean }): React.JSX.Element {
+  if (useDemoLedger() === null) return <ChosenOverview editing={editing} />;
+  const welcome = welcomeOverview(currentTelegramUser()?.firstName ?? '');
+  return <OverviewBlock overview={welcome} editing={false} hidden={false} />;
 }

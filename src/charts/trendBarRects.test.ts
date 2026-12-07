@@ -22,4 +22,11 @@ describe('trendBarRects', () => {
     const { bars, usualY } = trendBarRects([10, 10], 10);
     expect(usualY).toBeCloseTo(bars[0]?.y ?? 0);
   });
+
+  it('рисует низкий график на том же основании', () => {
+    const { bars } = trendBarRects([10, 10], 10, TREND_BARS.steadyHeight);
+    const height = TREND_BARS.steadyHeight / TREND_BARS.headroom;
+    expect(bars[0]?.height).toBeCloseTo(height);
+    expect(bars[0]?.y).toBeCloseTo(TREND_BARS.height - height);
+  });
 });

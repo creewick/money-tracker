@@ -1,7 +1,5 @@
 .tooltip {
   composes: edge from '../../styles/glassSurface.module.css';
-  --tooltip-fill: color-mix(in srgb, var(--cell) 88%, var(--label));
-
   position: absolute;
   top: calc(100% + 4px);
   right: 0;
@@ -12,26 +10,55 @@
   gap: 14px;
   padding: 20px 18px;
   border-radius: 30px;
-  background: var(--tooltip-fill);
   box-shadow:
     0 0 0 0.5px var(--glass-outline),
     0 8px 32px rgb(0 0 0 / 24%);
   color: var(--label);
-  transform-origin: calc(100% - var(--arrow-right, 74px) - 9px) -7px;
+  transform-origin: calc(100% - var(--arrow-right, 74px) - 9px) -9px;
   animation: grow 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s both;
+}
+
+.tooltip::before {
+  --notch-start: calc(100% - var(--arrow-right, 74px) - 21px);
+  --notch-end: calc(100% - var(--arrow-right, 74px) + 3px);
+
+  clip-path: polygon(
+    0 0,
+    var(--notch-start) 0,
+    var(--notch-start) 2px,
+    var(--notch-end) 2px,
+    var(--notch-end) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.pane,
+.tooltip::after {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}
+
+.pane {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
 }
 
 .tooltip::after {
   content: '';
   position: absolute;
-  top: -7px;
+  top: -9px;
   right: var(--arrow-right, 74px);
   width: 18px;
   height: 18px;
   border-top: 1px solid var(--glass-rim-edge);
   border-left: 1px solid var(--glass-rim-edge);
   border-radius: 4px 0;
-  background: var(--tooltip-fill);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
   transform: rotate(45deg);
 }
 
@@ -95,8 +122,16 @@
 
 @keyframes grow {
   from {
-    opacity: 0;
-    transform: scale(0.2);
+    transform: scale(0);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .pane,
+  .tooltip::after {
+    background: var(--glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 

@@ -181,7 +181,7 @@
 
 .value {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 7px;
   font-family: ui-rounded, var(--font);
   font-size: var(--value-size, 23px);

@@ -11,7 +11,9 @@ type Categories = readonly Category[];
 
 export function operationRecords(ledger: Ledger, categories: Categories): OperationRecord[] {
   const cards = [...ledger.cardMonths].flatMap(([accountId, months]) =>
-    accountOperations(months).map((operation) => toRecord(operation, accountId, categories)),
+    accountOperations(months)
+      .reverse()
+      .map((operation) => toRecord(operation, accountId, categories)),
   );
   const records = [...cards, ...interestRecords(ledger)];
   return records.sort((a, b) => b.operation.date.localeCompare(a.operation.date));

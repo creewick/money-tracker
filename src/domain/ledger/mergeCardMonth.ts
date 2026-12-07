@@ -12,7 +12,8 @@ export function mergeCardMonth(
   { current, statement, balances }: MonthInput,
 ): CardMonth {
   const freshOperations = inMonth(statement.operations, month);
-  const operations = replaceWithin(current.operations, freshOperations, statement).reverse();
+  const kept = [...current.operations].reverse();
+  const operations = replaceWithin(kept, freshOperations, statement).reverse();
   const merged = replaceWithin(current.balances, inMonth(balances, month), statement);
   return { operations, balances: merged, sources: mergeSources(current.sources, statement) };
 }

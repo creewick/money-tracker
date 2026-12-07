@@ -59,6 +59,14 @@ describe('mergeCardStatement', () => {
     ]);
   });
 
+  it('keeps the order within a day that another period does not cover', () => {
+    const day = [operation('2026-11-01', -1), operation('2026-11-01', -2)];
+    const early = mergeCardStatement(new Map(), statement(['2026-11-01', '2026-11-01'], day, 0));
+    const next = statement(['2026-11-02', '2026-11-02'], [], 0);
+    const merged = mergeCardStatement(early, next).get('2026-11');
+    expect(merged?.operations.map((o) => o.amount)).toEqual([-2, -1]);
+  });
+
   it('replaces what a newer statement covers and keeps the rest', () => {
     const second = statement(['2026-11-02', '2026-11-03'], [operation('2026-11-03', -20)], 830);
     const november = mergeCardStatement(months, second).get('2026-11');

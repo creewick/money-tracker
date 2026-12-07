@@ -5,7 +5,5 @@ const OPERATIONS = ['операцию', 'операции', 'операций'] 
 
 export function unsortedTipText(count: number): string {
   const found = `${String(count)} ${plural(count, OPERATIONS)}`;
-  return bindShortWords(
-    `Выписка разобралась на категории. Не смогли распознать ${found}.`,
-  );
+  return bindShortWords(`Выписка разобралась на категории. Не смогли распознать ${found}.`);
 }

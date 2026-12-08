@@ -1,5 +1,5 @@
 import { LOCK_AFTER_OPTIONS } from '../../domain/passcode/LOCK_AFTER_OPTIONS';
-import { PASSCODE } from '../../domain/passcode/PASSCODE';
+import { chosenLockAfter } from '../../domain/passcode/chosenLockAfter';
 import { vaultState } from '../../state/lock/vaultState';
 import { setLockAfter } from '../../state/lock/setLockAfter';
 import { useValueStore } from '../../state/useValueStore';
@@ -17,7 +17,7 @@ const select = (value: string): void => {
 };
 
 export function LockAfterField(): React.JSX.Element {
-  const lockAfter = useValueStore(vaultState)?.lockAfter ?? PASSCODE.defaultLockAfterMinutes;
+  const lockAfter = chosenLockAfter(useValueStore(vaultState));
   const value = lockAfterValue(lockAfter);
   return <SelectField label="Запрашивать код" value={value} options={OPTIONS} onChange={select} />;
 }

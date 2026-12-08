@@ -26,7 +26,7 @@ describe('operationsVerdict', () => {
     ).toBe('Загрузите выписку по карте');
   });
 
-  it('counts this month’s operations still to sort out, or says all are sorted', () => {
+  it('counts this week’s operations still to sort out, or says all are sorted', () => {
     const fresh = { ...base, lastStatement: '2026-12-02' };
     expect(
       operationsVerdict(
@@ -39,5 +39,14 @@ describe('operationsVerdict', () => {
     expect(operationsVerdict(findOperationsState({ ...fresh, operations: [op('WOLT.COM')] }))).toBe(
       'Все операции разобраны',
     );
+  });
+
+  it('counts from Monday, even when the week started last month', () => {
+    const operations = [
+      { ...op('TEST SHOP'), date: '2026-11-29' },
+      { ...op('UNKNOWN PLACE'), date: '2026-11-30' },
+    ];
+    const state = findOperationsState({ ...base, operations, lastStatement: '2026-12-02' });
+    expect(operationsVerdict(state)).toBe('Разобрать 1 операцию');
   });
 });

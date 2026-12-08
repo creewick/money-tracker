@@ -22,9 +22,16 @@ describe('overviewCandidates', () => {
     expect(ids).not.toContain('pace-low');
   });
 
-  it('counts unsorted operations', () => {
-    const operations = [1, 2, 3, 4, 5].map((n) => spend(`2026-11-0${String(n)}`, 100, 'none'));
-    expect(idsOf(operations)).toContain('unsorted');
+  it('counts this week’s unsorted operations', () => {
+    const fiveFrom = (day: number): string[] =>
+      idsOf([0, 1, 2, 3, 4].map((n) => spend(`2026-11-${String(day + n)}`, 100, 'none')));
+    expect(fiveFrom(16)).toContain('unsorted');
+    expect(fiveFrom(10)).not.toContain('unsorted');
+  });
+
+  it('compares unsorted money with this week’s spending', () => {
+    const week = [spend('2026-11-16', 10000), spend('2026-11-17', 2000, 'none')];
+    expect(idsOf([spend('2026-11-02', 100000), ...week])).toContain('unsorted');
   });
 
   it('leaves no placeholder in any text', () => {

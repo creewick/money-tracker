@@ -33,3 +33,15 @@
 .link:active {
   opacity: 0.5;
 }
+
+.smallHeader {
+  padding: 0 4px 6px 16px;
+}
+
+.smallTitle {
+  color: var(--label-2);
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}

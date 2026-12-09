@@ -4,7 +4,7 @@ import { AppearanceSwitch } from './AppearanceSwitch';
 
 export function AppearanceSection(): React.JSX.Element {
   return (
-    <Section title="Внешний вид">
+    <Section title="Внешний вид" small>
       <FormGroup>
         <AppearanceSwitch field="reduceTransparency" label="Понизить прозрачность" />
         <AppearanceSwitch field="reduceMotion" label="Уменьшить движение" />

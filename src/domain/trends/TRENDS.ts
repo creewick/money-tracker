@@ -38,13 +38,3 @@ export const TRENDS = {
   weekdayDays: 7,
   weekdayWeeks: 8,
 } as const;
-
-export const SPENDING_SKIPPED: ReadonlySet<string> = new Set(['none', 'travel']);
-export const HABIT_SKIPPED: ReadonlySet<string> = new Set([
-  'none',
-  'travel',
-  'home',
-  'transfer_out',
-  'cash',
-]);
-export const BIG_SKIPPED: ReadonlySet<string> = new Set(['home', 'transfer_out', 'cash']);

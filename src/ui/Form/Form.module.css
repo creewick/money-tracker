@@ -77,6 +77,11 @@
   background: var(--green);
 }
 
+.switch:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
 .switch:checked::after {
   transform: translateX(20px);
 }

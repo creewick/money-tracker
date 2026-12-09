@@ -28,7 +28,7 @@ function withForecast(operations: StatementOperation[]) {
 
 describe('overviewCandidates with a forecast', () => {
   it('notices the salary and the month going well', () => {
-    const operations = MONTHS.flatMap((m) => [spend(`${m}-03`, 50000, 'home'), salary(m)]);
+    const operations = MONTHS.flatMap((m) => [spend(`${m}-03`, 50000, 'shopping'), salary(m)]);
     const ids = overviewCandidates(withForecast(operations)).map((c) => c.id);
     expect(ids).toEqual(expect.arrayContaining(['salary-in', 'month-plus', 'fallback']));
   });

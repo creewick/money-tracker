@@ -9,13 +9,3 @@ export const LAST_WEEKDAY_PHRASES = [
 ] as const;
 
 export const WEEKDAY_SHORT = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'] as const;
-
-export const USUAL_ON_WEEKDAYS = [
-  'Обычно по понедельникам',
-  'Обычно по вторникам',
-  'Обычно по средам',
-  'Обычно по четвергам',
-  'Обычно по пятницам',
-  'Обычно по субботам',
-  'Обычно по воскресеньям',
-] as const;

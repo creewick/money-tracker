@@ -1,8 +1,0 @@
-.sentence {
-  composes: sentence from './TrendFigures.module.css';
-}
-
-.amount {
-  border-top: 0.5px solid var(--sep);
-  padding-top: 12px;
-}

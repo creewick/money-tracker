@@ -12,6 +12,7 @@
   gap: 8px;
   border-top: 0.5px solid var(--sep);
   padding-top: 12px;
+  padding-bottom: 6px;
 }
 
 .row {
@@ -37,13 +38,26 @@
 }
 
 .current {
+  --bar-color: oklch(
+    min(var(--cl, var(--chip-l)), var(--ink-l)) calc(var(--chip-c) * var(--k, 1)) var(--h, 155)
+  );
   color: #fff;
 }
 
+.current .amount {
+  text-shadow:
+    1px 0 var(--bar-color),
+    -1px 0 var(--bar-color),
+    0 1px var(--bar-color),
+    0 -1px var(--bar-color),
+    1px 1px var(--bar-color),
+    -1px -1px var(--bar-color),
+    1px -1px var(--bar-color),
+    -1px 1px var(--bar-color);
+}
+
 .current .fill {
-  background: oklch(
-    min(var(--cl, var(--chip-l)), var(--ink-l)) calc(var(--chip-c) * var(--k, 1)) var(--h, 155)
-  );
+  background: var(--bar-color);
 }
 
 .label {

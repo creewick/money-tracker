@@ -1,8 +1,8 @@
 export const TENGE_UNIT = '₸';
 export const USUAL_LABEL = 'Обычно';
 export const BIG_PURCHASE_TITLE = 'Крупная покупка';
+export const PURCHASE_LABEL = 'Покупка';
 export const PURCHASE_FORMS = ['покупка', 'покупки', 'покупок'] as const;
-export const PERIOD_DASH = '–';
 export const NOTHING_MARK = '';
 export const PERCENT_PREPOSITION = 'на';
 export const TIMES_PREPOSITION = 'в';

@@ -97,13 +97,35 @@ describe('траты по категориям', () => {
     expect(trendsOf(bump(MONTH))?.trends).toEqual([]);
   });
 
-  it('пропускает поездки', () => {
+  it('не показывает категории, скрытые по умолчанию', () => {
     const trip = (m: string) => [
       spend(on(m, 1), m === MONTH ? 90000 : 20000, 'travel'),
       spend(on(m, 20), 1, 'cafe'),
     ];
-    const ids = trendsOf(inEveryMonth(trip))?.trends.map((t) => t.categoryId);
+    const ids = trendsOf(inEveryMonth(trip))?.all.map((t) => t.categoryId);
     expect(ids).not.toContain('travel');
+  });
+
+  it('показывает скрытую по умолчанию категорию, когда её включили', () => {
+    const trip = (m: string) => [
+      spend(on(m, 1), m === MONTH ? 90000 : 20000, 'travel'),
+      spend(on(m, 20), 1, 'cafe'),
+    ];
+    const enabled = categories.map((c) => (c.id === 'travel' ? { ...c, showInTrends: true } : c));
+    const input = { records: inEveryMonth(trip), categories: enabled, last: LAST };
+    const ids = buildTrends({ ...input, regularKeys: NO_KEYS, hiddenMerchants: NO_KEYS })?.all.map(
+      (t) => t.categoryId,
+    );
+    expect(ids).toContain('travel');
+  });
+
+  it.each(['none', 'cash', 'transfer_out'])('никогда не показывает «%s»', (id) => {
+    const make = (m: string) => [
+      spend(on(m, 1), m === MONTH ? 90000 : 20000, id),
+      spend(on(m, 20), 1, 'cafe'),
+    ];
+    const ids = trendsOf(inEveryMonth(make))?.all.map((t) => t.categoryId);
+    expect(ids).not.toContain(id);
   });
 });
 
@@ -145,9 +167,9 @@ describe('крупная покупка', () => {
     expect(big?.share).toBeCloseTo(120000 / 129000);
   });
 
-  it('не берёт жильё и регулярные платежи', () => {
-    const rent = shop(spend(on(MONTH, 19), 120000, 'home'), 'BIG SHOP');
-    expect(trendsOf([...small, rent])?.big).toBeNull();
+  it('не берёт переводы и регулярные платежи', () => {
+    const transfer = shop(spend(on(MONTH, 19), 120000, 'transfer_out'), 'BIG SHOP');
+    expect(trendsOf([...small, transfer])?.big).toBeNull();
     expect(trendsOf([...small, sofa], new Set(['buy:BIG SHOP']))?.big).toBeNull();
   });
 

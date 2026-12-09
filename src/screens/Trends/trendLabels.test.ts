@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NBSP } from '../../domain/format/NBSP';
 import type { Trend } from '../../domain/trends/Trend';
 import { periodLabel } from './periodLabel';
 import { trendChips } from './trendChips';
@@ -18,30 +19,36 @@ const BASE: Trend = {
 };
 
 describe('periodLabel', () => {
-  it('shows the days since the start of the month', () => {
-    expect(periodLabel(BASE)).toBe('1–16 октября');
+  it('shows the month name for month trends', () => {
+    expect(periodLabel(BASE)).toBe('Октябрь');
   });
 
-  it('shows a single day without a range', () => {
-    expect(periodLabel({ ...BASE, cutDay: 1 })).toBe('1 октября');
-  });
-
-  it('shows the month name for whole-month trends', () => {
+  it('shows the same month name for whole-month trends', () => {
     expect(periodLabel({ ...BASE, kind: 'income' })).toBe('Октябрь');
   });
 
   it('shows the weekday and the date for a weekday trend', () => {
-    expect(periodLabel({ ...BASE, kind: 'weekday', categoryId: 'w:4' })).toBe('Пт, 16 октября');
+    expect(periodLabel({ ...BASE, kind: 'weekday', categoryId: 'w:4' })).toBe(
+      `Пт, 16${NBSP}октября`,
+    );
   });
 });
 
 describe('usualLabel', () => {
-  it('is plain for ordinary trends', () => {
-    expect(usualLabel(BASE)).toBe('Обычно');
+  it('counts the days for partial-month trends', () => {
+    expect(usualLabel(BASE)).toBe(`Обычно за 16${NBSP}дней`);
   });
 
-  it('names the weekday for weekday trends', () => {
-    expect(usualLabel({ ...BASE, kind: 'weekday', categoryId: 'w:4' })).toBe('Обычно по пятницам');
+  it('declines a single day', () => {
+    expect(usualLabel({ ...BASE, cutDay: 1 })).toBe(`Обычно за 1${NBSP}день`);
+  });
+
+  it('is plain for whole-month trends', () => {
+    expect(usualLabel({ ...BASE, kind: 'savings' })).toBe('Обычно');
+  });
+
+  it('names the short weekday for weekday trends', () => {
+    expect(usualLabel({ ...BASE, kind: 'weekday', categoryId: 'w:6' })).toBe('Обычно по Вс');
   });
 });
 

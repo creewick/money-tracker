@@ -1,4 +1,4 @@
-import { isShownInTrends } from '../../domain/categories/isShownInTrends';
+import { isTrended } from '../../domain/categories/isTrended';
 import { isMerchantShownInTrends } from '../../domain/merchants/isMerchantShownInTrends';
 import type { MerchantSummary } from '../../domain/merchants/MerchantSummary';
 import { merchantSubject } from '../../domain/trends/merchantSubject';
@@ -9,5 +9,5 @@ export function useMerchantTrendsSubject({ key, categoryId }: MerchantSummary): 
   const settings = useMerchantSettings();
   const category = useCategories().find((c) => c.id === categoryId);
   const shown = isMerchantShownInTrends(settings, key) && category !== undefined;
-  return shown && isShownInTrends(category) ? merchantSubject(key) : null;
+  return shown && isTrended(category) ? merchantSubject(key) : null;
 }

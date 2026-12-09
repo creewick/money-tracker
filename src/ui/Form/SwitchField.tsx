@@ -7,6 +7,7 @@ import styles from './Form.module.css';
 type SwitchFieldProps = {
   label: string;
   checked: boolean;
+  disabled?: boolean | undefined;
   onChange: (checked: boolean) => void;
   onInfo?: InfoHandler | undefined;
 };

@@ -44,7 +44,16 @@
   text-overflow: ellipsis;
 }
 
+.title:has(+ .value) {
+  flex: none;
+}
+
 .value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
   color: var(--label-2);
   font-size: 17px;
   font-variant-numeric: tabular-nums;

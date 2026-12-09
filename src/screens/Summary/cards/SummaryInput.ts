@@ -8,5 +8,6 @@ export type SummaryInput = {
   today: string;
   categories: readonly Category[];
   forecast: BalanceForecast | null;
+  hiddenMerchants: ReadonlySet<string>;
   open: (screen: Screen) => void;
 };

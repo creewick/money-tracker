@@ -8,10 +8,7 @@ import type { TrendsFrame } from './TrendsFrame';
 export function viewHabits(purchases: readonly Purchase[], frame: TrendsFrame): HabitView {
   const { month, cutDay, history } = frame;
   const upTo = (m: string, day: number) => monthAmounts(purchasesUpTo(purchases, m, day));
-  return {
-    month,
-    whole: history.map((m) => upTo(m, TRENDS.wholeMonth)),
-    cut: history.map((m) => upTo(m, cutDay)),
-    now: upTo(month, TRENDS.wholeMonth),
-  };
+  const whole = history.map((m) => upTo(m, TRENDS.wholeMonth));
+  const cut = history.map((m) => upTo(m, cutDay));
+  return { month, cutDay, whole, cut, now: upTo(month, TRENDS.wholeMonth) };
 }

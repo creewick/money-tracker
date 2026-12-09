@@ -11,6 +11,7 @@ const edit = z.object({
   color: color.exactOptional(),
   icon: icon.exactOptional(),
   required: z.boolean().exactOptional(),
+  showInTrends: z.boolean().exactOptional(),
 });
 const category = z.object({
   id: z.string(),
@@ -20,6 +21,7 @@ const category = z.object({
   icon,
   required: z.boolean(),
   builtin: z.boolean(),
+  showInTrends: z.boolean().exactOptional(),
 });
 
 export const categorySettingsSchema = z.object({

@@ -15,7 +15,8 @@ export function findTrendsFrame(records: Records, last: string | null): TrendsFr
   const coverage = measureCoverage(records, month);
   if (coverage === null) return null;
   const history = earlierMonths(month).filter((m) => months.has(m));
-  return { month, cutDay: dateParts(coverage.to).day, coveredDays: coverage.days, history };
+  const { to: lastDate, days: coveredDays } = coverage;
+  return { month, cutDay: dateParts(lastDate).day, coveredDays, lastDate, history };
 }
 
 function earlierMonths(month: string): string[] {

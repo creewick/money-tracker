@@ -14,6 +14,7 @@ export function spendingTrends(purchases: readonly Purchase[], frame: TrendsFram
   const sums = [...frame.history, frame.month].map(upTo);
   const ids = new Set(sums.flatMap((sum) => [...sum.keys()]));
   const wanted = [...ids].filter((id) => !SPENDING_SKIPPED.has(id));
-  const found = wanted.map((id) => spendingTrend(id, sums, frame.month));
+  const { month, cutDay } = frame;
+  const found = wanted.map((id) => spendingTrend({ id, kind: 'spending', month, cutDay }, sums));
   return pickSpendingTrends(found.filter((trend) => trend !== null));
 }

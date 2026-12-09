@@ -1,6 +1,6 @@
-import { prettyMerchantName } from '../../domain/merchants/prettyMerchantName';
 import type { OperationRecord } from '../../domain/search/OperationRecord';
 import { useAccountName } from '../../state/useAccountName';
+import { useMerchantTitle } from '../../state/useMerchantTitle';
 import { commentOf } from '../../domain/overrides/commentOf';
 import { noteOf } from '../../domain/overrides/noteOf';
 import styles from './OperationList.module.css';
@@ -8,14 +8,17 @@ import styles from './OperationList.module.css';
 type Props = { record: OperationRecord; categoryName: string };
 
 export function OperationText(props: Props): React.JSX.Element {
-  const { operation } = props.record;
-  const title = commentOf(operation) || prettyMerchantName(operation.merchant);
   return (
     <span className={styles.main}>
-      <span className={styles.name}>{title}</span>
+      <OperationTitle record={props.record} />
       <OperationSubline {...props} />
     </span>
   );
+}
+
+function OperationTitle({ record }: { record: OperationRecord }): React.JSX.Element {
+  const merchant = useMerchantTitle(record.operation);
+  return <span className={styles.name}>{commentOf(record.operation) || merchant}</span>;
 }
 
 function OperationSubline({ record, categoryName }: Props): React.JSX.Element {

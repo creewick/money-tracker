@@ -5,5 +5,6 @@ import type { TrendHead } from './TrendHead';
 
 export function makeTrend(head: TrendHead, figures: TrendFigures, steady = false): Trend {
   const change = relativeChange(figures.current, figures.usual);
-  return { ...head, ...figures, change, steady };
+  const impact = steady ? 0 : figures.impact;
+  return { ...head, ...figures, change, steady, impact };
 }

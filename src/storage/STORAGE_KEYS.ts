@@ -3,6 +3,7 @@ const cardMonthPrefix = (accountId: string): string => `card_${accountId}_`;
 export const STORAGE_KEYS = {
   accounts: 'accounts',
   categories: 'categories',
+  merchants: 'merchants',
   overrides: 'overrides',
   plans: 'plans',
   summaryLayout: 'summary_layout',

@@ -1,14 +1,13 @@
 import type { Trend } from '../../domain/trends/Trend';
-import { CardCaption } from '../../ui/GlassCard/CardCaption';
-import { Columns } from '../../ui/Columns/Columns';
-import { TREND_CAPTIONS } from './TREND_TEXTS';
-import { trendColumnItems } from './trendColumnItems';
+import { TrendRows } from './TrendRows';
+import { trendSentence } from './trendSentence';
+import styles from './TrendFigures.module.css';
 
 export function TrendFigures({ trend }: { trend: Trend }): React.JSX.Element {
   return (
     <>
-      <CardCaption>{TREND_CAPTIONS[trend.kind]}</CardCaption>
-      <Columns items={trendColumnItems(trend)} />
+      <p className={styles.sentence}>{trendSentence(trend)}</p>
+      <TrendRows trend={trend} />
     </>
   );
 }

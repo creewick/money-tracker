@@ -6,5 +6,6 @@ export type OverviewInput = {
   ledger: Ledger;
   categories: readonly Category[];
   forecast: BalanceForecast | null;
+  hiddenMerchants: ReadonlySet<string>;
   today: string;
 };

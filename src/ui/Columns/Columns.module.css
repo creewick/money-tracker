@@ -14,7 +14,7 @@
 .label {
   overflow: hidden;
   color: var(--label-2);
-  font-size: 15px;
+  font-size: var(--fs-caption);
   font-weight: 600;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -37,7 +37,8 @@
 }
 
 .columns[data-compact='true'] .value {
-  font-size: 17px;
+  font-size: var(--fs-body);
+  font-weight: 600;
 }
 
 .columns[data-large='true'] .label {
@@ -71,8 +72,8 @@
 .rowValue {
   flex-shrink: 0;
   font-family: ui-rounded, var(--font);
-  font-size: 17px;
-  font-weight: 700;
+  font-size: var(--fs-body);
+  font-weight: 600;
   white-space: nowrap;
   text-align: right;
   font-variant-numeric: tabular-nums;

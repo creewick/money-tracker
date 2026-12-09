@@ -40,3 +40,16 @@ export function repeated(
 export function inEveryMonth(make: (month: string) => OperationRecord[]): OperationRecord[] {
   return [...HISTORY, MONTH].flatMap(make);
 }
+
+export function earn(date: string, amount: number): OperationRecord {
+  const key = `${date}|salary|${String(amount)}|${String(Math.random())}`;
+  const operation = {
+    key,
+    date,
+    amount,
+    type: 'topup',
+    merchant: 'TEST EMPLOYER',
+    note: '',
+  } as const;
+  return { operation, accountId: 'TEST', categoryId: 'salary', merchantKey: 'topup:TEST EMPLOYER' };
+}

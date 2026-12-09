@@ -1,13 +1,17 @@
-import { habitTrends } from './habitTrends';
-import type { Purchase } from './Purchase';
-import { spendingTrends } from './spendingTrends';
+import { categoryTrends } from './categoryTrends';
+import { incomeTrends } from './incomeTrends';
+import { merchantTrends } from './merchantTrends';
+import { savingsTrends } from './savingsTrends';
 import type { Trend } from './Trend';
-import type { TrendsFrame } from './TrendsFrame';
+import type { TrendSources } from './TrendSources';
+import { weekdayTrends } from './weekdayTrends';
 
-export function collectTrends(
-  purchases: readonly Purchase[],
-  frame: TrendsFrame,
-  regular: ReadonlySet<string>,
-): Trend[] {
-  return [...spendingTrends(purchases, frame), ...habitTrends(purchases, frame, regular)];
+export function collectTrends(sources: TrendSources): Trend[] {
+  return [
+    ...categoryTrends(sources),
+    ...merchantTrends(sources),
+    ...incomeTrends(sources),
+    ...savingsTrends(sources),
+    ...weekdayTrends(sources),
+  ];
 }

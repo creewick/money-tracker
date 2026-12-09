@@ -5,5 +5,6 @@ export type TrendsInput = {
   records: readonly OperationRecord[];
   categories: readonly Category[];
   regularKeys: ReadonlySet<string>;
+  hiddenMerchants: ReadonlySet<string>;
   last: string | null;
 };

@@ -45,7 +45,7 @@
 }
 
 .name {
-  font-size: 17px;
+  font-size: var(--fs-body);
   font-weight: 600;
   line-height: 1.2;
   overflow: hidden;
@@ -62,7 +62,7 @@
 }
 
 .sub {
-  font-size: 15px;
+  font-size: var(--fs-caption);
   color: var(--label-2);
   font-variant-numeric: tabular-nums;
 }

@@ -1,9 +1,11 @@
 import { useMemo } from 'react';
+import { applyMerchantNames } from '../domain/merchants/applyMerchantNames';
 import type { MerchantSummary } from '../domain/merchants/MerchantSummary';
-import { summarizeMerchants } from '../domain/merchants/summarizeMerchants';
-import { useOperationRecords } from './useOperationRecords';
+import { useMerchantSettings } from './useMerchantSettings';
+import { useMerchantSummaries } from './useMerchantSummaries';
 
 export function useMerchants(): readonly MerchantSummary[] {
-  const records = useOperationRecords();
-  return useMemo(() => summarizeMerchants(records), [records]);
+  const summaries = useMerchantSummaries();
+  const settings = useMerchantSettings();
+  return useMemo(() => applyMerchantNames(summaries, settings), [summaries, settings]);
 }

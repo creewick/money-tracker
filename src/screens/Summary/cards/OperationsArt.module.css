@@ -24,8 +24,8 @@
   border-radius: 11px;
   background: var(--red);
   color: #fff;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--fs-caption);
+  font-weight: 600;
   line-height: 22px;
   text-align: center;
   font-variant-numeric: tabular-nums;

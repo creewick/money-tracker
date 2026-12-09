@@ -11,6 +11,8 @@ export type Screen =
   | { name: 'incomeExpense' }
   | { name: 'changePasscode' }
   | { name: 'merchants' }
+  | { name: 'merchant'; merchantKey: string }
+  | { name: 'subjectTrends'; subject: string }
   | { name: 'months'; kind: MonthKind }
   | { name: 'operations' }
   | { name: 'operation'; accountId: string; operationKey: string }

@@ -22,7 +22,7 @@ function trendsOf(
   records: TrendsInput['records'],
   regularKeys = NO_KEYS,
 ): ReturnType<typeof buildTrends> {
-  return buildTrends({ records, categories, regularKeys, last: LAST });
+  return buildTrends({ records, categories, regularKeys, hiddenMerchants: new Set(), last: LAST });
 }
 
 describe('changeSize', () => {
@@ -75,22 +75,22 @@ describe('траты по категориям', () => {
   ];
 
   it('показывает категорию, где траты ушли от обычных на треть и больше', () => {
-    const found = trendsOf(inEveryMonth(bump))?.trends.find((t) => t.categoryId === 'groceries');
+    const found = trendsOf(inEveryMonth(bump))?.all.find((t) => t.categoryId === 'groceries');
     expect(found).toMatchObject({ kind: 'spending', current: 40000, usual: 20000, steady: false });
   });
 
   it('добавляет все расходы вместе', () => {
-    const ids = trendsOf(inEveryMonth(bump))?.trends.map((t) => t.categoryId);
+    const ids = trendsOf(inEveryMonth(bump))?.all.map((t) => t.categoryId);
     expect(ids).toContain('*');
   });
 
-  it('ровные траты помечает стабильными и ставит последними', () => {
+  it('ровные траты помечает стабильными', () => {
     const even = (m: string) => [
       spend(on(m, 1), 20000, 'groceries'),
       spend(on(m, 20), 100, 'cafe'),
     ];
-    const trends = trendsOf(inEveryMonth(even))?.trends ?? [];
-    expect(trends.at(-1)).toMatchObject({ categoryId: 'groceries', steady: true });
+    const trends = trendsOf(inEveryMonth(even))?.all ?? [];
+    expect(trends.find((t) => t.categoryId === 'groceries')).toMatchObject({ steady: true });
   });
 
   it('без двух прошлых месяцев ничего не показывает', () => {
@@ -111,7 +111,9 @@ describe('привычки', () => {
   const coffee = (m: string) => repeated(m, m === MONTH ? 12 : 5, [1500, 'cafe']);
 
   it('находит рост числа покупок', () => {
-    const found = trendsOf(inEveryMonth(coffee))?.trends.find((t) => t.kind === 'count');
+    const found = trendsOf(inEveryMonth(coffee))?.all.find(
+      (t) => t.kind === 'count' && t.categoryId === 'cafe',
+    );
     expect(found).toMatchObject({ categoryId: 'cafe', current: 12, usual: 5 });
   });
 
@@ -120,7 +122,9 @@ describe('привычки', () => {
       ...repeated(m, 5, [m === MONTH ? 3000 : 1500, 'cafe']),
       spend(on(m, 20), 1, 'games'),
     ];
-    const found = trendsOf(inEveryMonth(check))?.trends.find((t) => t.kind === 'check');
+    const found = trendsOf(inEveryMonth(check))?.all.find(
+      (t) => t.kind === 'check' && t.categoryId === 'cafe',
+    );
     expect(found).toMatchObject({ categoryId: 'cafe', current: 3000, usual: 1500 });
   });
 

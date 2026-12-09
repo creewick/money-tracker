@@ -1,18 +1,12 @@
 import { useMemo } from 'react';
 import type { TrendsData } from '../../domain/trends/TrendsData';
-import { useAccounts } from '../../state/useAccounts';
-import { useBalanceForecast } from '../../state/useBalanceForecast';
-import { useCategories } from '../../state/useCategories';
-import { useLedgerData } from '../../state/useLedgerData';
 import { trendsOfLedger } from './trendsOfLedger';
+import { useTrendsSource } from './useTrendsSource';
 
 export function useTrendsData(): TrendsData | null {
-  const accounts = useAccounts();
-  const data = useLedgerData();
-  const categories = useCategories();
-  const forecast = useBalanceForecast();
+  const { accounts, data, categories, merchants, forecast } = useTrendsSource();
   return useMemo(
-    () => trendsOfLedger({ accounts, data, categories, forecast }),
-    [accounts, data, categories, forecast],
+    () => trendsOfLedger({ accounts, data, categories, merchants, forecast }),
+    [accounts, data, categories, merchants, forecast],
   );
 }

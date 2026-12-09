@@ -26,6 +26,17 @@ export const TRENDS = {
   bigMinAmount: 20000,
   bigTimesMedian: 5,
   total: '*',
+  income: '+',
+  savings: '$',
+  merchantPrefix: 'm:',
+  weekdayPrefix: 'w:',
+  shadowShare: 0.6,
+  maxShown: 5,
+  maxPerKind: 2,
+  maxSpending: 3,
+  weekdayMinSamples: 4,
+  weekdayDays: 7,
+  weekdayWeeks: 8,
 } as const;
 
 export const SPENDING_SKIPPED: ReadonlySet<string> = new Set(['none', 'travel']);

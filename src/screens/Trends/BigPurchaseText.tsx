@@ -1,19 +1,19 @@
 import { formatAmount } from '../../domain/format/formatAmount';
-import { NBSP } from '../../domain/format/NBSP';
 import type { BigPurchase } from '../../domain/trends/BigPurchase';
-import { CardCaption } from '../../ui/GlassCard/CardCaption';
 import { CardValue } from '../../ui/GlassCard/CardValue';
-import { bigPurchaseCaption } from './bigPurchaseCaption';
+import { bigPurchaseSentence } from './bigPurchaseSentence';
+import { TENGE_UNIT } from './TREND_TEXTS';
+import styles from './BigPurchaseText.module.css';
 
-const PERCENT = 100;
+type Props = { big: BigPurchase; name: string };
 
-export function BigPurchaseText({ big }: { big: BigPurchase }): React.JSX.Element {
-  const share = String(Math.round(big.share * PERCENT));
+export function BigPurchaseText({ big, name }: Props): React.JSX.Element {
   return (
     <>
-      <CardValue unit="₸">{formatAmount(big.purchase.amount)}</CardValue>
-      <CardCaption>{bigPurchaseCaption(big)}</CardCaption>
-      <CardCaption>{`${share}%${NBSP}расходов месяца`}</CardCaption>
+      <p className={styles.sentence}>{bigPurchaseSentence(big, name)}</p>
+      <div className={styles.amount}>
+        <CardValue unit={TENGE_UNIT}>{formatAmount(big.purchase.amount)}</CardValue>
+      </div>
     </>
   );
 }

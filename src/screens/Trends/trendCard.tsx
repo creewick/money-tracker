@@ -9,8 +9,8 @@ import { trendScreen } from './trendScreen';
 import type { TrendsCardContext } from './TrendsCardContext';
 
 export function trendCard(trend: Trend, ctx: TrendsCardContext): GlassCardProps {
-  const look = findTrendLook(trend.categoryId, ctx.categories);
+  const look = findTrendLook(trend.categoryId, ctx);
   const onOpen = bindScreen(ctx.open, trendScreen(trend, look.name));
   const head = trendHead(trend, look.name);
-  return { ...head, ...cardLook(look), ...trendBody(trend, look.color), onOpen };
+  return { ...head, ...cardLook(look), ...trendBody(trend), onOpen };
 }

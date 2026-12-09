@@ -16,7 +16,10 @@ import { SavingsScreen } from '../screens/Savings/SavingsScreen';
 import { SettingsScreen } from '../screens/Settings/SettingsScreen';
 import type { Screen } from './Screen';
 
-type Rest = Exclude<Screen, { name: 'category' | 'search' | 'account' }>;
+type Rest = Exclude<
+  Screen,
+  { name: 'category' | 'search' | 'account' | 'merchant' | 'subjectTrends' }
+>;
 
 const SIMPLE_SCREENS = {
   balance: BalanceScreen,

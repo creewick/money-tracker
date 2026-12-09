@@ -32,7 +32,7 @@ export function input(operations: StatementOperation[], last = TODAY): OverviewI
     ]),
   };
   const categories = effectiveCategories(EMPTY_CATEGORY_SETTINGS);
-  return { ledger, categories, forecast: null, today: TODAY };
+  return { ledger, categories, forecast: null, hiddenMerchants: new Set(), today: TODAY };
 }
 
 export function history(current: number): StatementOperation[] {

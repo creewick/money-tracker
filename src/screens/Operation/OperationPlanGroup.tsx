@@ -10,6 +10,6 @@ import type { RecordProps } from './RecordProps';
 export function OperationPlanGroup({ record }: RecordProps): React.JSX.Element {
   const linked = plansByNextDate(plansOfOperation(usePlans(), record), localToday());
   const rows = linked.map((p) => <LinkedPlanRow key={p.plan.id} record={record} {...p} />);
-  const add = <NewPlanRow key="n" record={record} linked={rows.length > 0} />;
+  const add = <NewPlanRow key="n" record={record} />;
   return <FormGroup>{[...rows, add]}</FormGroup>;
 }

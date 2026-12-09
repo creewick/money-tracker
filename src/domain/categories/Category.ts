@@ -10,4 +10,5 @@ export type Category = {
   icon: IconName;
   required: boolean;
   builtin: boolean;
+  showInTrends?: boolean;
 };

@@ -1,14 +1,22 @@
-import { onChecked } from './onChecked';
+import { useId } from 'react';
+import type { InfoHandler } from './InfoHandler';
+import { SwitchInput } from './SwitchInput';
+import { SwitchLabel } from './SwitchLabel';
 import styles from './Form.module.css';
 
-type SwitchFieldProps = { label: string; checked: boolean; onChange: (checked: boolean) => void };
+type SwitchFieldProps = {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  onInfo?: InfoHandler | undefined;
+};
 
-export function SwitchField({ label, checked, onChange }: SwitchFieldProps): React.JSX.Element {
-  const attributes = { type: 'checkbox', role: 'switch', className: styles.switch } as const;
+export function SwitchField({ label, onInfo, ...input }: SwitchFieldProps): React.JSX.Element {
+  const id = useId();
   return (
-    <label className={styles.row}>
-      <span className={styles.grow}>{label}</span>
-      <input {...attributes} checked={checked} onChange={onChecked(onChange)} />
+    <label className={styles.row} htmlFor={id}>
+      <SwitchLabel label={label} onInfo={onInfo} />
+      <SwitchInput {...input} id={id} />
     </label>
   );
 }

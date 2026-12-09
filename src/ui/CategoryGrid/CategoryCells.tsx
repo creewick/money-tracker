@@ -1,6 +1,6 @@
-import { CategoryCell } from './CategoryCell';
+import { BelowLine } from './BelowLine';
 import type { CategoryGridProps } from './CategoryGridProps';
-import { gridSlots } from './gridSlots';
+import { SlotCells } from './SlotCells';
 
 type Props = {
   grid: CategoryGridProps;
@@ -9,10 +9,11 @@ type Props = {
   onExpand: () => void;
 };
 
-export function CategoryCells({ grid, columns, expanded, onExpand }: Props): React.JSX.Element {
-  const slots = expanded ? grid.items : gridSlots(grid.items, grid.selected, columns);
-  const cells = slots.map((id, index) => (
-    <CategoryCell key={index} {...{ id, grid, onExpand }} appearing={index - columns} />
-  ));
-  return <>{cells}</>;
+export function CategoryCells(props: Props): React.JSX.Element {
+  return (
+    <>
+      <SlotCells {...props} />
+      <BelowLine {...props} />
+    </>
+  );
 }

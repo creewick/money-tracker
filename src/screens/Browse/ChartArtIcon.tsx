@@ -1,5 +1,6 @@
 import { ChartArtBalance } from './ChartArtBalance';
 import { ChartArtCategories } from './ChartArtCategories';
+import { ChartArtDebts } from './ChartArtDebts';
 import { ChartArtExpense } from './ChartArtExpense';
 import { ChartArtFood } from './ChartArtFood';
 import { ChartArtIncome } from './ChartArtIncome';
@@ -26,6 +27,7 @@ const ARTS = {
   savings: ChartArtSavings,
   food: ChartArtFood,
   payday: ChartArtPayday,
+  debts: ChartArtDebts,
 } as const;
 
 /** Маленькая картинка графика 34×34, как у иконок плиток. */

@@ -5,6 +5,6 @@ import { useOpenOperationPlan } from './useOpenOperationPlan';
 type Props = { record: OperationRecord; linked: boolean };
 
 export function NewPlanRow({ record, linked }: Props): React.JSX.Element {
-  const title = linked ? 'Новый повторяющийся платёж' : 'Сделать повторяющейся';
+  const title = 'Добавить повтор';
   return <ListRow title={title} tone="accent" onClick={useOpenOperationPlan(record, null)} />;
 }

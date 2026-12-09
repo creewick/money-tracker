@@ -9,10 +9,10 @@ const ids = (currentId: string, amount: number) =>
   );
 
 describe('orderForPicker', () => {
-  it('puts uncategorized and own transfers at the end', () => {
+  it('puts uncategorized, debts and own transfers at the end', () => {
     const order = ids('cafe', -100);
     expect(order[0]).toBe('groceries');
-    expect(order.slice(-2)).toEqual(['none', 'own']);
+    expect(order.slice(-3)).toEqual(['none', 'debt', 'own']);
   });
 
   it('starts with the kind of the current category or of the amount', () => {

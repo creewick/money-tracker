@@ -3,6 +3,7 @@ export const CARD_HUES = {
   operations: 250,
   savings: 150,
   planned: 263,
+  debts: 30,
   payday: 65,
   rule: 268,
   ruleNeed: 268,

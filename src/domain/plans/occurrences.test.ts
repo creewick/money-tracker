@@ -85,3 +85,21 @@ describe('planOccurrences', () => {
     expect(planOccurrences(plan, { from: '2026-02-01', to: '2026-02-28' })).toEqual(['2026-02-27']);
   });
 });
+
+describe('new repeat steps', () => {
+  const span = { from: '2030-01-01', to: '2030-12-31' };
+  const dates = (repeat: 'biweek' | 'quarter' | 'halfyear'): string[] =>
+    baseOccurrences({ repeat, date: '2030-01-15' }, span);
+
+  it('biweek repeats every 14 days', () => {
+    expect(dates('biweek').slice(0, 3)).toEqual(['2030-01-15', '2030-01-29', '2030-02-12']);
+  });
+
+  it('quarter repeats every 3 months on the same day', () => {
+    expect(dates('quarter')).toEqual(['2030-01-15', '2030-04-15', '2030-07-15', '2030-10-15']);
+  });
+
+  it('halfyear repeats every 6 months', () => {
+    expect(dates('halfyear')).toEqual(['2030-01-15', '2030-07-15']);
+  });
+});

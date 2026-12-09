@@ -1,5 +1,6 @@
 import { BalanceScreen } from '../screens/Balance/BalanceScreen';
 import { CategoriesScreen } from '../screens/Categories/CategoriesScreen';
+import { DebtsScreen } from '../screens/Debts/DebtsScreen';
 import { FoodScreen } from '../screens/Food/FoodScreen';
 import { IncomeExpenseScreen } from '../screens/IncomeExpense/IncomeExpenseScreen';
 import { MerchantsScreen } from '../screens/Merchants/MerchantsScreen';
@@ -21,6 +22,7 @@ const SIMPLE_SCREENS = {
   balance: BalanceScreen,
   categories: CategoriesScreen,
   changePasscode: ChangePasscodeScreen,
+  debts: DebtsScreen,
   food: FoodScreen,
   incomeExpense: IncomeExpenseScreen,
   merchants: MerchantsScreen,

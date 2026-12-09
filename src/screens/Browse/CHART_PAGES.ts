@@ -12,7 +12,8 @@ export type ChartArt =
   | 'rule'
   | 'savings'
   | 'food'
-  | 'payday';
+  | 'payday'
+  | 'debts';
 export type ChartPage = { art: ChartArt; title: string; screen: Screen };
 
 /** Страницы с графиками: показываются в «Обзоре» и находятся поиском по названию. */
@@ -29,4 +30,5 @@ export const CHART_PAGES: readonly ChartPage[] = [
   { art: 'food', title: 'Питание', screen: { name: 'food' } },
   { art: 'savings', title: 'Накопления', screen: { name: 'savings' } },
   { art: 'payday', title: 'До зарплаты', screen: { name: 'payday' } },
+  { art: 'debts', title: 'Долги', screen: { name: 'debts' } },
 ];

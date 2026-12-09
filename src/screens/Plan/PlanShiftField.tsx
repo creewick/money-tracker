@@ -1,5 +1,5 @@
 import { Segmented } from '../../ui/Segmented/Segmented';
-import type { PlanSectionProps } from './PlanSectionProps';
+import type { PlanFieldProps } from './PlanFieldProps';
 import styles from './PlanShiftField.module.css';
 
 const SHIFTS = {
@@ -10,7 +10,7 @@ const SHIFTS = {
   ],
 } as const;
 
-export function PlanShiftField({ plan, update }: PlanSectionProps): React.JSX.Element | null {
+export function PlanShiftField({ plan, update }: PlanFieldProps): React.JSX.Element | null {
   if (!plan.earlierOnDayOff) return null;
   const value = plan.laterOnDayOff ? 'after' : 'before';
   const change = (shift: string): void => {

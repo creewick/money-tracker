@@ -24,5 +24,6 @@ export const BUILTIN_CATEGORY_ROWS = [
   ['interest', 'Проценты', 'income', 'yellow', 'coins', false],
   ['bonus', 'Премия', 'income', 'amber', 'party-popper', false],
   ['transfer_in', 'Переводы', 'income', 'teal', 'arrow-down-left', false],
-  ['own', 'Между счетами', 'internal', 'gray', 'arrow-left-right', false],
+  ['debt', 'Долг', 'internal', 'gray', 'hand-coins', false],
+  ['own', 'Перевод', 'internal', 'gray', 'arrow-left-right', false],
 ] as const;

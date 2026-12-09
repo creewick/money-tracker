@@ -5,5 +5,4 @@ export const PLAN_RULES = {
   shiftScanDays: 45,
   maxShiftDays: 10,
   daysInWeek: 7,
-  monthsInYear: 12,
 } as const;

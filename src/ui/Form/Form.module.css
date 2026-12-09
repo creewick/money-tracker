@@ -81,6 +81,31 @@
   transform: translateX(20px);
 }
 
+.labelWithInfo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.info {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--label-2);
+  cursor: pointer;
+}
+
+.info:active {
+  opacity: 0.5;
+}
+
 .value {
   color: var(--label-2);
   white-space: nowrap;

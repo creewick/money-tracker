@@ -20,6 +20,27 @@
   cursor: pointer;
 }
 
+.belowLine {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 0.5px solid var(--sep);
+}
+
+.cell.belowCell {
+  display: flex;
+  gap: 2px;
+  width: auto;
+  padding-right: 8px;
+  font-size: 15px;
+}
+
+.cell.belowCell[aria-pressed='true'] {
+  color: var(--label);
+  font-weight: 600;
+}
+
 .layer,
 .entering,
 .leaving {
@@ -54,6 +75,11 @@
 
 .cell[data-tapped='true'][aria-pressed='true'] span[data-solid] {
   animation: pick 0.34s ease-out;
+}
+
+.add {
+  width: 22px;
+  height: 22px;
 }
 
 .arrow {

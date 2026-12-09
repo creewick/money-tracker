@@ -1,3 +1,11 @@
 import type { PlanRepeat } from './PlanRepeat';
 
-export const PLAN_REPEATS: readonly PlanRepeat[] = ['month', 'week', 'year', 'once'];
+export const PLAN_REPEATS: readonly PlanRepeat[] = [
+  'once',
+  'week',
+  'biweek',
+  'month',
+  'quarter',
+  'halfyear',
+  'year',
+];

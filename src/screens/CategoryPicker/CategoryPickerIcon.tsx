@@ -1,7 +1,7 @@
 import { useCategoryOf } from '../../state/useCategoryOf';
 import { IconChip } from '../../ui/IconChip/IconChip';
 
-export function CategoryWheelIcon({
+export function CategoryPickerIcon({
   id,
   selected,
 }: {

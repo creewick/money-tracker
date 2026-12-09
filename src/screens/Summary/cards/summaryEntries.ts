@@ -1,6 +1,7 @@
 import type { SummaryEntry } from '../SummaryEntry';
 import { balanceCard } from './balanceCard';
 import { categoriesCard } from './categoriesCard';
+import { debtsCard } from './debtsCard';
 import { foodCard } from './foodCard';
 import { incomeExpenseCard } from './incomeExpenseCard';
 import { operationsCard } from './operationsCard';
@@ -27,5 +28,6 @@ export function summaryEntries(input: SummaryInput): SummaryEntry[] {
     { id: 'categories', card: categoriesCard(input) },
     { id: 'food', card: foodCard(input) },
     { id: 'savings', card: savingsCard(input) },
+    { id: 'debts', card: debtsCard(input) },
   ];
 }

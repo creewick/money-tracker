@@ -1,1 +1,1 @@
-export type PlanRepeat = 'month' | 'week' | 'year' | 'once';
+export type PlanRepeat = 'once' | 'week' | 'biweek' | 'month' | 'quarter' | 'halfyear' | 'year';

@@ -45,15 +45,18 @@
 }
 
 .current .amount {
-  text-shadow:
-    1px 0 var(--bar-color),
-    -1px 0 var(--bar-color),
-    0 1px var(--bar-color),
-    0 -1px var(--bar-color),
-    1px 1px var(--bar-color),
-    -1px -1px var(--bar-color),
-    1px -1px var(--bar-color),
-    -1px 1px var(--bar-color);
+  -webkit-text-stroke: 3px var(--bar-color);
+  paint-order: stroke fill;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme='light'])) .current .amount {
+    -webkit-text-stroke: 0;
+  }
+}
+
+:global(:root[data-theme='dark']) .current .amount {
+  -webkit-text-stroke: 0;
 }
 
 .current .fill {

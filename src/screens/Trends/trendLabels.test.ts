@@ -35,6 +35,10 @@ describe('periodLabel', () => {
 });
 
 describe('usualLabel', () => {
+  it('за месяц, если срез — весь месяц', () => {
+    expect(usualLabel({ ...BASE, cutDay: 31 })).toBe('Обычно за месяц');
+  });
+
   it('counts the days for partial-month trends', () => {
     expect(usualLabel(BASE)).toBe(`Обычно за 16${NBSP}дней`);
   });

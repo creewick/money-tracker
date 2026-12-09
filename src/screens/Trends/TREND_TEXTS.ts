@@ -1,5 +1,6 @@
 export const TENGE_UNIT = '₸';
 export const USUAL_LABEL = 'Обычно';
+export const USUAL_FOR_MONTH = 'Обычно за месяц';
 export const BIG_PURCHASE_TITLE = 'Крупная покупка';
 export const PURCHASE_LABEL = 'Покупка';
 export const PURCHASE_FORMS = ['покупка', 'покупки', 'покупок'] as const;

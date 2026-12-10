@@ -1,9 +1,9 @@
 .bar {
   composes: surface from '../../styles/glassSurface.module.css';
   --tab-w: 5.4118rem;
-  --tab-h: 3.1765rem;
-  --tab-gap: 0.1176rem;
-  --pad: 0.2353rem;
+  --tab-h: 54px;
+  --tab-gap: 2px;
+  --pad: 4px;
 
   position: fixed;
   z-index: 20;
@@ -13,7 +13,7 @@
   display: flex;
   gap: var(--tab-gap);
   padding: var(--pad);
-  border-radius: 1.8824rem;
+  border-radius: 32px;
   touch-action: manipulation;
 }
 
@@ -98,7 +98,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.1176rem;
+  gap: 2px;
   width: var(--tab-w);
   height: var(--tab-h);
   padding: 0;
@@ -123,14 +123,14 @@
 
 .tab svg {
   flex: none;
-  width: 1.4706rem;
-  height: 1.4706rem;
+  width: 25px;
+  height: 25px;
   fill: currentColor;
 }
 
 @media (orientation: landscape) and (min-width: 640px) {
   .bar {
-    --tab-h: 2.2353rem;
+    --tab-h: 38px;
     --fold: 0.55s cubic-bezier(0.34, 1.7, 0.5, 1);
 
     right: calc(var(--inset-right) + 16px);
@@ -143,11 +143,11 @@
   .tab {
     flex-direction: row;
     justify-content: flex-start;
-    gap: 0.4118rem;
+    gap: 7px;
     width: auto;
     max-width: 10.5882rem;
     overflow: hidden;
-    padding: 0 0.8824rem 0 0.7059rem;
+    padding: 0 15px 0 12px;
     font-size: 0.8824rem;
     font-weight: 500;
     letter-spacing: 0;
@@ -160,7 +160,7 @@
   }
 
   .bar[data-folded='true'] {
-    --tab-h: 3.1765rem;
+    --tab-h: 54px;
     --fold: 0.45s cubic-bezier(0.32, 1.25, 0.5, 1);
     --fold-v: 0.55s cubic-bezier(0.34, 2, 0.5, 1);
 
@@ -169,12 +169,12 @@
 
   .bar[data-folded='true'] .tab {
     max-width: var(--tab-h);
-    padding: 0 0.8529rem;
+    padding: 0 14.5px;
   }
 
   .bar[data-folded='true'] .tab svg {
-    width: 1.4706rem;
-    height: 1.4706rem;
+    width: 25px;
+    height: 25px;
   }
 
   .indicator {
@@ -205,7 +205,7 @@
   }
 
   .tab svg {
-    width: 1.1176rem;
-    height: 1.1176rem;
+    width: 19px;
+    height: 19px;
   }
 }

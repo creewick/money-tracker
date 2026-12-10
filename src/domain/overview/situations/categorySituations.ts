@@ -2,6 +2,7 @@ import { dateParts } from '../../dates/dateParts';
 import { formatAmount } from '../../format/formatAmount';
 import type { Facts } from '../Facts';
 import type { Match } from '../Match';
+import { deviationWords } from '../deviationWords';
 import { percentOf } from '../percentOf';
 import type { Situation } from '../Situation';
 import { strengthOf } from '../strengthOf';
@@ -34,7 +35,11 @@ function categoryChange(facts: Facts, direction: number): Match | null {
 function changeMatch({ name, sum, usual, percent }: ReturnType<typeof changeOf>): Match {
   const values = { категория: name, сумма: formatAmount(sum), обычно: formatAmount(usual) };
   const gap = { разница: formatAmount(Math.abs(sum - usual)), процент: String(Math.abs(percent)) };
-  return { values: { ...values, ...gap }, strength: strengthOf(Math.abs(percent), RULES.change) };
+  const growth = { отличие: deviationWords(percent) };
+  return {
+    values: { ...values, ...gap, ...growth },
+    strength: strengthOf(Math.abs(percent), RULES.change),
+  };
 }
 
 export const categorySituations: readonly Situation[] = [

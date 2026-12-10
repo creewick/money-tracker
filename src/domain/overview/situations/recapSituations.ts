@@ -7,6 +7,7 @@ import { sumMonthTotals } from '../../summary/sumMonthTotals';
 import type { Facts } from '../Facts';
 import { groupSpends } from '../groupSpends';
 import type { Match } from '../Match';
+import { deviationWords } from '../deviationWords';
 import { percentOf } from '../percentOf';
 import type { Situation } from '../Situation';
 import type { Values } from '../Values';
@@ -25,7 +26,7 @@ function comparison({ spends, usualMonth }: Facts, month: string): Values {
   if (usualMonth === null || usualMonth <= 0) return {};
   const spent = spends.filter((s) => s.date.startsWith(month)).reduce((a, s) => a + s.amount, 0);
   const percent = percentOf(spent - usualMonth, usualMonth);
-  return { процент: String(Math.abs(percent)), больше_меньше: percent > 0 ? 'выше' : 'ниже' };
+  return { отличие: deviationWords(percent) };
 }
 
 function monthRecap(facts: Facts): Match | null {

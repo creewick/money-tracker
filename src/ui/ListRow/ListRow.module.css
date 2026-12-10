@@ -2,10 +2,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.7059rem;
   width: 100%;
-  min-height: 52px;
-  padding: 8px 16px;
+  min-height: 3.0588rem;
+  padding: 0.4706rem 0.9412rem;
   border: 0;
   background: none;
   color: var(--label);
@@ -39,7 +39,7 @@
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-size: 17px;
+  font-size: 1rem;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -55,7 +55,7 @@
   text-align: right;
   text-overflow: ellipsis;
   color: var(--label-2);
-  font-size: 17px;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }

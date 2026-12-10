@@ -2,24 +2,24 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  padding: 2px;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.1176rem;
   color: oklch(var(--cl, var(--chip-l)) calc(var(--chip-c) * var(--k, 1)) var(--h, 250));
 }
 
 .chip[data-solid='true'] {
-  width: 32px;
-  height: 32px;
-  padding: 6.5px;
-  border-radius: 8px;
+  width: 1.8824rem;
+  height: 1.8824rem;
+  padding: 0.3824rem;
+  border-radius: 0.4706rem;
   background: oklch(var(--cl, var(--chip-l)) calc(var(--chip-c) * var(--k, 1)) var(--h, 250));
   color: #fff;
 }
 
 .chip[data-large='true'] {
-  width: 56px;
-  height: 56px;
-  padding: 13px;
-  border-radius: 14px;
+  width: 3.2941rem;
+  height: 3.2941rem;
+  padding: 0.7647rem;
+  border-radius: 0.8235rem;
 }

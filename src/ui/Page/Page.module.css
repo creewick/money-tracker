@@ -1,19 +1,19 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  max-width: 680px;
+  gap: 1.4118rem;
+  max-width: 40rem;
   margin: 0 auto;
-  padding: 18px 14px var(--tabbar-clearance);
+  padding: 1.0588rem 0.8235rem var(--tabbar-clearance);
 }
 
 .page[data-snug='true'] {
-  padding-top: 8px;
+  padding-top: 0.4706rem;
 }
 
 @media (orientation: landscape) and (min-width: 640px) {
   .page {
-    max-width: 1120px;
+    max-width: 65.8824rem;
   }
 }
 
@@ -27,7 +27,7 @@
   --fill-height: 100%;
   --aside-top: calc(var(--inset-top) + var(--title-accessory, 0px));
   --aside-bottom: var(--inset-bottom);
-  --aside-padding-top: 18px;
+  --aside-padding-top: 1.0588rem;
   --aside-content-top: calc(var(--aside-top) + var(--aside-padding-top));
   --screen-center-shift: calc(var(--aside-bottom) / 2);
 
@@ -39,7 +39,7 @@
   display: flex;
   flex-direction: column;
   width: calc(50% - var(--inset-left));
-  padding: var(--aside-content-top) 14px 0;
+  padding: var(--aside-content-top) 0.8235rem 0;
   overflow: hidden;
   pointer-events: none;
 }

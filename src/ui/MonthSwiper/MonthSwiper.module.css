@@ -17,7 +17,7 @@
   flex: 0 0 100%;
   min-width: 0;
   height: var(--fill-height, auto);
-  padding: 0 14px;
+  padding: 0 0.8235rem;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }

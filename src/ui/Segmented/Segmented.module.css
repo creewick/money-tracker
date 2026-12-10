@@ -5,9 +5,9 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: repeat(var(--count), auto);
-  height: 32px;
-  padding: 3px;
-  border-radius: 16px;
+  height: 1.8824rem;
+  padding: 0.1765rem;
+  border-radius: 0.9412rem;
 }
 
 .indicator {
@@ -17,7 +17,7 @@
   bottom: 3px;
   left: var(--ind-left, 3px);
   width: var(--ind-width, 0);
-  border-radius: 13px;
+  border-radius: 0.7647rem;
   background: var(--seg-on);
   transition:
     left 0.35s cubic-bezier(0.3, 0.7, 0.3, 1),
@@ -28,15 +28,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 0.2941rem;
   min-width: 0;
-  padding: 0 6px;
+  padding: 0 0.3529rem;
   border: 0;
-  border-radius: 13px;
+  border-radius: 0.7647rem;
   background: none;
   color: var(--label);
   font: inherit;
-  font-size: 14px;
+  font-size: 0.8235rem;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
@@ -49,13 +49,13 @@
 .badge {
   display: grid;
   place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  border-radius: 10px;
+  min-width: 1.1765rem;
+  height: 1.1765rem;
+  padding: 0 0.3529rem;
+  border-radius: 0.5882rem;
   background: var(--orange);
   color: #fff;
-  font-size: 12px;
+  font-size: 0.7059rem;
   font-weight: 700;
 }
 
@@ -65,15 +65,15 @@
 }
 
 .segmented[data-compact='true'] .button {
-  min-width: 44px;
-  padding: 0 10px;
-  font-size: 13px;
+  min-width: 2.5882rem;
+  padding: 0 0.5882rem;
+  font-size: 0.7647rem;
 }
 
 .icon {
   display: grid;
-  width: 16px;
-  height: 16px;
+  width: 0.9412rem;
+  height: 0.9412rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

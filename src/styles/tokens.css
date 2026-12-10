@@ -1,7 +1,7 @@
 :root {
-  --fs-hero: 28px;
-  --fs-body: 17px;
-  --fs-caption: 15px;
+  --fs-hero: 1.6471rem;
+  --fs-body: 1rem;
+  --fs-caption: 0.8824rem;
   --glass-alpha: 0.6;
   --glass-filter: saturate(180%) blur(8px);
   --glass-filter-fill: saturate(180%) blur(20px);

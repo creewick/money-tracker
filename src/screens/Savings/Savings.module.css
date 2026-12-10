@@ -1,6 +1,6 @@
 .body {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 0 4px;
+  gap: 1.4118rem;
+  padding: 0 0.2353rem;
 }

@@ -6,7 +6,7 @@
 .track {
   display: flex;
   gap: var(--wheel-gap);
-  padding: 6px calc(50% - var(--wheel-item) / 2);
+  padding: 0.3529rem calc(50% - var(--wheel-item) / 2);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -38,10 +38,10 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: calc(var(--wheel-item) + 6px);
-  height: calc(var(--wheel-item) + 6px);
+  width: calc(var(--wheel-item) + 0.3529rem);
+  height: calc(var(--wheel-item) + 0.3529rem);
   border: 2px solid var(--label-3);
-  border-radius: 12px;
+  border-radius: 0.7059rem;
   translate: -50% -50%;
   pointer-events: none;
 }

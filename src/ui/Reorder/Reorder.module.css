@@ -41,9 +41,9 @@
   left: -9px;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 6px;
+  width: 1.6471rem;
+  height: 1.6471rem;
+  padding: 0.3529rem;
   border: 0;
   border-radius: 50%;
   background: var(--cell);

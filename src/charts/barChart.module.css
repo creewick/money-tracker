@@ -1,7 +1,7 @@
 .chart {
   position: relative;
   overflow: hidden;
-  height: var(--fill-height, 226px);
+  height: var(--fill-height, 13.2941rem);
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -31,7 +31,7 @@
 .label {
   fill: var(--label-3);
   font-family: ui-rounded, var(--font);
-  font-size: 13px;
+  font-size: 0.7647rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }

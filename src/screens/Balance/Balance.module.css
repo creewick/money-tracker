@@ -1,7 +1,7 @@
 .chartSection {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.7059rem;
   height: var(--fill-height, auto);
 }
 
@@ -11,12 +11,12 @@
 }
 
 .emptyPage {
-  height: var(--fill-height, 226px);
+  height: var(--fill-height, 13.2941rem);
 }
 
 .summary {
   position: relative;
-  min-height: 78px;
+  min-height: 4.5882rem;
 }
 
 .summary[data-selected='true'] .head {
@@ -30,7 +30,7 @@
 }
 
 .head {
-  padding: 0 2px;
+  padding: 0 0.1176rem;
 }
 
 .tip {
@@ -38,8 +38,8 @@
   z-index: 2;
   bottom: -12px;
   left: calc(var(--share) * (100% - 34px));
-  padding: 7px 14px 8px;
-  border-radius: 14px;
+  padding: 0.4118rem 0.8235rem 0.4706rem;
+  border-radius: 0.8235rem;
   background: var(--chart-tip);
   white-space: nowrap;
   transform: translateX(calc(var(--share) * -100%));
@@ -48,7 +48,7 @@
 
 .label {
   color: var(--label-2);
-  font-size: 12px;
+  font-size: 0.7059rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -56,7 +56,7 @@
 
 .value {
   font-family: ui-rounded, var(--font);
-  font-size: 32px;
+  font-size: 1.8824rem;
   font-weight: 700;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
@@ -64,7 +64,7 @@
 }
 
 .unit {
-  margin-left: 5px;
+  margin-left: 0.2941rem;
   color: var(--label-2);
   font-size: 0.6em;
   font-weight: 600;
@@ -72,41 +72,42 @@
 
 .range {
   color: var(--label-2);
-  font-size: 15px;
+  font-size: 0.8824rem;
   font-weight: 600;
 }
 
 .tables {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.5882rem;
 }
 
 .tableHead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--aw) var(--aw);
-  column-gap: 8px;
+  column-gap: 0.4706rem;
   align-items: baseline;
-  margin-bottom: -2px;
-  padding: 0 16px 0 18px;
+  margin-bottom: -0.1176rem;
+  padding: 0 0.9412rem 0 1.0588rem;
 }
 
 .tableTitle {
   margin: 0;
-  font-size: 22px;
+  font-size: 1.2941rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .headCell {
+  white-space: nowrap;
   color: var(--label-2);
-  font-size: 15px;
+  font-size: 0.8824rem;
   text-align: right;
 }
 
 .group {
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 0.8235rem;
   background: var(--cell);
 }
 
@@ -114,15 +115,15 @@
 .row {
   position: relative;
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) var(--aw) var(--aw);
+  grid-template-columns: 1.8824rem minmax(0, 1fr) var(--aw) var(--aw);
   grid-template-rows: auto auto;
   align-content: start;
   align-items: center;
-  column-gap: 8px;
-  row-gap: 7.5px;
+  column-gap: 0.4706rem;
+  row-gap: 0.4412rem;
   width: 100%;
-  height: 60px;
-  padding: 9.5px 16px 0;
+  min-height: 3.5294rem;
+  padding: 0.5588rem 0.9412rem 0;
   border: 0;
   background: none;
   color: var(--label);
@@ -132,7 +133,7 @@
 }
 
 .row {
-  padding-top: 9px;
+  padding-top: 0.5294rem;
 }
 
 .totalRow:active,
@@ -145,35 +146,35 @@
   position: absolute;
   top: 0;
   right: 0;
-  left: 60px;
+  left: 3.5294rem;
   border-top: 0.5px solid var(--sep);
 }
 
 .row > :first-child {
   grid-row: 1 / 3;
   align-self: start;
-  margin-top: 5px;
+  margin-top: 0.2941rem;
 }
 
 .totalName {
   grid-column: 1 / 3;
-  font-size: 17px;
+  font-size: 1rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .name {
   overflow: hidden;
-  margin-left: 4px;
-  font-size: 17px;
+  margin-left: 0.2353rem;
+  font-size: 1rem;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .chevron {
-  width: 15px;
-  height: 15px;
-  margin-left: 6px;
+  width: 0.8824rem;
+  height: 0.8824rem;
+  margin-left: 0.3529rem;
   vertical-align: -1px;
   fill: none;
   stroke: var(--label-3);
@@ -189,7 +190,7 @@
 }
 
 .cell {
-  font-size: 17px;
+  font-size: 1rem;
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -210,10 +211,10 @@
 .bar {
   position: relative;
   grid-column: 2 / -1;
-  height: 5px;
-  margin-left: 4px;
+  height: 0.2941rem;
+  margin-left: 0.2353rem;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 0.1765rem;
   background: var(--fill);
 }
 
@@ -228,7 +229,7 @@
   top: 0;
   bottom: 0;
   left: 0;
-  border-radius: 3px;
+  border-radius: 0.1765rem;
 }
 
 .bar[data-kind='expense'] .barFact {

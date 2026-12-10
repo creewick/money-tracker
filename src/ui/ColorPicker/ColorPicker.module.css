@@ -1,7 +1,17 @@
 .swatch {
   display: block;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
+  width: 1.6471rem;
+  height: 1.6471rem;
+  border-radius: 0.4706rem;
   background: oklch(var(--cl, var(--chip-l)) calc(var(--chip-c) * var(--k, 1)) var(--h));
+}
+
+.swatch {
+  transition: box-shadow 0.2s;
+}
+
+.swatch[data-selected='true'] {
+  box-shadow:
+    0 0 0 0.1176rem var(--cell),
+    0 0 0 0.2941rem oklch(var(--cl, var(--chip-l)) calc(var(--chip-c) * var(--k, 1)) var(--h));
 }

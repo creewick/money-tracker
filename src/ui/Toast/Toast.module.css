@@ -6,20 +6,20 @@
   translate: -50% 0;
   display: flex;
   align-items: center;
-  gap: 10px;
-  max-width: min(92vw, 440px);
-  padding: 11px 16px;
-  border-radius: 16px;
+  gap: 0.5882rem;
+  max-width: min(92vw, 25.8824rem);
+  padding: 0.6471rem 0.9412rem;
+  border-radius: 0.9412rem;
   background: var(--glass-solid);
   color: var(--label);
-  font-size: 15px;
+  font-size: 0.8824rem;
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
 }
 
 .spinner {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 0.9412rem;
+  height: 0.9412rem;
   border: 2px solid currentColor;
   border-right-color: transparent;
   border-radius: 50%;

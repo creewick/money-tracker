@@ -1,5 +1,5 @@
 .pad {
-  --key-size: 78px;
+  --key-size: 4.5882rem;
 
   display: flex;
   flex-direction: column;
@@ -7,27 +7,28 @@
   justify-content: center;
   box-sizing: border-box;
   min-height: 100%;
-  padding: calc(var(--inset-top) + 12px) 24px var(--pad-bottom, calc(var(--inset-bottom) + 16px));
+  padding: calc(var(--inset-top) + 0.7059rem) 1.4118rem
+    var(--pad-bottom, calc(var(--inset-bottom) + 0.9412rem));
 }
 
 .header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  margin-bottom: 36px;
+  gap: 1.0588rem;
+  margin-bottom: 2.1176rem;
 }
 
 .title {
   margin: 0;
-  font-size: 20px;
+  font-size: 1.1765rem;
   font-weight: 600;
   text-align: center;
 }
 
 .dots {
   display: flex;
-  gap: 24px;
+  gap: 1.4118rem;
 }
 
 .dots[data-shaking='true'] {
@@ -36,8 +37,8 @@
 
 .dot {
   box-sizing: border-box;
-  width: 13px;
-  height: 13px;
+  width: 0.7647rem;
+  height: 0.7647rem;
   border: 1.5px solid var(--label);
   border-radius: 50%;
   transition: background 0.1s;
@@ -48,17 +49,17 @@
 }
 
 .message {
-  min-height: 20px;
+  min-height: 1.1765rem;
   margin: 0;
   color: var(--label-2);
-  font-size: 15px;
+  font-size: 0.8824rem;
   text-align: center;
 }
 
 .keypad {
   display: grid;
   grid-template-columns: repeat(3, var(--key-size));
-  gap: 16px 26px;
+  gap: 0.9412rem 1.5294rem;
 }
 
 .key {
@@ -98,14 +99,14 @@
 }
 
 .digit {
-  font-size: 36px;
+  font-size: 2.1176rem;
   font-weight: 400;
   line-height: 1.05;
 }
 
 .letters {
-  min-height: 12px;
-  font-size: 10px;
+  min-height: 0.7059rem;
+  font-size: 0.5882rem;
   font-weight: 600;
   letter-spacing: 2px;
 }
@@ -117,7 +118,7 @@
 
 .textKey,
 .link {
-  padding: 10px;
+  padding: 0.5882rem;
   border: 0;
   background: none;
   font: inherit;
@@ -126,11 +127,11 @@
 
 .textKey {
   color: var(--label);
-  font-size: 17px;
+  font-size: 1rem;
 }
 
 .iconKey {
-  padding: 24px;
+  padding: 1.4118rem;
   background: none;
 }
 
@@ -143,28 +144,28 @@
 .footer {
   display: flex;
   justify-content: center;
-  min-height: 44px;
-  margin-top: 24px;
+  min-height: 2.5882rem;
+  margin-top: 1.4118rem;
 }
 
 .link {
   color: var(--accent);
-  font-size: 15px;
+  font-size: 0.8824rem;
 }
 
 @media (max-height: 640px) {
   .pad {
-    --key-size: 66px;
+    --key-size: 3.8824rem;
   }
 
   .header {
-    margin-bottom: 20px;
+    margin-bottom: 1.1765rem;
   }
 }
 
 @media (orientation: landscape) and (max-height: 520px) {
   .pad {
-    --key-size: 66px;
+    --key-size: 3.8824rem;
 
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -174,20 +175,20 @@
     grid-template-rows: auto auto;
     align-content: center;
     justify-content: stretch;
-    column-gap: 48px;
-    padding: calc(var(--inset-top) + 8px) calc(var(--inset-right) + 64px)
-      var(--pad-bottom, calc(var(--inset-bottom) + 8px)) calc(var(--inset-left) + 32px);
+    column-gap: 2.8235rem;
+    padding: calc(var(--inset-top) + 0.4706rem) calc(var(--inset-right) + 3.7647rem)
+      var(--pad-bottom, calc(var(--inset-bottom) + 0.4706rem)) calc(var(--inset-left) + 1.8824rem);
   }
 
   .header {
     grid-area: header;
     align-self: end;
-    margin-bottom: 8px;
+    margin-bottom: 0.4706rem;
   }
 
   .keypad {
     grid-area: keypad;
-    gap: 8px 18px;
+    gap: 0.4706rem 1.0588rem;
     align-self: center;
     translate: 0 -20px;
   }

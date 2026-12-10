@@ -2,11 +2,11 @@
 .listSection {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.7059rem;
 }
 
 .listSection[data-wide='true'] {
-  margin-top: -18px;
+  margin-top: -1.0588rem;
 }
 
 .chartSection {
@@ -20,7 +20,7 @@
 
 .summary {
   position: relative;
-  min-height: 78px;
+  min-height: 4.5882rem;
 }
 
 .summary[data-selected='true'] .head {
@@ -34,7 +34,7 @@
 }
 
 .head {
-  padding: 0 2px;
+  padding: 0 0.1176rem;
 }
 
 .tip {
@@ -42,8 +42,8 @@
   z-index: 2;
   bottom: -12px;
   left: calc(var(--share) * 100%);
-  padding: 7px 14px 8px;
-  border-radius: 14px;
+  padding: 0.4118rem 0.8235rem 0.4706rem;
+  border-radius: 0.8235rem;
   background: var(--chart-tip);
   white-space: nowrap;
   transform: translateX(calc(var(--share) * -100%));
@@ -52,7 +52,7 @@
 
 .label {
   color: var(--label-2);
-  font-size: 12px;
+  font-size: 0.7059rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -60,7 +60,7 @@
 
 .value {
   font-family: ui-rounded, var(--font);
-  font-size: 32px;
+  font-size: 1.8824rem;
   font-weight: 700;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
@@ -68,7 +68,7 @@
 }
 
 .unit {
-  margin-left: 5px;
+  margin-left: 0.2941rem;
   color: var(--label-2);
   font-size: 0.6em;
   font-weight: 600;
@@ -76,17 +76,17 @@
 
 .range {
   color: var(--label-2);
-  font-size: 15px;
+  font-size: 0.8824rem;
   font-weight: 600;
 }
 
 .emptyPage {
-  height: var(--fill-height, 226px);
+  height: var(--fill-height, 13.2941rem);
 }
 
 .titleEnd {
   display: flex;
-  gap: 8px;
+  gap: 0.4706rem;
   align-items: center;
 }
 
@@ -96,9 +96,9 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 8px;
+  width: 1.8824rem;
+  height: 1.8824rem;
+  padding: 0.4706rem;
   border-radius: 50%;
   color: var(--title-icon);
   cursor: pointer;

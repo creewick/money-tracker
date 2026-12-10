@@ -1,18 +1,18 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, 42px);
+  grid-template-columns: repeat(auto-fill, 2.4706rem);
   justify-content: space-between;
-  gap: 6px;
-  min-height: 42px;
-  margin: 6px 12px;
+  gap: 0.3529rem;
+  min-height: 2.4706rem;
+  margin: 0.3529rem 0.7059rem;
   overflow: hidden;
 }
 
 .cell {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 2.4706rem;
+  height: 2.4706rem;
   padding: 0;
   border: 0;
   background: none;
@@ -23,17 +23,17 @@
 .belowLine {
   display: flex;
   grid-column: 1 / -1;
-  gap: 8px;
-  padding-top: 6px;
+  gap: 0.4706rem;
+  padding-top: 0.3529rem;
   border-top: 0.5px solid var(--sep);
 }
 
 .cell.belowCell {
   display: flex;
-  gap: 2px;
+  gap: 0.1176rem;
   width: auto;
-  padding-right: 8px;
-  font-size: 15px;
+  padding-right: 0.4706rem;
+  font-size: 0.8824rem;
 }
 
 .cell.belowCell[aria-pressed='true'] {
@@ -64,9 +64,9 @@
 }
 
 .cell span[data-solid] {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 2.1176rem;
+  height: 2.1176rem;
+  border-radius: 0.5882rem;
   transition:
     background-color 0.25s,
     color 0.25s,
@@ -78,13 +78,13 @@
 }
 
 .add {
-  width: 22px;
-  height: 22px;
+  width: 1.2941rem;
+  height: 1.2941rem;
 }
 
 .arrow {
-  width: 22px;
-  height: 22px;
+  width: 1.2941rem;
+  height: 1.2941rem;
   rotate: 90deg;
 }
 

@@ -1,6 +1,6 @@
 import type { PaletteColorId } from '../../domain/palette/PaletteColorId';
 import { ColorPicker } from '../../ui/ColorPicker/ColorPicker';
-import { PickerField } from '../../ui/Form/PickerField';
+import { StackedPickerField } from '../../ui/Form/StackedPickerField';
 import type { AccountSectionProps } from './AccountSectionProps';
 
 export function AccountColorSection({ account, update }: AccountSectionProps): React.JSX.Element {
@@ -8,5 +8,5 @@ export function AccountColorSection({ account, update }: AccountSectionProps): R
     update({ color });
   };
   const picker = <ColorPicker selected={account.color} onSelect={select} />;
-  return <PickerField label="Цвет">{picker}</PickerField>;
+  return <StackedPickerField label="Цвет">{picker}</StackedPickerField>;
 }

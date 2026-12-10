@@ -96,8 +96,8 @@
 }
 
 .art {
-  width: 106px;
-  height: 106px;
+  width: 6.2353rem;
+  height: 6.2353rem;
   margin: 2px 9px 0 0;
   display: grid;
   place-items: center;
@@ -105,8 +105,8 @@
 }
 
 .art[data-shape='wide'] {
-  width: 136px;
-  height: 70px;
+  width: 8rem;
+  height: 4.1176rem;
   margin: 4px 0 0;
 }
 
@@ -164,8 +164,8 @@
 
 .titleIcon {
   display: inline-block;
-  width: 20px;
-  height: 20px;
+  width: 1.1765rem;
+  height: 1.1765rem;
   margin-right: 6px;
   flex: none;
 }
@@ -177,8 +177,8 @@
 }
 
 .chevron {
-  width: 18px;
-  height: 18px;
+  width: 1.0588rem;
+  height: 1.0588rem;
   margin: 1px 0 0 -1px;
   color: var(--label-3);
 }
@@ -214,7 +214,7 @@
 
 .ph {
   display: block;
-  height: 12px;
+  height: 0.7059rem;
   border-radius: 6px;
   background: var(--fill);
 }
@@ -225,7 +225,7 @@
 
 .phLarge {
   width: 74%;
-  height: 28px;
+  height: 1.6471rem;
   border-radius: 9px;
 }
 
@@ -234,8 +234,8 @@
 }
 
 .phArt {
-  width: 96px;
-  height: 96px;
+  width: 5.6471rem;
+  height: 5.6471rem;
   border-radius: 50%;
   background: var(--fill);
 }

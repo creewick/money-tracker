@@ -24,7 +24,7 @@
 .title {
   overflow: hidden;
   margin: 0;
-  font-size: 17px;
+  font-size: 1rem;
   font-weight: 600;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -45,8 +45,8 @@
 }
 
 .accessory {
-  max-width: 680px;
+  max-width: 40rem;
   margin: 0 auto;
-  padding: var(--title-accessory-gap) calc(14px + var(--inset-right)) 0
-    calc(14px + var(--inset-left));
+  padding: var(--title-accessory-gap) calc(0.8235rem + var(--inset-right)) 0
+    calc(0.8235rem + var(--inset-left));
 }

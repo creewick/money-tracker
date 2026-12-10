@@ -2,15 +2,15 @@
   composes: centered from '../../ui/Page/screenCentered.module.css';
 
   position: relative;
-  width: min(260px, 66vw);
+  width: min(15.2941rem, 66vw);
   aspect-ratio: 1;
-  margin: 8px auto 12px;
+  margin: 0.4706rem auto 0.7059rem;
 }
 
 @media (orientation: landscape) and (min-width: 640px) {
   .hero {
     width: auto;
-    height: min(260px, calc(100% - var(--aside-bottom, 0px)));
+    height: min(15.2941rem, calc(100% - var(--aside-bottom, 0px)));
     margin: 0 auto;
   }
 }
@@ -27,7 +27,7 @@
   .heading > .title {
     contain: inline-size;
     overflow-x: auto;
-    padding: 0 18px;
+    padding: 0 1.0588rem;
     white-space: nowrap;
     scrollbar-width: none;
   }
@@ -35,9 +35,9 @@
 
 .month {
   display: block;
-  margin: 0 18px 4px;
+  margin: 0 1.0588rem 0.2353rem;
   color: var(--label-2);
-  font-size: 13px;
+  font-size: 0.7647rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -45,30 +45,30 @@
 
 .title {
   margin: 0;
-  font-size: 26px;
+  font-size: 1.5294rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
 
 .subtitle {
-  margin: 6px 18px 0;
+  margin: 0.3529rem 1.0588rem 0;
   color: var(--label-2);
-  font-size: 16px;
+  font-size: 0.9412rem;
   line-height: 1.3;
 }
 
 .empty {
   margin: 0;
-  padding: 0 16px;
+  padding: 0 0.9412rem;
   color: var(--label-2);
-  font-size: 15px;
+  font-size: 0.8824rem;
 }
 
 .lists {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.5882rem;
 }
 
 .part {
@@ -79,13 +79,13 @@
 .head,
 .row {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 72px var(--aw);
-  column-gap: 8px;
+  grid-template-columns: 1.8824rem minmax(0, 1fr) 4.2353rem var(--aw);
+  column-gap: 0.4706rem;
 }
 
 .head {
   align-items: baseline;
-  padding: 0 16px 8px 18px;
+  padding: 0 0.9412rem 0.4706rem 1.0588rem;
 }
 
 .headCell:first-child {
@@ -93,14 +93,15 @@
 }
 
 .headCell {
+  white-space: nowrap;
   color: var(--label-2);
-  font-size: 15px;
+  font-size: 0.8824rem;
   text-align: right;
 }
 
 .group {
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 0.8235rem;
   background: var(--cell);
 }
 
@@ -109,10 +110,10 @@
   grid-template-rows: auto auto;
   align-content: start;
   align-items: center;
-  row-gap: 7.5px;
+  row-gap: 0.4412rem;
   width: 100%;
-  height: 60px;
-  padding: 9.5px 16px 0;
+  min-height: 3.5294rem;
+  padding: 0.5588rem 0.9412rem 0;
   border: 0;
   background: none;
   color: var(--label);
@@ -133,27 +134,27 @@ button.row:active {
   position: absolute;
   top: 0;
   right: 0;
-  left: 60px;
+  left: 3.5294rem;
   border-top: 0.5px solid var(--sep);
 }
 
 .row > :first-child {
   grid-row: 1 / 3;
   align-self: start;
-  margin-top: 5px;
+  margin-top: 0.2941rem;
 }
 
 .row[data-total='true'] > :first-child {
   grid-row: auto;
   grid-column: 1 / 3;
-  margin: 0 0 0 4px;
+  margin: 0 0 0 0.2353rem;
 }
 
 .name,
 .totalName {
   overflow: hidden;
-  margin-left: 4px;
-  font-size: 17px;
+  margin-left: 0.2353rem;
+  font-size: 1rem;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -176,7 +177,7 @@ button.row:active {
 
 .share,
 .amount {
-  font-size: 17px;
+  font-size: 1rem;
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -189,9 +190,9 @@ button.row:active {
 .track {
   position: relative;
   grid-column: 2 / -1;
-  height: 5px;
-  margin-left: 4px;
-  border-radius: 3px;
+  height: 0.2941rem;
+  margin-left: 0.2353rem;
+  border-radius: 0.1765rem;
   background: var(--fill);
 }
 
@@ -204,23 +205,23 @@ button.row:active {
   display: block;
   height: 100%;
   max-width: 100%;
-  border-radius: 3px;
+  border-radius: 0.1765rem;
 }
 
 .norm {
   position: absolute;
   top: -3px;
   bottom: -3px;
-  width: 2px;
-  margin-left: -1px;
-  border-radius: 1px;
+  width: 0.1176rem;
+  margin-left: -0.0588rem;
+  border-radius: 0.0588rem;
   background: var(--label);
 }
 
 .chevron {
-  width: 15px;
-  height: 15px;
-  margin-left: 6px;
+  width: 0.8824rem;
+  height: 0.8824rem;
+  margin-left: 0.3529rem;
   vertical-align: -1px;
   fill: none;
   stroke: var(--label-3);
@@ -274,12 +275,12 @@ button.row:active {
   position: absolute;
   top: 0;
   right: 0;
-  left: 60px;
+  left: 3.5294rem;
   border-top: 0.5px solid var(--sep);
 }
 
 @media (orientation: landscape) and (min-width: 640px) {
   .lists {
-    margin-top: -24px;
+    margin-top: -1.4118rem;
   }
 }

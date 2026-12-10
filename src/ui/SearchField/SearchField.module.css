@@ -5,10 +5,10 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 50px;
-  padding: 0 10px 0 16px;
-  border-radius: 25px;
+  gap: 0.4706rem;
+  height: 2.9412rem;
+  padding: 0 0.5882rem 0 0.9412rem;
+  border-radius: 1.4706rem;
   background: var(--glass);
   -webkit-backdrop-filter: var(--glass-filter);
   backdrop-filter: var(--glass-filter);
@@ -16,7 +16,7 @@
     0 0 0 0.5px var(--glass-outline),
     0 6px 24px rgb(0 0 0 / 0.12);
   color: var(--label-2);
-  font-size: 17px;
+  font-size: 1rem;
 }
 
 .field::after {
@@ -31,14 +31,14 @@
 
 .icon {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 1.1765rem;
+  height: 1.1765rem;
 }
 
 .chips {
   display: flex;
   flex: none;
-  gap: 6px;
+  gap: 0.3529rem;
   max-width: 70%;
   overflow-x: auto;
   scrollbar-width: none;
@@ -51,15 +51,15 @@
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: 30px;
-  padding: 0 8px 0 11px;
+  gap: 0.2353rem;
+  height: 1.7647rem;
+  padding: 0 0.4706rem 0 0.6471rem;
   border: 0;
-  border-radius: 15px;
+  border-radius: 0.8824rem;
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--accent);
   font: inherit;
-  font-size: 15px;
+  font-size: 0.8824rem;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
@@ -67,8 +67,8 @@
 
 .chipX {
   display: grid;
-  width: 14px;
-  height: 14px;
+  width: 0.8235rem;
+  height: 0.8235rem;
 }
 
 .input {
@@ -95,9 +95,9 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  padding: 8px;
+  width: 1.7647rem;
+  height: 1.7647rem;
+  padding: 0.4706rem;
   border: 0;
   border-radius: 50%;
   background: var(--fill-2);

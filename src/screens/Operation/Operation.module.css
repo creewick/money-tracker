@@ -2,15 +2,15 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 8px 16px 0;
+  gap: 0.2353rem;
+  padding: 0.4706rem 0.9412rem 0;
   text-align: center;
 }
 
 .amount {
-  margin-top: 8px;
+  margin-top: 0.4706rem;
   font-family: ui-rounded, var(--font);
-  font-size: 34px;
+  font-size: 2rem;
   font-weight: 700;
 }
 
@@ -20,5 +20,5 @@
 
 .date {
   color: var(--label-2);
-  font-size: 15px;
+  font-size: 0.8824rem;
 }

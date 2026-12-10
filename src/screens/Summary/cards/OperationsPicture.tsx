@@ -8,6 +8,7 @@ import styles from './OperationsArt.module.css';
 
 const SORTED_CHIPS = 3;
 const STALE_CHIPS = 2;
+const PX_PER_REM = 17;
 
 type Props = ReturnType<typeof operationsParts> & { categories: readonly Category[] };
 
@@ -37,7 +38,7 @@ function SortedPicture(chips: Omit<Props, 'state'>): React.JSX.Element {
 
 function UnsortedPicture({ count }: { count: number }): React.JSX.Element {
   const { width, mask } = badgeCut(count);
-  const style = { '--badge-width': `${String(width)}px`, '--badge-cut': mask };
+  const style = { '--badge-width': `${String(width / PX_PER_REM)}rem`, '--badge-cut': mask };
   return (
     <span className={styles.counted} style={style}>
       <UnknownChip />

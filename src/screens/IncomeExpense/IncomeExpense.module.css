@@ -9,9 +9,9 @@
   composes: centered from '../../ui/Page/screenCentered.module.css';
 
   position: relative;
-  width: min(260px, 66vw);
+  width: min(15.2941rem, 66vw);
   aspect-ratio: 1;
-  margin: 8px auto 0;
+  margin: 0.4706rem auto 0;
 }
 
 @media (orientation: landscape) and (min-width: 640px) {
@@ -21,7 +21,7 @@
 
   .ring {
     width: auto;
-    height: min(260px, calc(100% - var(--aside-bottom, 0px)));
+    height: min(15.2941rem, calc(100% - var(--aside-bottom, 0px)));
     margin: 0 auto;
   }
 }
@@ -36,14 +36,14 @@
 
 .percent {
   font-family: ui-rounded, var(--font);
-  font-size: 60px;
+  font-size: 3.5294rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
 .percent[data-long='true'] {
-  font-size: 52px;
+  font-size: 3.0588rem;
 }
 
 .heading {
@@ -57,25 +57,25 @@
 }
 
 .title {
-  margin: 0 18px;
-  font-size: 26px;
+  margin: 0 1.0588rem;
+  font-size: 1.5294rem;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
 
 .subtitle {
-  margin: 6px 18px 0;
+  margin: 0.3529rem 1.0588rem 0;
   color: var(--label-2);
-  font-size: 16px;
+  font-size: 0.9412rem;
   line-height: 1.3;
 }
 
 .stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px 16px;
-  padding: 0 18px;
+  gap: 1.0588rem 0.9412rem;
+  padding: 0 1.0588rem;
 }
 
 .stat {
@@ -86,14 +86,14 @@
 
 .statLabel {
   color: var(--c);
-  font-size: 16px;
+  font-size: 0.9412rem;
   font-weight: 600;
 }
 
 .statValue {
   overflow: hidden;
   font-family: ui-rounded, var(--font);
-  font-size: 22px;
+  font-size: 1.2941rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
@@ -102,7 +102,7 @@
 }
 
 .statUnit {
-  margin-left: 4px;
+  margin-left: 0.2353rem;
   color: var(--label-2);
   font-size: 0.7em;
   font-weight: 600;
@@ -111,7 +111,7 @@
 .statSub {
   overflow: hidden;
   color: var(--label-2);
-  font-size: 16px;
+  font-size: 0.9412rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -131,8 +131,8 @@ button.stat:active {
 }
 
 .chevron {
-  width: 16px;
-  height: 16px;
+  width: 0.9412rem;
+  height: 0.9412rem;
   margin: 0 0 -2px 1px;
   fill: none;
   stroke: var(--label-3);
@@ -144,9 +144,9 @@ button.stat:active {
 
 .month {
   display: block;
-  margin: 0 18px 4px;
+  margin: 0 1.0588rem 0.2353rem;
   color: var(--label-2);
-  font-size: 13px;
+  font-size: 0.7647rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;

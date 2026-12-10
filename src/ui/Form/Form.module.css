@@ -1,6 +1,6 @@
 .group {
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 0.8235rem;
   background: var(--cell);
 }
 
@@ -8,10 +8,10 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 4px 16px;
-  font-size: 17px;
+  gap: 0.7059rem;
+  min-height: 2.8235rem;
+  padding: 0.2353rem 0.9412rem;
+  font-size: 1rem;
 }
 
 .row + .row::before {
@@ -31,7 +31,7 @@
 .input {
   flex: 1;
   min-width: 0;
-  padding: 8px 0;
+  padding: 0.4706rem 0;
   border: 0;
   outline: none;
   background: none;
@@ -45,12 +45,15 @@
 }
 
 .switch {
+  --switch-inset: 0.1176rem;
+  --switch-thumb-width: 2.2353rem;
+
   position: relative;
   flex: none;
-  width: 51px;
-  height: 31px;
+  width: 3.7059rem;
+  height: 1.6471rem;
   margin: 0 0 0 auto;
-  border-radius: 16px;
+  border-radius: 0.8235rem;
   background: var(--fill-2);
   cursor: pointer;
   transition: background 0.2s;
@@ -61,20 +64,26 @@
 .switch::after {
   content: '';
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 27px;
-  height: 27px;
-  border-radius: 50%;
+  top: var(--switch-inset);
+  left: var(--switch-inset);
+  width: var(--switch-thumb-width);
+  height: calc(100% - 2 * var(--switch-inset));
+  border-radius: 0.7059rem;
   background: #fff;
   box-shadow:
     0 3px 8px rgb(0 0 0 / 0.15),
     0 1px 1px rgb(0 0 0 / 0.16);
-  transition: transform 0.2s;
+  transition:
+    transform 0.2s,
+    width 0.2s;
+}
+
+.switch:active {
+  --switch-thumb-width: 2.4706rem;
 }
 
 .switch:checked {
-  background: var(--green);
+  background: var(--accent);
 }
 
 .switch:disabled {
@@ -83,14 +92,14 @@
 }
 
 .switch:checked::after {
-  transform: translateX(20px);
+  transform: translateX(calc(3.7059rem - var(--switch-thumb-width) - 2 * var(--switch-inset)));
 }
 
 .labelWithInfo {
   display: flex;
   flex: 1;
   align-items: center;
-  gap: 2px;
+  gap: 0.1176rem;
   min-width: 0;
 }
 
@@ -98,9 +107,9 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 4px;
+  width: 1.6471rem;
+  height: 1.6471rem;
+  padding: 0.2353rem;
   border: 0;
   background: none;
   color: var(--label-2);
@@ -129,12 +138,12 @@
 .stacked {
   flex-direction: column;
   align-items: stretch;
-  gap: 4px;
-  padding: 12px 0 6px;
+  gap: 0.2353rem;
+  padding: 0.7059rem 0 0.3529rem;
 }
 
 .stackedLabel {
-  padding: 0 16px;
+  padding: 0 0.9412rem;
 }
 
 .select {
@@ -147,9 +156,9 @@
 }
 
 .caption {
-  margin: -16px 16px 0;
+  margin: -16px 0.9412rem 0;
   color: var(--label-2);
-  font-size: 13px;
+  font-size: 0.7647rem;
 }
 
 .dateInput {

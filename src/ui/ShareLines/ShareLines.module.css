@@ -7,10 +7,10 @@
 .line {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 0.4118rem;
   min-width: 0;
   font-family: ui-rounded, var(--font);
-  font-size: 23px;
+  font-size: 1.3529rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -20,8 +20,8 @@
 
 .dot {
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 1.0588rem;
+  height: 1.0588rem;
   border-radius: 50%;
   background: var(--c);
 }

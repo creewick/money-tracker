@@ -1,12 +1,12 @@
 .lists {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.5882rem;
 }
 
 .group {
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 0.8235rem;
   background: var(--cell);
 }
 
@@ -14,10 +14,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  column-gap: 8px;
-  row-gap: 8px;
+  column-gap: 0.4706rem;
+  row-gap: 0.4706rem;
   width: 100%;
-  padding: 14px 16px 12px;
+  padding: 0.8235rem 0.9412rem 0.7059rem;
   border: 0;
   background: none;
   color: var(--label);
@@ -31,12 +31,12 @@
 }
 
 .title {
-  font-size: 17px;
+  font-size: 1rem;
   font-weight: 600;
 }
 
 .amount {
-  font-size: 17px;
+  font-size: 1rem;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -60,10 +60,10 @@
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 8px;
-  row-gap: 7px;
+  column-gap: 0.4706rem;
+  row-gap: 0.4118rem;
   min-width: 0;
-  padding: 10px 16px 12px 0;
+  padding: 0.5882rem 0.9412rem 0.7059rem 0;
   border: 0;
   background: none;
   color: var(--label);
@@ -80,7 +80,7 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 48px;
+  width: 2.8235rem;
   padding: 0;
   border: 0;
   background: none;
@@ -89,8 +89,8 @@
 }
 
 .schedule > * {
-  width: 22px;
-  height: 22px;
+  width: 1.2941rem;
+  height: 1.2941rem;
 }
 
 .schedule:active {
@@ -99,30 +99,30 @@
 
 .empty {
   margin: 0;
-  padding: 12px 16px 14px;
+  padding: 0.7059rem 0.9412rem 0.8235rem;
   color: var(--label-3);
-  font-size: 15px;
+  font-size: 0.8824rem;
 }
 
 .name {
   overflow: hidden;
-  font-size: 17px;
+  font-size: 1rem;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
 .bar {
   grid-column: 1 / -1;
-  height: 5px;
+  height: 0.2941rem;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 0.1765rem;
   background: var(--fill);
 }
 
 .fill {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: 0.1765rem;
 }
 
 .bar[data-side='youOwe'] .fill {
@@ -134,9 +134,9 @@
 }
 
 .chevron {
-  width: 15px;
-  height: 15px;
-  margin-left: 6px;
+  width: 0.8824rem;
+  height: 0.8824rem;
+  margin-left: 0.3529rem;
   vertical-align: -1px;
   fill: none;
   stroke: var(--label-3);
@@ -196,9 +196,9 @@
   composes: centered from '../../ui/Page/screenCentered.module.css';
 
   position: relative;
-  width: min(260px, 66vw);
+  width: min(15.2941rem, 66vw);
   aspect-ratio: 1;
-  margin: 8px auto 0;
+  margin: 0.4706rem auto 0;
 }
 
 @media (orientation: landscape) and (min-width: 640px) {
@@ -209,7 +209,7 @@
 
   .ring {
     width: auto;
-    height: min(260px, calc(100% - var(--aside-bottom, 0px)));
+    height: min(15.2941rem, calc(100% - var(--aside-bottom, 0px)));
     margin: 0 auto;
   }
 }
@@ -225,7 +225,7 @@
 
 .net {
   font-family: ui-rounded, var(--font);
-  font-size: 30px;
+  font-size: 1.7647rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -233,6 +233,6 @@
 
 .netUnit {
   color: var(--label-2);
-  font-size: 17px;
+  font-size: 1rem;
   font-weight: 600;
 }

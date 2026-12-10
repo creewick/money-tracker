@@ -1,7 +1,7 @@
 .columns {
   display: grid;
   grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
-  gap: 12px;
+  gap: 0.7059rem;
 }
 
 .column {
@@ -29,7 +29,7 @@
 .value {
   overflow: hidden;
   font-family: ui-rounded, var(--font);
-  font-size: 20px;
+  font-size: 1.1765rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -42,31 +42,31 @@
 }
 
 .columns[data-large='true'] .label {
-  font-size: 16px;
+  font-size: 0.9412rem;
 }
 
 .columns[data-large='true'] .value {
-  font-size: 22px;
+  font-size: 1.2941rem;
 }
 
 .unit {
-  margin-left: 4px;
+  margin-left: 0.2353rem;
   color: var(--label-2);
   font-weight: 600;
 }
 
 .rows {
-  max-width: 330px;
+  max-width: 19.4118rem;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 0.1765rem;
 }
 
 .row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 12px;
+  gap: 0.7059rem;
 }
 
 .rowValue {

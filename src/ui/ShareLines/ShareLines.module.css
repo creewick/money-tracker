@@ -5,17 +5,12 @@
 }
 
 .line {
+  composes: figure from '../../styles/figure.module.css';
   display: flex;
   align-items: center;
   gap: 0.4118rem;
   min-width: 0;
-  font-family: ui-rounded, var(--font);
-  font-size: 1.3529rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-value);
 }
 
 .dot {
@@ -35,6 +30,6 @@
 .unit {
   margin-left: 1px;
   color: var(--label-2);
-  font-size: 0.74em;
+  font-size: var(--fs-body);
   font-weight: 600;
 }

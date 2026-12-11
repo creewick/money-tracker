@@ -1,10 +1,15 @@
 import { pageMonths } from '../../domain/monthly/pageMonths';
-import { savingsAtMonthEnds } from '../../domain/savings/savingsAtMonthEnds';
+import { savingsLine } from '../../domain/savings/savingsLine';
 import type { SavingsViewProps } from './SavingsViewProps';
 
-export type PageSavings = { months: string[]; ends: (number | null)[] };
+export type PageSavings = {
+  months: string[];
+  ends: readonly (number | null)[];
+  forecast: readonly (number | null)[];
+};
 
 export function pageSavings({ input, span }: SavingsViewProps, from: string): PageSavings {
   const months = pageMonths(from, span);
-  return { months, ends: savingsAtMonthEnds(input.ledger, months, input.today) };
+  const { fact, forecast } = savingsLine(input.ledger, months, input.today);
+  return { months, ends: fact, forecast };
 }

@@ -7,5 +7,5 @@ import type { SummaryInput } from './SummaryInput';
 export function StatementFreshness({ input }: { input: SummaryInput }): React.JSX.Element {
   const last = lastStatementDate(input.ledger);
   if (last === null) return <CardCaption>Выписок по карте ещё нет</CardCaption>;
-  return <ValueWithCaption {...freshness(last, input.today)} />;
+  return <ValueWithCaption {...freshness(last, input.today)} inline />;
 }

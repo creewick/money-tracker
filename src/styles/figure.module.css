@@ -1,0 +1,8 @@
+.figure {
+  font-family: ui-rounded, var(--font);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

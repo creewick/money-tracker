@@ -55,7 +55,7 @@
 
   position: relative;
   border-radius: 26px;
-  padding: 14px 19px 13px;
+  padding: 14px 19px 19px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 16px 14px;
@@ -66,14 +66,24 @@
   height: 100%;
 }
 
+.grid .card {
+  padding-bottom: 13px;
+}
+
+.grid .card:has(> .foot) {
+  padding-bottom: 15px;
+}
+
 .card:not(:has(> .art)) {
   grid-template-columns: minmax(0, 1fr);
 }
 
 .card[data-size='wide'] {
-  grid-template-rows: minmax(0, 1fr) auto;
   gap: 10px 14px;
-  padding-bottom: 15px;
+}
+
+.card[data-size='wide']:has(> .foot) {
+  grid-template-rows: minmax(0, 1fr) auto;
 }
 
 .card[data-size='wide']:has(> .art[data-bleed='true']) {
@@ -132,7 +142,6 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   gap: 12px;
-  padding-bottom: 15px;
 }
 
 .card[data-size='large'][data-side='true'] {

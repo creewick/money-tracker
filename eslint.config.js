@@ -53,7 +53,7 @@ const typeRules = {
 };
 
 export default defineConfig([
-  globalIgnores(['dist', 'legacy', 'node_modules', 'scripts']),
+  globalIgnores(['.cache', 'dist', 'legacy', 'node_modules', 'scripts']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "lint": "node scripts/check-file-names.mjs && eslint . --max-warnings 0",
+    "lint": "node scripts/check-file-names.mjs && eslint . --max-warnings 0 --cache --cache-strategy content --cache-location .cache/eslint/",
     "lint:fix": "eslint . --fix",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -16,18 +16,16 @@ import type { SummaryInput } from './SummaryInput';
 import { topShareLines } from './topShareLines';
 
 const WIDE_LINES = 3;
-const LARGE_ROWS = 5;
+const LARGE_ROWS = 4;
 const SMALL_CHIPS = 3;
 
 type Sizes = Pick<GlassCardProps, 'children' | 'small' | 'large'>;
-
-const LARGE_LOOK = { side: true, bare: true, lift: true } as const;
 
 function largeSize(rows: readonly CategoryAmount[], input: SummaryInput): CardVariant {
   const { categories } = input;
   const table = <CategoryRows {...{ rows, categories }} count={LARGE_ROWS} />;
   const foot = <CardCellsFoot cells={table} verdict={categoriesFoot(input)} />;
-  return { children: <CategoriesTotal rows={rows} />, foot, ...LARGE_LOOK };
+  return { children: <CategoriesTotal rows={rows} />, foot, side: true };
 }
 
 function lineSizes(rows: readonly CategoryAmount[], input: SummaryInput): Sizes {

@@ -22,13 +22,16 @@ function RuleSum({ rule, kind }: Props): React.JSX.Element {
   return <span className={styles.sum}>{`${formatAmount(rule.amounts[kind])}${NBSP}₸`}</span>;
 }
 
-export function RuleRow({ rule, kind }: Props): React.JSX.Element {
-  const dot = <i className={styles.dot} style={{ '--c': RULE_COLORS[kind].solid }} />;
+function RuleDot({ kind }: { kind: RuleKind }): React.JSX.Element {
+  return <i className={styles.dot} style={{ '--c': RULE_COLORS[kind].solid }} />;
+}
+
+export function RuleRow(props: Props): React.JSX.Element {
   return (
     <div className={styles.row}>
-      {dot}
-      <RuleHead rule={rule} kind={kind} />
-      <RuleSum rule={rule} kind={kind} />
+      <RuleDot kind={props.kind} />
+      <RuleHead {...props} />
+      <RuleSum {...props} />
     </div>
   );
 }

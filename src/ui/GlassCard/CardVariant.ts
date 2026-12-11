@@ -8,6 +8,5 @@ export type CardVariant = {
   badge?: string;
   bleed?: boolean;
   side?: boolean;
-  bare?: boolean;
-  lift?: boolean;
+  fill?: boolean;
 };

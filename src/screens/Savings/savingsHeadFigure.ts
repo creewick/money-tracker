@@ -1,17 +1,18 @@
 import { formatAmount } from '../../domain/format/formatAmount';
 import { formatDayMonth } from '../../domain/format/formatDayMonth';
-import { latestSaving } from '../../domain/savings/latestSaving';
-import { monthEndOrToday } from '../../domain/savings/monthEndOrToday';
-import { pageSavings } from './pageSavings';
+import { headlineDate } from '../../domain/balance/headlineDate';
+import { savingsPagePeriod } from '../../domain/savings/savingsPagePeriod';
+import { savingsPointOn } from '../../domain/savings/savingsPointOn';
 import type { SavingsViewProps } from './SavingsViewProps';
 
 const NO_VALUE = '—';
 const TITLE = 'Накопления';
 
 export function savingsHeadFigure(view: SavingsViewProps): { label: string; value: string } {
-  const { months, ends } = pageSavings(view, view.page);
-  const latest = latestSaving(months, ends);
-  if (latest === null) return { label: TITLE, value: NO_VALUE };
-  const date = formatDayMonth(monthEndOrToday(latest.month, view.input.today));
-  return { label: `${TITLE} на ${date}`, value: formatAmount(latest.value) };
+  const period = savingsPagePeriod(view.page, view.span);
+  const point = savingsPointOn(view.basis, headlineDate(period, view.basis.today));
+  if (point === null) return { label: TITLE, value: NO_VALUE };
+  const prefix = point.forecast ? 'Прогноз' : TITLE;
+  const label = `${prefix} на ${formatDayMonth(point.date)}`;
+  return { label, value: `${point.forecast ? '≈ ' : ''}${formatAmount(point.value)}` };
 }

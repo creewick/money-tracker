@@ -20,8 +20,7 @@ export type GlassCardProps = {
   children?: ReactNode;
   bleed?: boolean;
   side?: boolean;
-  bare?: boolean;
-  lift?: boolean;
+  fill?: boolean;
   size?: CardSize;
   small?: CardVariant;
   large?: CardVariant;

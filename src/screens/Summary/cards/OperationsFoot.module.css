@@ -21,15 +21,17 @@
 }
 
 .lines[data-spaced='true'] {
-  margin-top: 10px;
-}
-
-.lines[data-spaced='true'] {
   flex: 1;
   min-height: 0;
   flex-flow: column wrap;
   align-content: flex-start;
   overflow: hidden;
+  margin-top: 10px;
+}
+
+.lines[data-ruled='true'] {
+  padding-top: 12px;
+  border-top: 0.5px solid var(--sep);
 }
 
 .lines[data-spaced='true'] > * {
@@ -86,4 +88,12 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.dot {
+  flex: none;
+  width: 1.0588rem;
+  height: 1.0588rem;
+  border-radius: 50%;
+  background: var(--c);
 }

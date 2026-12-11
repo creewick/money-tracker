@@ -33,7 +33,11 @@ function bodyParts({ food, line, categories }: BodySource): Body {
   const children = <FoodCardBody total={food.total} items={foodColumns(food)} />;
   const total = <FoodCardTotal total={food.total} />;
   const foot = <FoodLargeFoot {...{ food, line, categories }} />;
-  return { children, small: { children: total }, large: { children: total, foot, side: true } };
+  return {
+    children,
+    small: { children: total },
+    large: { foot, side: true },
+  };
 }
 
 type Look = Pick<GlassCardProps, 'art' | 'hue' | 'chroma' | 'warm'>;

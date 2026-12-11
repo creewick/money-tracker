@@ -9,15 +9,14 @@
   column-gap: 0.4118rem;
   row-gap: 1px;
   min-width: 0;
-  font-size: var(--fs-value);
+  color: var(--label-2);
+  font-size: var(--fs-body);
+  font-weight: 600;
 }
 
 .dot {
+  composes: dot from './OperationsFoot.module.css';
   grid-area: dot;
-  width: 1.0588rem;
-  height: 1.0588rem;
-  border-radius: 50%;
-  background: var(--c);
 }
 
 .head {
@@ -31,21 +30,15 @@
 .share {
   color: var(--label);
   font-size: var(--fs-hero);
-}
-
-.norm {
-  color: var(--label-2);
+  font-weight: 700;
 }
 
 .name {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: var(--label-2);
 }
 
 .sum {
   grid-area: sum;
-  color: var(--label-2);
-  font-weight: 600;
 }

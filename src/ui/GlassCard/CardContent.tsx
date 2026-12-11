@@ -13,7 +13,7 @@ export function CardContent(props: Props): React.JSX.Element {
     <>
       <CardMain {...props} />
       <CardArt art={props.art} shape={shape} bleed={props.bleed === true} />
-      <CardFoot foot={props.foot} bare={props.bare === true} lift={props.lift === true} />
+      <CardFoot foot={props.foot} fill={props.fill === true} />
     </>
   );
 }

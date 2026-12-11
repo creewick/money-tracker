@@ -10,7 +10,7 @@ import { scheduleInputFrom } from './scheduleInputFrom';
 import type { ScheduleInput } from '../../../domain/plans/ScheduleInput';
 import type { SummaryInput } from './SummaryInput';
 
-const FOOT_ITEMS = { wide: 1, large: 5 } as const;
+const FOOT_ITEMS = { wide: 1, large: 12 } as const;
 const LOOK = { title: 'Планы', hue: CARD_HUES.planned, artShape: 'fit' } as const;
 
 type Props = { input: ScheduleInput; month: string };
@@ -24,8 +24,11 @@ function plannedParts(props: Props): Pick<GlassCardProps, 'children' | 'art' | '
 }
 
 function plannedFoot(props: Props, categories: SummaryInput['categories']) {
-  const rows = (count: number) => <PlannedRows {...props} categories={categories} count={count} />;
-  return { foot: rows(FOOT_ITEMS.wide), large: { foot: rows(FOOT_ITEMS.large), side: true } };
+  const rows = (count: number, spaced: boolean) => (
+    <PlannedRows {...props} categories={categories} count={count} spaced={spaced} />
+  );
+  const large = { foot: rows(FOOT_ITEMS.large, true), side: true, fill: true };
+  return { foot: rows(FOOT_ITEMS.wide, false), large };
 }
 
 export function plannedCard(summary: SummaryInput): GlassCardProps | null {

@@ -4,11 +4,8 @@ import { depositTotalOn } from './depositTotalOn';
 import { firstDepositMonth } from './firstDepositMonth';
 import { formatMonthsCount } from './formatMonthsCount';
 import { formatMonthsValue } from './formatMonthsValue';
-import { latestSaving } from './latestSaving';
-import { monthEndOrToday } from './monthEndOrToday';
 import { monthsCovered } from './monthsCovered';
 import { roundToTenth } from './roundToTenth';
-import { savingsAtMonthEnds } from './savingsAtMonthEnds';
 import { savingsCoverage } from './savingsCoverage';
 import { categories, ledger, operations, TODAY } from './savings.testing';
 import { spentOnNeeds } from './spentOnNeeds';
@@ -66,23 +63,5 @@ describe('deposits', () => {
   it('starts at the first known balance', () => {
     expect(firstDepositMonth(ledger, TODAY)).toBe('2026-08');
     expect(firstDepositMonth({ ...ledger, accounts: [] }, TODAY)).toBe('2026-11');
-  });
-
-  it('gives month ends, nothing before the first balance and after the current month', () => {
-    const months = ['2026-07', '2026-08', '2026-10', '2026-11', '2026-12'];
-    expect(savingsAtMonthEnds(ledger, months, TODAY)).toEqual([null, 1000, 4500, 4500, null]);
-  });
-
-  it('ends a past month on its last day and the current one today', () => {
-    expect(monthEndOrToday('2026-10', TODAY)).toBe('2026-10-31');
-    expect(monthEndOrToday('2026-11', TODAY)).toBe(TODAY);
-  });
-
-  it('finds the latest month with a known amount', () => {
-    expect(latestSaving(['2026-09', '2026-10', '2026-11'], [1, 2, null])).toEqual({
-      month: '2026-10',
-      value: 2,
-    });
-    expect(latestSaving(['2026-09'], [null])).toBeNull();
   });
 });

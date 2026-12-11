@@ -10,7 +10,7 @@ export function RuleShare({ rule, kind }: Props): React.JSX.Element {
   return (
     <span>
       <span className={styles.share}>{fact}</span>
-      <span className={styles.norm}>{`/${String(RULE_NORMS[kind])}%`}</span>
+      <span>{`/${String(RULE_NORMS[kind])}%`}</span>
     </span>
   );
 }

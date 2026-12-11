@@ -218,15 +218,15 @@
   font-size: var(--fs-body);
 }
 
-.foot[data-bare='true'] {
-  border-top: 0;
-  padding-top: 0;
+.foot[data-fill='true'] {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
 }
 
-.foot[data-lift='true'] {
-  position: relative;
-  z-index: 1;
-  margin-top: -2.5rem;
+.card[data-size='large'][data-side='true']:has(> .foot[data-fill='true']) {
+  grid-template-rows: auto minmax(0, 1fr);
 }
 
 .gridBox {

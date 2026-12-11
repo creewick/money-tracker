@@ -1,5 +1,6 @@
 import { bindScreen } from '../../../app/bindScreen';
 import { RuleRings } from '../../../charts/RuleRings';
+import { LIST_ORDER } from '../../../domain/rule/LIST_ORDER';
 import type { RuleBreakdown } from '../../../domain/rule/RuleBreakdown';
 import { ruleVerdict } from '../../../domain/rule/ruleVerdict';
 import type { CardVariant } from '../../../ui/GlassCard/CardVariant';
@@ -8,7 +9,6 @@ import { ruleShareLines } from '../../../ui/ruleShareLines';
 import { ShareLines } from '../../../ui/ShareLines/ShareLines';
 import { ruleHue } from './ruleHue';
 import { ruleOf } from './ruleOf';
-import { CardCellsFoot } from './CardCellsFoot';
 import { RuleRows } from './RuleRows';
 import { RulePercents } from './RulePercents';
 import type { SummaryInput } from './SummaryInput';
@@ -20,8 +20,8 @@ function smallOf(rule: RuleBreakdown): CardVariant {
 }
 
 function largeOf(rule: RuleBreakdown): CardVariant {
-  const foot = <CardCellsFoot cells={<RuleRows rule={rule} />} verdict={ruleVerdict(rule).sub} />;
-  return { children: false, foot, side: true, bare: true };
+  const children = <RuleRows rule={rule} kinds={LIST_ORDER} />;
+  return { children, foot: ruleVerdict(rule).sub, side: true };
 }
 
 function ruleParts(rule: RuleBreakdown): GlassCardProps {

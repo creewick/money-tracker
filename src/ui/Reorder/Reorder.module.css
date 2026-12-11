@@ -112,12 +112,12 @@
 }
 
 .resize path:first-child {
-  stroke: color-mix(in srgb, var(--label) 45%, transparent);
+  stroke: var(--label-3);
   stroke-width: 13.5;
 }
 
 .resize path:last-child {
-  stroke: color-mix(in srgb, var(--label) 16%, var(--bg));
+  stroke: var(--cell);
   stroke-width: 12;
 }
 

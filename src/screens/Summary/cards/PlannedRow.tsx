@@ -1,5 +1,5 @@
 import type { Category } from '../../../domain/categories/Category';
-import { formatDayMonth } from '../../../domain/format/formatDayMonth';
+import { formatShortDate } from '../../../domain/format/formatShortDate';
 import { categoryLookup } from '../../../ui/categoryLookup';
 import { IconChip } from '../../../ui/IconChip/IconChip';
 import type { PlannedLine } from './PlannedLine';
@@ -13,7 +13,7 @@ export function PlannedRow({ line, categories }: Props): React.JSX.Element {
   return (
     <div className={styles.line}>
       <IconChip color={color} icon={icon} solid />
-      <span className={styles.name}>{`${line.name}, ${formatDayMonth(line.date)}`}</span>
+      <span className={styles.name}>{`${line.name}, ${formatShortDate(line.date)}`}</span>
       <PlannedNextAmount amount={line.amount} />
     </div>
   );

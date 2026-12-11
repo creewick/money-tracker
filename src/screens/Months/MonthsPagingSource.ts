@@ -1,1 +1,1 @@
-export type MonthsPagingSource = { first: string; today: string };
+export type MonthsPagingSource = { first: string; today: string; open?: string };

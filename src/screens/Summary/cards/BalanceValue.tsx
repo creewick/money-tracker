@@ -9,5 +9,5 @@ export function BalanceValue({ ledger }: { ledger: Ledger }): React.JSX.Element 
   const total = totalBalance(ledger);
   if (total === null) return <CardValue>—</CardValue>;
   const caption = `на ${formatDayMonth(total.date)}`;
-  return <ValueWithCaption value={formatAmount(total.value)} unit="₸" caption={caption} inline />;
+  return <ValueWithCaption value={formatAmount(total.value)} unit="₸" caption={caption} />;
 }

@@ -4,8 +4,13 @@ import { depositTotalOn } from './depositTotalOn';
 import { firstDepositMonth } from './firstDepositMonth';
 import { formatMonthsCount } from './formatMonthsCount';
 import { formatMonthsValue } from './formatMonthsValue';
+import { latestSaving } from './latestSaving';
+import { monthEndOrToday } from './monthEndOrToday';
+import { monthlyStep } from './monthlyStep';
 import { monthsCovered } from './monthsCovered';
 import { roundToTenth } from './roundToTenth';
+import { savingsAhead } from './savingsAhead';
+import { savingsAtMonthEnds } from './savingsAtMonthEnds';
 import { savingsCoverage } from './savingsCoverage';
 import { categories, ledger, operations, TODAY } from './savings.testing';
 import { spentOnNeeds } from './spentOnNeeds';
@@ -63,5 +68,40 @@ describe('deposits', () => {
   it('starts at the first known balance', () => {
     expect(firstDepositMonth(ledger, TODAY)).toBe('2026-08');
     expect(firstDepositMonth({ ...ledger, accounts: [] }, TODAY)).toBe('2026-11');
+  });
+
+  it('gives month ends, nothing before the first balance and after the current month', () => {
+    const months = ['2026-07', '2026-08', '2026-10', '2026-11', '2026-12'];
+    expect(savingsAtMonthEnds(ledger, months, TODAY)).toEqual([null, 1000, 4500, 4500, null]);
+  });
+
+  it('ends a past month on its last day and the current one today', () => {
+    expect(monthEndOrToday('2026-10', TODAY)).toBe('2026-10-31');
+    expect(monthEndOrToday('2026-11', TODAY)).toBe(TODAY);
+  });
+
+  it('finds the latest month with a known amount', () => {
+    expect(latestSaving(['2026-09', '2026-10', '2026-11'], [1, 2, null])).toEqual({
+      month: '2026-10',
+      value: 2,
+    });
+    expect(latestSaving(['2026-09'], [null])).toBeNull();
+  });
+});
+
+describe('savings forecast', () => {
+  it('averages the monthly growth over the last months', () => {
+    expect(monthlyStep([100, 200, null, 500])).toBe(200);
+    expect(monthlyStep([null, 700])).toBe(0);
+    expect(monthlyStep([])).toBe(0);
+  });
+
+  it('projects the current balance forward and leaves known months empty', () => {
+    const months = ['2026-10', '2026-11', '2026-12', '2027-01'];
+    expect(savingsAhead(ledger, months, TODAY)).toEqual([null, null, 5667, 6833]);
+  });
+
+  it('has nothing to project without deposits', () => {
+    expect(savingsAhead({ ...ledger, accounts: [] }, ['2026-12'], TODAY)).toEqual([null]);
   });
 });

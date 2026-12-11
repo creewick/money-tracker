@@ -1,6 +1,4 @@
 import type { ReactNode } from 'react';
-import type { CardVariant } from './CardVariant';
-import type { CardSize } from '../../domain/summaryLayout/CardSize';
 import type { IconName } from '../icons/IconName';
 
 export type GlassCardProps = {
@@ -15,13 +13,8 @@ export type GlassCardProps = {
   label?: string;
   onOpen?: (() => void) | undefined;
   art?: ReactNode;
-  artShape?: 'square' | 'wide' | 'fit' | 'spaced' | 'fill' | 'none';
+  artShape?: 'square' | 'wide' | 'fit' | 'spaced' | 'none';
   foot?: ReactNode;
+  footBeside?: boolean;
   children?: ReactNode;
-  bleed?: boolean;
-  side?: boolean;
-  fill?: boolean;
-  size?: CardSize;
-  small?: CardVariant;
-  large?: CardVariant;
 };

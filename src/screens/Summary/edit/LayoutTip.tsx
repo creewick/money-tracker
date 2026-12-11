@@ -8,7 +8,7 @@ const TIP = {
   id: 'layout',
   icon: 'hand-heart',
   title: 'Настрой Сводку под себя',
-  text: bindShortWords('Удерживай карточку, чтобы изменить порядок и размер или скрыть ненужные.'),
+  text: bindShortWords('Удерживай карточку, чтобы изменить порядок или скрыть ненужные.'),
 } as const;
 
 export function LayoutTip(): React.JSX.Element | null {

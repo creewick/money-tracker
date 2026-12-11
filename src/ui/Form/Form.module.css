@@ -125,16 +125,6 @@
   white-space: nowrap;
 }
 
-.pickerLabel {
-  flex: none;
-}
-
-.picker {
-  flex: 1;
-  min-width: 0;
-  margin: -4px -16px -4px 0;
-}
-
 .stacked {
   flex-direction: column;
   align-items: stretch;
@@ -153,12 +143,6 @@
   text-overflow: ellipsis;
   appearance: none;
   text-align-last: right;
-}
-
-.caption {
-  margin: -16px 0.9412rem 0;
-  color: var(--label-2);
-  font-size: 0.7647rem;
 }
 
 .dateInput {

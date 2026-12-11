@@ -17,6 +17,5 @@ export function debtsCard(input: SummaryInput): GlassCardProps | null {
   if (totals.youOwe === 0 && totals.owedToYou === 0) return null;
   const onOpen = bindScreen(input.open, { name: 'debts' });
   const children = <DebtsValues items={debtsColumns(totals)} />;
-  const art = <Donut parts={debtsDonutParts(totals)} />;
-  return { ...LOOK, children, art, small: { children: false }, onOpen };
+  return { ...LOOK, children, art: <Donut parts={debtsDonutParts(totals)} />, onOpen };
 }

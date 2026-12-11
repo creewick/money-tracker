@@ -1,17 +1,8 @@
 .underCard {
   --arrow-right: calc(50% - 9px);
 
-  position: absolute;
+  position: relative;
   z-index: 5;
-  top: 100%;
-  right: 0;
-  left: 0;
   height: 0;
-}
-
-[data-size='small'] > .underCard {
-  --arrow-right: calc(75% - 9px);
-
-  right: auto;
-  width: calc(200% + 10px);
+  margin-top: -10px;
 }

@@ -1,6 +1,0 @@
-.chips {
-  display: flex;
-  gap: 6px;
-  filter: drop-shadow(0 0 4px var(--cell)) drop-shadow(0 0 10px var(--cell))
-    drop-shadow(0 0 18px var(--cell));
-}

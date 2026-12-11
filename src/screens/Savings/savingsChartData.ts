@@ -1,13 +1,14 @@
-import type { BalanceChartData } from '../../charts/BalanceChartData';
-import { balanceMarks } from '../../domain/balance/balanceMarks';
-import { savingsPagePeriod } from '../../domain/savings/savingsPagePeriod';
-import { savingsPagePoints } from '../../domain/savings/savingsPagePoints';
+import type { MonthBarChartData } from '../../charts/MonthBarChartData';
+import { monthMarks } from '../../domain/monthly/monthMarks';
+import { pageSavings } from './pageSavings';
+import { savingsBars } from './savingsBars';
+import { SAVINGS_COLOR } from './SAVINGS_COLOR';
 import type { SavingsViewProps } from './SavingsViewProps';
 
-export function savingsChartData(view: SavingsViewProps, from: string): BalanceChartData {
-  const { basis, span } = view;
-  const period = savingsPagePeriod(from, span);
-  const points = savingsPagePoints(basis, period, span);
+export function savingsChartData(view: SavingsViewProps, from: string): MonthBarChartData {
+  const page = pageSavings(view, from);
+  const { months } = page;
+  const bars = savingsBars(page);
   const selected = from === view.page ? view.selected : null;
-  return { points, marks: balanceMarks(period, span), period, last: basis.today, selected };
+  return { bars, marks: monthMarks(months, view.span), color: SAVINGS_COLOR, selected };
 }

@@ -1,19 +1,21 @@
 import { BALANCE_LINE } from './BALANCE_LINE';
-import type { ChartBox } from './ChartBox';
+import { CHART_BOX } from './CHART_BOX';
 import type { LinePoint } from './LinePoint';
 import type { Point } from './Point';
 
 type Place = (point: LinePoint) => Point;
 
-export function lineScale(values: readonly number[], count: number, box: ChartBox): Place {
-  const y = heightScale(Math.min(...values), Math.max(...values), box.height);
-  const step = count <= 1 ? 0 : box.width / (count - 1);
-  const x = (index: number): number => (count <= 1 ? box.width / 2 : index * step);
+const BOTTOM = CHART_BOX.height - BALANCE_LINE.bottomGap;
+
+export function lineScale(values: readonly number[], count: number): Place {
+  const y = heightScale(Math.min(...values), Math.max(...values));
+  const step = count <= 1 ? 0 : CHART_BOX.width / (count - 1);
+  const x = (index: number): number => (count <= 1 ? CHART_BOX.width / 2 : index * step);
   return ({ index, value }) => ({ x: x(index), y: y(value) });
 }
 
-function heightScale(lo: number, hi: number, height: number): (value: number) => number {
-  const bottom = height - BALANCE_LINE.bottomGap;
-  if (hi === lo) return () => (BALANCE_LINE.top + bottom) / 2;
-  return (value) => bottom - ((value - lo) / (hi - lo)) * (bottom - BALANCE_LINE.top);
+function heightScale(lo: number, hi: number): (value: number) => number {
+  const range = BOTTOM - BALANCE_LINE.top;
+  if (hi === lo) return () => (BALANCE_LINE.top + BOTTOM) / 2;
+  return (value) => BOTTOM - ((value - lo) / (hi - lo)) * range;
 }

@@ -14,6 +14,14 @@ const commitsSinceBump = git(
 const [major, minor] = packageJson.version.split('.');
 const appVersion = `${major}.${minor}.${commitsSinceBump}`;
 
+const domTests = [
+  'src/data/**/*.test.ts',
+  'src/storage/**/*.test.ts',
+  'src/import/**/*.test.ts',
+  'src/ui/swipeBack/*.test.ts',
+];
+const allTests = ['src/**/*.test.{ts,tsx}'];
+
 export default defineConfig({
   plugins: [react()],
   base: '/money-tracker/',
@@ -22,5 +30,13 @@ export default defineConfig({
     __APP_COMMIT__: JSON.stringify(git('rev-parse', '--short', 'HEAD')),
   },
   server: { allowedHosts: ['.trycloudflare.com', '.ngrok-free.app'] },
-  test: { environment: 'jsdom' },
+  test: {
+    projects: [
+      {
+        extends: true,
+        test: { name: 'node', environment: 'node', include: allTests, exclude: domTests },
+      },
+      { extends: true, test: { name: 'dom', environment: 'jsdom', include: domTests } },
+    ],
+  },
 });

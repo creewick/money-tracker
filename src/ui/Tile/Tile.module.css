@@ -30,12 +30,6 @@
   transition-duration: 0.1s;
 }
 
-.wide {
-  grid-column: 1 / -1;
-  min-height: 3.4118rem;
-  padding-right: 0.9412rem;
-}
-
 .text {
   display: flex;
   flex-direction: column;
@@ -57,20 +51,10 @@
   hyphens: auto;
 }
 
-.wide .name {
-  font-weight: 400;
-}
-
 .sub {
   font-size: var(--fs-caption);
   color: var(--label-2);
   font-variant-numeric: tabular-nums;
-}
-
-.chevron {
-  width: 1.1765rem;
-  height: 1.1765rem;
-  color: var(--label-3);
 }
 
 .hiddenInput {

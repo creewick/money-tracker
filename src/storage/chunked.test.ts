@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { createLocalStore } from './createLocalStore';
 import type { KeyValueStore } from './KeyValueStore';
-import { readChunked } from './readChunked';
+import { readParts } from './readParts';
 import { readJson } from './readJson';
 import { withLimits } from './withLimits';
 import { writeChunked } from './writeChunked';
@@ -18,6 +18,10 @@ function failingAfter(store: KeyValueStore, writes: number): KeyValueStore {
       return left < 0 ? Promise.reject(new Error('закрыли приложение')) : store.set(key, value);
     },
   };
+}
+
+async function readChunked(store: KeyValueStore, key: string): Promise<string | null> {
+  return (await readParts(store, key))?.join('') ?? null;
 }
 
 describe('chunked values', () => {

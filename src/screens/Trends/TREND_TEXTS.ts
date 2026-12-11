@@ -6,7 +6,6 @@ export const PURCHASE_LABEL = 'Покупка';
 export const PURCHASE_FORMS = ['покупка', 'покупки', 'покупок'] as const;
 export const NOTHING_MARK = '';
 export const PERCENT_PREPOSITION = 'на';
-export const TIMES_PREPOSITION = 'в';
 
 export const SENTENCE_SUBJECTS = {
   spending: 'Траты стали',

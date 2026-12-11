@@ -1,12 +1,9 @@
 .stack {
-  align-self: var(--ops-align, stretch);
-  height: var(--ops-height, auto);
-  margin-bottom: var(--ops-drop, 0);
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
-  translate: var(--ops-shift, 0.3529rem) 0;
+  translate: 0.3529rem 0;
 }
 
 .counted {

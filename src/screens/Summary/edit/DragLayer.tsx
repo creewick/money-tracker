@@ -10,7 +10,7 @@ export function DragLayer({ items, drag }: Props): React.JSX.Element | null {
   if (drag.drag === null || dragged === undefined) return null;
   return (
     <DragGhost drag={drag.drag} onOver={drag.over} onDrop={drag.drop}>
-      <GlassCard {...dragged.card} size={dragged.size} onOpen={undefined} />
+      <GlassCard {...dragged.card} onOpen={undefined} />
     </DragGhost>
   );
 }

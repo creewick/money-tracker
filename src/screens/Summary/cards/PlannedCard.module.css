@@ -1,7 +1,7 @@
 .calendar {
   display: block;
-  width: var(--calendar-width, 6.1765rem);
-  height: var(--calendar-height, auto);
+  width: 6.1765rem;
+  height: auto;
   overflow: visible;
 }
 
@@ -46,6 +46,18 @@
 .day[data-today='true'] {
   stroke: var(--blue);
   stroke-width: 1.6;
+}
+
+.next {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .amount {

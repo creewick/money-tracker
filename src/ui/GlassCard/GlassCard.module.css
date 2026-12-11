@@ -212,7 +212,7 @@
   width: var(--card-row);
   height: auto;
   min-height: 0;
-  margin: 0 -16px -10px calc(8rem + 16px - var(--card-row));
+  margin: 0 -19px -10px calc(8rem + 19px - var(--card-row));
 }
 
 .card[data-size='large'] .art[data-bleed='true'] {

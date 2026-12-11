@@ -9,6 +9,7 @@ export const STORAGE_KEYS = {
   summaryLayout: 'summary_layout',
   overview: 'overview',
   tips: 'tips',
+  food: 'food',
   appearance: 'appearance',
   vault: 'vault',
   lockout: 'lockout',

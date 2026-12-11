@@ -12,5 +12,5 @@ export function incomeExpenseViewOf(data: IncomeExpenseData, month: string): Inc
   const { current, asOf } = monthClock(month, input.today);
   const projection = current ? monthProjectionOf(input, totals) : null;
   const usualDaily = usualDailySpending(operations, categories, month);
-  return { totals, projection, today: asOf, usualDaily };
+  return { totals, projection, today: asOf, current, usualDaily };
 }

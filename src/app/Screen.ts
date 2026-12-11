@@ -8,6 +8,7 @@ export type Screen =
   | { name: 'categories' }
   | { name: 'debts' }
   | { name: 'food' }
+  | { name: 'foodSettings' }
   | { name: 'incomeExpense' }
   | { name: 'changePasscode' }
   | { name: 'merchants' }

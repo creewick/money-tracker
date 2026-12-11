@@ -1,9 +1,9 @@
 import { EVEN_SHARE } from './EVEN_SHARE';
-import type { FoodGaugeData } from './FoodGaugeData';
 import type { FoodFigures } from './FoodFigures';
+import type { FoodGaugeData } from './FoodGaugeData';
+
+const WHOLE_OUT = 1;
 
 export function foodGaugeOf(food: FoodFigures): FoodGaugeData {
-  const out = food.delivery + food.restaurants;
-  const delivery = out >= 1 ? food.delivery / out : 1;
-  return { share: food.share ?? EVEN_SHARE, delivery, usual: food.usual };
+  return { share: food.share ?? EVEN_SHARE, delivery: WHOLE_OUT, usual: food.usual };
 }

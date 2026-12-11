@@ -7,10 +7,9 @@ import { foodViewOf } from './foodViewOf';
 type Props = { data: IncomeExpenseData; month: string; onMonth: (month: string) => void };
 
 export function FoodSwiper({ data, month, onMonth }: Props): React.JSX.Element {
-  const colors = foodColorsOf(data.input.categories);
-  const hero = (page: string): React.JSX.Element => (
-    <FoodHero food={foodViewOf(data, page).food} colors={colors} />
-  );
+  const hero = (page: string): React.JSX.Element => {
+    return <FoodHero food={foodViewOf(data, page).food} colors={foodColorsOf()} />;
+  };
   return (
     <MonthSwiper months={data.months} selected={month} onSelect={onMonth} page={hero} fullHeight />
   );

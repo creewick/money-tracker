@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { toggleFoodSide } from './toggleFoodSide';
+import { assignFoodSide } from './assignFoodSide';
+import { DEFAULT_FOOD_SETTINGS } from './DEFAULT_FOOD_SETTINGS';
 import { eatingOutShare } from './eatingOutShare';
 import { foodCardLine } from './foodCardLine';
 import { foodGaugeOf } from './foodGaugeOf';
@@ -6,7 +9,8 @@ import { foodMonth } from './foodMonth';
 import { foodPerDay } from './foodPerDay';
 import { foodTotal } from './foodTotal';
 import { foodVerdict } from './foodVerdict';
-import { categories, MONTH, monthOperations, spend } from './food.testing';
+import { MONTH, monthOperations, sourceOf, spend } from './food.testing';
+import { foodSideOfCategory } from './foodSideOfCategory';
 import { sumFood } from './sumFood';
 import { sumFoodSums } from './sumFoodSums';
 import { usualEatingOutShare } from './usualEatingOutShare';
@@ -15,60 +19,61 @@ const EARLIER = '2026-09';
 const earlier = [spend(500, 'groceries', EARLIER), spend(500, 'delivery', EARLIER)];
 
 describe('sumFood', () => {
-  it('splits the month by the three food categories', () => {
-    expect(sumFood(monthOperations, categories, MONTH)).toEqual({
-      groceries: 600,
-      delivery: 300,
-      restaurants: 100,
+  it('splits the month by the chosen food categories', () => {
+    expect(sumFood(sourceOf(monthOperations), MONTH)).toEqual({
+      home: [{ categoryId: 'groceries', amount: 600 }],
+      out: [
+        { categoryId: 'delivery', amount: 300 },
+        { categoryId: 'cafe', amount: 100 },
+      ],
     });
   });
 
   it('knows nothing of other months', () => {
-    expect(foodTotal(sumFood(earlier, categories, MONTH))).toBe(0);
+    expect(foodTotal(sumFood(sourceOf(earlier), MONTH))).toBe(0);
   });
 });
 
 describe('shares', () => {
   it('eating out is delivery and restaurants against all food', () => {
-    expect(eatingOutShare({ groceries: 600, delivery: 300, restaurants: 100 })).toBeCloseTo(0.4);
+    expect(eatingOutShare(sumFood(sourceOf(monthOperations), MONTH))).toBeCloseTo(0.4);
   });
 
   it('has no share without spending', () => {
-    expect(eatingOutShare({ groceries: 0, delivery: 0, restaurants: 0 })).toBeNull();
+    expect(eatingOutShare({ home: [], out: [] })).toBeNull();
   });
 
   it('takes the usual share from earlier months together', () => {
-    expect(usualEatingOutShare(earlier, categories, MONTH)).toBeCloseTo(0.5);
+    expect(usualEatingOutShare(sourceOf(earlier), MONTH)).toBeCloseTo(0.5);
   });
 
   it('has no usual share without earlier months', () => {
-    expect(usualEatingOutShare(monthOperations, categories, MONTH)).toBeNull();
+    expect(usualEatingOutShare(sourceOf(monthOperations), MONTH)).toBeNull();
   });
 
   it('adds sums up', () => {
-    const one = { groceries: 1, delivery: 2, restaurants: 3 };
-    expect(sumFoodSums([one, one])).toEqual({ groceries: 2, delivery: 4, restaurants: 6 });
+    const one = { home: [{ categoryId: 'groceries', amount: 1 }], out: [] };
+    expect(sumFoodSums([one, one])).toEqual({
+      home: [{ categoryId: 'groceries', amount: 2 }],
+      out: [],
+    });
   });
 });
 
 describe('foodMonth', () => {
-  const food = foodMonth({
-    operations: [...monthOperations, ...earlier],
-    categories,
-    month: MONTH,
-  });
+  const food = foodMonth(sourceOf([...monthOperations, ...earlier]), MONTH);
 
   it('collects the sums, the total and both shares', () => {
     expect(food).toMatchObject({ total: 1000, usual: 0.5 });
     expect(food.share).toBeCloseTo(0.4);
   });
 
-  it('turns into gauge data with delivery part of eating out', () => {
-    expect(foodGaugeOf(food).delivery).toBeCloseTo(0.75);
+  it('draws eating out as one band on the gauge', () => {
+    expect(foodGaugeOf(food).delivery).toBe(1);
   });
 
   it('keeps the gauge at an even half without spending', () => {
-    const none = foodMonth({ operations: [], categories, month: MONTH });
+    const none = foodMonth(sourceOf([]), MONTH);
     expect(foodGaugeOf(none)).toEqual({ share: 0.5, delivery: 1, usual: null });
   });
 
@@ -92,7 +97,7 @@ describe('foodMonth', () => {
   });
 
   it('has nothing to say without food spending', () => {
-    const none = foodMonth({ operations: [], categories, month: MONTH });
+    const none = foodMonth(sourceOf([]), MONTH);
     expect(foodVerdict(none).title).toBe('Трат на еду нет');
   });
 });
@@ -109,12 +114,36 @@ describe('foodPerDay', () => {
 
 describe('foodCardLine', () => {
   it('говорит траты в день и долю еды вне дома', () => {
-    const food = foodMonth({ operations: monthOperations, categories, month: MONTH });
+    const food = foodMonth(sourceOf(monthOperations), MONTH);
     expect(foodCardLine(food, 10)).toBe('100\u00a0₸ в\u00a0день, еда вне дома 40%');
   });
 
   it('без трат на еду сообщает об этом', () => {
-    const food = foodMonth({ operations: [], categories, month: MONTH });
+    const food = foodMonth(sourceOf([]), MONTH);
     expect(foodCardLine(food, 10)).toBe('Трат на еду пока нет');
+  });
+});
+
+describe('food settings', () => {
+  it('moves a category from one side to the other', () => {
+    const moved = assignFoodSide(DEFAULT_FOOD_SETTINGS, { categoryId: 'cafe', side: 'home' });
+    expect(moved).toEqual({ home: ['groceries', 'cafe'], out: ['delivery'] });
+  });
+
+  it('stops counting a category', () => {
+    const none = assignFoodSide(DEFAULT_FOOD_SETTINGS, { categoryId: 'delivery', side: 'none' });
+    expect(foodSideOfCategory(none, 'delivery')).toBe('none');
+  });
+
+  it('toggles a category on its side and off again', () => {
+    const added = toggleFoodSide(DEFAULT_FOOD_SETTINGS, { categoryId: 'games', side: 'home' });
+    expect(added.home).toEqual(['groceries', 'games']);
+    expect(toggleFoodSide(added, { categoryId: 'games', side: 'home' })).toEqual(
+      DEFAULT_FOOD_SETTINGS,
+    );
+  });
+
+  it('knows the side of a category', () => {
+    expect(foodSideOfCategory(DEFAULT_FOOD_SETTINGS, 'cafe')).toBe('out');
   });
 });

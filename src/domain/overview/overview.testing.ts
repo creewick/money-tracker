@@ -1,3 +1,4 @@
+import { DEFAULT_FOOD_SETTINGS } from '../food/DEFAULT_FOOD_SETTINGS';
 import type { Account } from '../accounts/Account';
 import { effectiveCategories } from '../categories/effectiveCategories';
 import { EMPTY_CATEGORY_SETTINGS } from '../categories/EMPTY_CATEGORY_SETTINGS';
@@ -32,7 +33,14 @@ export function input(operations: StatementOperation[], last = TODAY): OverviewI
     ]),
   };
   const categories = effectiveCategories(EMPTY_CATEGORY_SETTINGS);
-  return { ledger, categories, forecast: null, hiddenMerchants: new Set(), today: TODAY };
+  const base = {
+    ledger,
+    categories,
+    forecast: null,
+    hiddenMerchants: new Set<string>(),
+    today: TODAY,
+  };
+  return { ...base, foodSettings: DEFAULT_FOOD_SETTINGS };
 }
 
 export function history(current: number): StatementOperation[] {

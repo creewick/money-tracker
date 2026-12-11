@@ -41,7 +41,7 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .blur {
+  .layer {
     display: none;
   }
 }

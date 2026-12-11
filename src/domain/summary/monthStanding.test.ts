@@ -15,11 +15,17 @@ describe('keptPercent', () => {
 });
 
 describe('monthStandingTitle', () => {
-  it('names where the month stands', () => {
-    expect(monthStandingTitle({ income: 0, expenses: 0 })).toBe('Операций пока нет');
-    expect(monthStandingTitle({ income: 0, expenses: 5 })).toBe('Доходов пока не было');
-    expect(monthStandingTitle({ income: 9, expenses: 5 })).toBe('Пока в плюсе');
-    expect(monthStandingTitle({ income: 5, expenses: 9 })).toBe('Расходы выше доходов');
+  it('names where the current month stands', () => {
+    expect(monthStandingTitle({ income: 0, expenses: 0 }, true)).toBe('Операций пока нет');
+    expect(monthStandingTitle({ income: 0, expenses: 5 }, true)).toBe('Доходов пока не было');
+    expect(monthStandingTitle({ income: 9, expenses: 5 }, true)).toBe('Пока в плюсе');
+    expect(monthStandingTitle({ income: 5, expenses: 9 }, true)).toBe('Расходы выше доходов');
+  });
+
+  it('does not say "yet" about a past month', () => {
+    expect(monthStandingTitle({ income: 0, expenses: 0 }, false)).toBe('Операций не было');
+    expect(monthStandingTitle({ income: 0, expenses: 5 }, false)).toBe('Доходов не было');
+    expect(monthStandingTitle({ income: 9, expenses: 5 }, false)).toBe('В плюсе');
   });
 });
 

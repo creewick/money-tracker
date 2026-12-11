@@ -1,5 +1,8 @@
+import { foodCategoryAmount } from '../../food/foodCategoryAmount';
+import { FOOD_CATEGORY_IDS } from '../../food/FOOD_CATEGORY_IDS';
 import { foodMonth } from '../../food/foodMonth';
 import { foodTotal } from '../../food/foodTotal';
+import { linesTotal } from '../../food/linesTotal';
 import { MIN_FOOD_SPENT } from '../../food/MIN_FOOD_SPENT';
 import type { FoodSums } from '../../food/FoodSums';
 import { sumFood } from '../../food/sumFood';
@@ -15,14 +18,14 @@ const RULES = { points: 10, usualPoints: 5 };
 
 type Part = (sums: FoodSums) => number;
 
-const delivery: Part = (sums) => sums.delivery;
-const restaurants: Part = (sums) => sums.restaurants;
-const eatingOut: Part = (sums) => sums.delivery + sums.restaurants;
+const delivery: Part = (sums) => foodCategoryAmount(sums, FOOD_CATEGORY_IDS.delivery);
+const restaurants: Part = (sums) => foodCategoryAmount(sums, FOOD_CATEGORY_IDS.restaurants);
+const eatingOut: Part = (sums) => linesTotal(sums.out);
 
-function foodOf({ ledger, categories, month, usualMonths }: Facts) {
-  const operations = budgetCardOperations(ledger);
-  const now = foodMonth({ operations, categories, month });
-  const before = sumFoodSums(usualMonths.map((m) => sumFood(operations, categories, m)));
+function foodOf({ ledger, categories, foodSettings, month, usualMonths }: Facts) {
+  const source = { operations: budgetCardOperations(ledger), categories, settings: foodSettings };
+  const now = foodMonth(source, month);
+  const before = sumFoodSums(usualMonths.map((m) => sumFood(source, m)));
   return { now, before };
 }
 
@@ -32,7 +35,7 @@ function sharesOf(facts: Facts, part: Part) {
   const share = percentOf(part(now), now.total);
   const usual = percentOf(part(before), foodTotal(before));
   const values = { процент: String(share), обычно: String(usual), всего: formatAmount(now.total) };
-  const sums = { сумма: formatAmount(part(now)), продукты: formatAmount(now.groceries) };
+  const sums = { сумма: formatAmount(part(now)), продукты: formatAmount(linesTotal(now.home)) };
   return { change: share - usual, values: { ...values, ...sums } };
 }
 

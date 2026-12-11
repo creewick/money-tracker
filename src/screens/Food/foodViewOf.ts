@@ -6,7 +6,8 @@ import { monthClock } from '../IncomeExpense/monthClock';
 import type { FoodView } from './FoodView';
 
 export function foodViewOf({ input, operations }: IncomeExpenseData, month: string): FoodView {
-  const food = foodMonth({ operations, categories: input.categories, month });
+  const { categories, foodSettings: settings } = input;
+  const food = foodMonth({ operations, categories, settings }, month);
   const days = dateParts(monthClock(month, input.today).asOf).day;
   return { food, perDay: foodPerDay(food.total, days) };
 }

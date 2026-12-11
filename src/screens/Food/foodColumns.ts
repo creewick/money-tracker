@@ -1,24 +1,22 @@
-import { FOOD_CATEGORY_IDS } from '../../domain/food/FOOD_CATEGORY_IDS';
-import type { FoodFigures } from '../../domain/food/FoodFigures';
-import type { Category } from '../../domain/categories/Category';
+import type { FoodLine } from '../../domain/food/FoodLine';
+import { FOOD_PALETTE } from '../../domain/food/FOOD_PALETTE';
+import type { FoodSums } from '../../domain/food/FoodSums';
+import { linesTotal } from '../../domain/food/linesTotal';
 import { formatAmount } from '../../domain/format/formatAmount';
+import type { PaletteColorId } from '../../domain/palette/PaletteColorId';
 import type { ColumnItem } from '../../ui/Columns/ColumnItem';
-import { categoryLookup } from '../../ui/categoryLookup';
 import { paletteStyle } from '../../ui/paletteStyle';
 
-const PARTS = [
-  { key: 'groceries', label: 'Продукты', id: FOOD_CATEGORY_IDS.groceries },
-  { key: 'delivery', label: 'Доставка', id: FOOD_CATEGORY_IDS.delivery },
-  { key: 'restaurants', label: 'Рестораны', id: FOOD_CATEGORY_IDS.restaurants },
-] as const;
+type Column = { key: string; label: string; lines: readonly FoodLine[]; tint: PaletteColorId };
 
-export function foodColumns(food: FoodFigures, categories: readonly Category[]): ColumnItem[] {
-  const lookup = categoryLookup(categories);
-  return PARTS.map(({ key, label, id }) => ({
-    key,
-    label,
-    value: formatAmount(food[key]),
-    unit: '₸',
-    tint: paletteStyle(lookup(id).color),
-  }));
+function column({ key, label, lines, tint }: Column): ColumnItem {
+  const value = formatAmount(linesTotal(lines));
+  return { key, label, value, unit: '₸', tint: paletteStyle(tint) };
+}
+
+export function foodColumns({ home, out }: FoodSums): ColumnItem[] {
+  return [
+    column({ key: 'home', label: 'Дома', lines: home, tint: FOOD_PALETTE.home }),
+    column({ key: 'out', label: 'Вне дома', lines: out, tint: FOOD_PALETTE.out }),
+  ];
 }

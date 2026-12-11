@@ -11,7 +11,12 @@
   --header-blur-2: blur(2px);
   --header-blur-3: blur(4px);
   --header-blur-4: blur(8px);
-  --header-fade: none;
+  --header-fade: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 55%, transparent),
+    color-mix(in srgb, var(--bg) 30%, transparent) 55%,
+    transparent
+  );
   --bg: var(--tg-theme-secondary-bg-color, #f2f2f7);
   --cell: var(--tg-theme-section-bg-color, #ffffff);
   --label: var(--tg-theme-text-color, #000000);

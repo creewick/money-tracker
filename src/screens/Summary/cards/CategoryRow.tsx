@@ -10,7 +10,7 @@ export function CategoryRow({ category, amount, percent }: Props): React.JSX.Ele
   return (
     <div className={styles.line}>
       <IconChip color={category.color} icon={category.icon} solid />
-      <span className={styles.title}>{category.name}</span>
+      <span className={styles.name}>{category.name}</span>
       <span className={styles.percent}>{`${String(percent)}%`}</span>
       <span className={styles.amount}>{`${formatAmount(amount)}${NBSP}₸`}</span>
     </div>

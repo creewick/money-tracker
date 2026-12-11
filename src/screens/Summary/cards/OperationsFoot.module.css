@@ -26,10 +26,10 @@
   flex-flow: column wrap;
   align-content: flex-start;
   overflow: hidden;
-  margin-top: 10px;
 }
 
 .lines[data-ruled='true'] {
+  margin-top: 10px;
   padding-top: 12px;
   border-top: 0.5px solid var(--sep);
 }

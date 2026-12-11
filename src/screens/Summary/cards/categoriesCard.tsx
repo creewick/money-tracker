@@ -6,9 +6,9 @@ import type { GlassCardProps } from '../../../ui/GlassCard/GlassCardProps';
 import { categoryDonutParts } from '../../../ui/categoryDonutParts';
 import { ShareLines } from '../../../ui/ShareLines/ShareLines';
 import { CardCellsFoot } from './CardCellsFoot';
-import { CategoriesTotal } from './CategoriesTotal';
 import { CategoryChips } from './CategoryChips';
 import { CategoryRows } from './CategoryRows';
+import { CategoryTop } from './CategoryTop';
 import { categoriesFoot } from './categoriesFoot';
 import { categoriesHue } from './categoriesHue';
 import { monthCategoryExpenses } from './monthCategoryExpenses';
@@ -23,9 +23,10 @@ type Sizes = Pick<GlassCardProps, 'children' | 'small' | 'large'>;
 
 function largeSize(rows: readonly CategoryAmount[], input: SummaryInput): CardVariant {
   const { categories } = input;
-  const table = <CategoryRows {...{ rows, categories }} count={LARGE_ROWS} />;
+  const table = <CategoryRows {...{ rows, categories }} from={1} count={LARGE_ROWS} />;
+  const top = <CategoryTop {...{ rows, categories }} />;
   const foot = <CardCellsFoot cells={table} verdict={categoriesFoot(input)} />;
-  return { children: <CategoriesTotal rows={rows} />, foot, side: true };
+  return { children: top, foot, side: true };
 }
 
 function lineSizes(rows: readonly CategoryAmount[], input: SummaryInput): Sizes {

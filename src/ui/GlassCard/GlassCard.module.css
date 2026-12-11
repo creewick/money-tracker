@@ -231,6 +231,7 @@
 }
 
 .foot[data-fill='true'] {
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -242,14 +243,19 @@
 }
 
 .gridBox {
+  --columns: 2;
+  --card-max: 12.9412rem;
+
   display: flex;
   flex-direction: column;
   gap: 10px;
   container-type: inline-size;
+  width: 100%;
+  max-width: calc(var(--columns) * var(--card-max) + (var(--columns) - 1) * 10px);
+  margin-inline: auto;
 }
 
 .grid {
-  --columns: 2;
   --card-row: calc((100cqw - (var(--columns) - 1) * 10px) / var(--columns));
 
   display: grid;
@@ -260,7 +266,7 @@
 }
 
 @media (orientation: landscape) and (min-width: 640px) {
-  .grid {
+  .gridBox {
     --columns: 4;
   }
 }

@@ -5,6 +5,8 @@
 
 .monthEnd {
   font-size: var(--fs-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .foot > * + .monthEnd {

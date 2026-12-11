@@ -225,6 +225,9 @@
   border-top: 0.5px solid var(--sep);
   padding-top: 12px;
   font-size: var(--fs-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .foot[data-fill='true'] {

@@ -93,6 +93,19 @@ describe('дни недели', () => {
     });
   });
 
+  it('считает все траты дня, и неразобранные тоже', () => {
+    const list = [...records, spend(FRIDAY, 5000, 'other')];
+    const found = allTrendsOf(list).find((t) => t.kind === 'weekday');
+    expect(found).toMatchObject({ current: 65000 });
+    expect(found?.counted).toHaveLength(2);
+  });
+
+  it('пропускает дни с тратами из скрытых из трендов категорий', () => {
+    const list = [...records, spend(FRIDAY, 5000, 'home')];
+    const found = allTrendsOf(list).find((t) => t.kind === 'weekday');
+    expect(found?.cutDay).not.toBe(16);
+  });
+
   it('не находит ничего, если для сравнения мало недель', () => {
     const few = [spend(on(MONTH, 1), 100, 'cafe'), spend(FRIDAY, 60000, 'groceries')];
     expect(allTrendsOf(few).some((t) => t.kind === 'weekday')).toBe(false);

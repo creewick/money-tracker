@@ -1,4 +1,6 @@
 import type { OperationRecord } from './OperationRecord';
+import type { PeriodSearchChip } from './PeriodSearchChip';
+import { recordId } from './recordId';
 import type { SearchChip } from './SearchChip';
 
 export function matchesChips(record: OperationRecord, chips: readonly SearchChip[]): boolean {
@@ -12,5 +14,10 @@ function matchesChip(record: OperationRecord, chip: SearchChip): boolean {
   if (chip.kind === 'category') return record.categoryId === chip.id;
   if (chip.kind === 'account') return record.accountId === chip.id;
   if (chip.kind === 'merchant') return record.merchantKey === chip.id;
-  return record.operation.date >= chip.from && record.operation.date <= chip.to;
+  return matchesPeriod(record, chip);
+}
+
+function matchesPeriod(record: OperationRecord, { from, to, records }: PeriodSearchChip): boolean {
+  const { date } = record.operation;
+  return date >= from && date <= to && (records?.includes(recordId(record)) ?? true);
 }

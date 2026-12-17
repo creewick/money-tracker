@@ -3,6 +3,9 @@ import { spendingTrends } from './spendingTrends';
 import type { Trend } from './Trend';
 import type { TrendSources } from './TrendSources';
 
-export function categoryTrends({ purchases, frame, regular }: TrendSources): Trend[] {
-  return [...spendingTrends(purchases, frame), ...habitTrends(purchases, frame, regular)];
+export function categoryTrends({ purchases, expenses, frame, regular }: TrendSources): Trend[] {
+  return [
+    ...spendingTrends({ purchases, expenses }, frame),
+    ...habitTrends(purchases, frame, regular),
+  ];
 }

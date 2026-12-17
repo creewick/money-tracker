@@ -40,7 +40,9 @@ describe('weekday helpers', () => {
 
   it('takes the same weekday of earlier weeks inside the covered period', () => {
     const daily = new Map([['2026-10-09', 7]]);
-    expect(weekdaySamples('2026-10-16', { daily, first: '2026-10-02' })).toEqual([7, 0]);
+    expect(
+      weekdaySamples('2026-10-16', { daily, first: '2026-10-02', skipped: new Set() }),
+    ).toEqual([7, 0]);
   });
 
   it('detects a big and heavy shift only', () => {

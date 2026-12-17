@@ -11,4 +11,5 @@ export type Trend = {
   change: number;
   steady: boolean;
   impact: number;
+  counted?: readonly string[];
 };

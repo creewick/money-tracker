@@ -9,7 +9,10 @@ import type { TrendSources } from './TrendSources';
 
 export function merchantTrends({ purchases, frame, regular }: TrendSources): Trend[] {
   const own = habitPurchases(purchases, regular).map(byMerchant);
-  const found = [...spendingTrends(own, frame), ...habitTrends(own, frame, new Set())];
+  const found = [
+    ...spendingTrends({ purchases: own, expenses: own }, frame),
+    ...habitTrends(own, frame, new Set()),
+  ];
   return found.filter((trend) => trend.categoryId !== TRENDS.total);
 }
 

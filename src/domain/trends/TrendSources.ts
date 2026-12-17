@@ -6,6 +6,7 @@ import type { TrendsFrame } from './TrendsFrame';
 export type TrendSources = {
   purchases: readonly Purchase[];
   incomes: readonly Purchase[];
+  expenses: readonly Purchase[];
   operations: readonly StatementOperation[];
   categories: readonly Category[];
   frame: TrendsFrame;

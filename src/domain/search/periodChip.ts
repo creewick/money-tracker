@@ -3,9 +3,9 @@ import { monthOf } from '../dates/monthOf';
 import { yearOf } from '../dates/yearOf';
 import { formatDayMonth } from '../format/formatDayMonth';
 import { formatMonthName } from '../format/formatMonthName';
-import type { SearchChip } from './SearchChip';
+import type { PeriodSearchChip } from './PeriodSearchChip';
 
-export function periodChip(date: string, wholeMonth: boolean): SearchChip {
+export function periodChip(date: string, wholeMonth: boolean): PeriodSearchChip {
   if (wholeMonth) return monthChip(monthOf(date));
   return {
     kind: 'period',
@@ -16,7 +16,7 @@ export function periodChip(date: string, wholeMonth: boolean): SearchChip {
   };
 }
 
-function monthChip(month: string): SearchChip {
+function monthChip(month: string): PeriodSearchChip {
   const label = `${formatMonthName(month)} ${yearOf(month)}`;
   return { kind: 'period', id: month, label, from: `${month}-01`, to: lastDayOfMonth(month) };
 }

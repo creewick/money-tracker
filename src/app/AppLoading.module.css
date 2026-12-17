@@ -1,0 +1,6 @@
+.note {
+  margin: 0;
+  padding: calc(var(--inset-top) + 40px) 19px;
+  color: var(--label-2);
+  text-align: center;
+}

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 export const storedOverviewSchema = z.object({
   v: z.literal(1),

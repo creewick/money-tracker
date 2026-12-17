@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import { generateDataKey } from '../security/generateDataKey';
 import { sealText } from '../security/sealText';
 import { createMemoryStore } from '../storage/createMemoryStore';

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import type { Account } from '../domain/accounts/Account';
 import type { KeyValueStore } from '../storage/KeyValueStore';
 import { readJson } from '../storage/readJson';

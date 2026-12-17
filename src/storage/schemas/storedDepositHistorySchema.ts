@@ -1,11 +1,11 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import { datedValueTuple } from './datedValueSchema';
 
 export const storedDepositHistorySchema = z.object({
   v: z.literal(1),
   b: z.array(datedValueTuple),
   i: z.array(datedValueTuple),
-  t: z.array(datedValueTuple).exactOptional(),
+  t: z.exactOptional(z.array(datedValueTuple)),
 });
 
 export type StoredDepositHistory = z.infer<typeof storedDepositHistorySchema>;

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 export const storedFoodSchema = z.object({
   v: z.literal(1),

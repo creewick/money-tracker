@@ -1,11 +1,11 @@
-import { z } from 'zod';
+import * as z from 'zod/mini';
 import type { MerchantSettings } from '../../domain/merchants/MerchantSettings';
 
 const edit = z.object({
-  name: z.string().exactOptional(),
-  showInTrends: z.boolean().exactOptional(),
+  name: z.exactOptional(z.string()),
+  showInTrends: z.exactOptional(z.boolean()),
 });
 
 export const merchantSettingsSchema = z.object({
   edits: z.record(z.string(), edit),
-}) satisfies z.ZodType<MerchantSettings>;
+}) satisfies z.ZodMiniType<MerchantSettings>;

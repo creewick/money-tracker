@@ -4,7 +4,7 @@ import type { KeyValueStore } from './KeyValueStore';
 import { readJson } from './readJson';
 import { readSnapshot } from './readSnapshot';
 import { writeJson } from './writeJson';
-import { z } from 'zod';
+import * as z from 'zod/mini';
 
 function countingStore(source: KeyValueStore): { store: KeyValueStore; calls: () => number } {
   let calls = 0;

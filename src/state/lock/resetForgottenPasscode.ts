@@ -1,7 +1,6 @@
 import { storage } from '../../app/storage';
 import { deleteKeys } from '../../data/deleteKeys';
 import { NO_LOCKOUT } from '../../domain/passcode/NO_LOCKOUT';
-import { reloadAppState } from '../reloadAppState';
 import { lockoutState } from './lockoutState';
 import { lockState } from './lockState';
 import { dataKeyState } from './dataKeyState';
@@ -15,5 +14,6 @@ export async function resetForgottenPasscode(): Promise<void> {
   dataKeyState.set(null);
   lockoutState.set(NO_LOCKOUT);
   lockState.set('setup');
+  const { reloadAppState } = await import('../reloadAppState');
   await reloadAppState();
 }

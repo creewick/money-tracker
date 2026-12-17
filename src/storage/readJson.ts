@@ -1,9 +1,9 @@
-import type { z } from 'zod';
+import type * as z from 'zod/mini';
 import { firstReadablePrefix } from './firstReadablePrefix';
 import type { KeyValueStore } from './KeyValueStore';
 import { readParts } from './readParts';
 
-export async function readJson<T extends z.ZodType>(
+export async function readJson<T extends z.ZodMiniType>(
   store: KeyValueStore,
   key: string,
   schema: T,
@@ -12,7 +12,7 @@ export async function readJson<T extends z.ZodType>(
   return parts === null ? null : firstReadablePrefix(parts, jsonReader(store, key, schema));
 }
 
-function jsonReader<T extends z.ZodType>(store: KeyValueStore, key: string, schema: T) {
+function jsonReader<T extends z.ZodMiniType>(store: KeyValueStore, key: string, schema: T) {
   return async (stored: string): Promise<z.output<T>> => {
     const text = store.cipher === undefined ? stored : await store.cipher.open(key, stored);
     return schema.parse(JSON.parse(text));

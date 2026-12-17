@@ -1,6 +1,6 @@
 .bar {
   composes: surface from '../../styles/glassSurface.module.css';
-  --tab-w: 5.4118rem;
+  --tab-w: 5.3rem;
   --tab-h: 54px;
   --tab-gap: 2px;
   --pad: 4px;
@@ -8,7 +8,7 @@
   position: fixed;
   z-index: 20;
   left: 50%;
-  bottom: max(22px, calc(var(--inset-bottom) + 2px));
+  bottom: max(20px, calc(var(--inset-bottom)));
   translate: -50% 0;
   display: flex;
   gap: var(--tab-gap);
@@ -107,7 +107,7 @@
   background: none;
   color: var(--label);
   font: inherit;
-  font-size: 0.6471rem;
+  font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   cursor: pointer;

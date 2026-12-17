@@ -1,13 +1,12 @@
 import { useSummaryLayout } from '../../state/useSummaryLayout';
 import { arrangeCards } from './arrangeCards';
-import { LOADING_CARDS } from './cards/LOADING_CARDS';
 import { summaryEntries } from './cards/summaryEntries';
 import type { SummaryContent } from './SummaryContent';
 import { useSummaryInput } from './useSummaryInput';
 
-export function useSummaryContent(): SummaryContent {
+export function useSummaryContent(): SummaryContent | null {
   const input = useSummaryInput();
   const layout = useSummaryLayout();
-  if (input === null) return { editable: false, cards: LOADING_CARDS };
-  return { editable: true, input, entries: arrangeCards(summaryEntries(input), layout) };
+  if (input === null) return null;
+  return { input, entries: arrangeCards(summaryEntries(input), layout) };
 }

@@ -1,0 +1,11 @@
+.underPill {
+  --arrow-right: calc(50% - 9px);
+
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 50%;
+  width: min(22rem, 92vw);
+  height: 0;
+  transform: translateX(-50%);
+}

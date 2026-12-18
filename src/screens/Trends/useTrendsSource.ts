@@ -4,6 +4,7 @@ import { useCategories } from '../../state/useCategories';
 import { useLedgerData } from '../../state/useLedgerData';
 import { useMerchantSettings } from '../../state/useMerchantSettings';
 import type { TrendsSource } from './TrendsSource';
+import { useTrendsMonth } from './useTrendsMonth';
 
 export function useTrendsSource(): TrendsSource {
   const accounts = useAccounts();
@@ -11,5 +12,5 @@ export function useTrendsSource(): TrendsSource {
   const categories = useCategories();
   const merchants = useMerchantSettings();
   const forecast = useBalanceForecast();
-  return { accounts, data, categories, merchants, forecast };
+  return { accounts, data, categories, merchants, forecast, month: useTrendsMonth() };
 }

@@ -1,0 +1,93 @@
+.holder {
+  --pill-item: 8.6rem;
+
+  width: var(--pill-item);
+  height: 1.8824rem;
+}
+
+.pill {
+  composes: fill from '../../styles/glassFill.module.css';
+
+  --page-pad: calc(0.8235rem + max(var(--inset-left), var(--inset-right)));
+
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  isolation: isolate;
+  width: var(--pill-item);
+  height: 1.8824rem;
+  margin: auto 0;
+  border-radius: 0.9412rem;
+  transform: translateX(-50%);
+  transition: width 0.35s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.pill[data-active='true'] {
+  width: min(calc(100% - 2 * var(--page-pad)), 40rem);
+}
+
+.marker {
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  bottom: 3px;
+  left: 50%;
+  width: var(--pill-item);
+  border-radius: 0.7647rem;
+  background: var(--seg-on);
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 0.25s;
+}
+
+.pill[data-active='true'] .marker {
+  opacity: 1;
+}
+
+.strip {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.pill[data-active='true'] .strip {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+
+.spacer {
+  flex: 0 0 calc(50% - var(--pill-item) / 2);
+}
+
+.item {
+  display: grid;
+  flex: 0 0 var(--pill-item);
+  place-items: center;
+  color: var(--label);
+  font-size: 0.8235rem;
+  font-weight: 500;
+  white-space: nowrap;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.item[data-strong='true'] {
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .marker {
+    transition: none;
+  }
+}

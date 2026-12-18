@@ -18,6 +18,6 @@ export function Page(props: PageProps): React.JSX.Element {
   );
 }
 
-function titleProps({ title, accessory, start, end }: PageProps): TitleBarProps {
-  return { title, accessory, start, end };
+function titleProps({ title, center, accessory, start, end }: PageProps): TitleBarProps {
+  return { title, center, accessory, start, end };
 }

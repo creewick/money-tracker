@@ -1,6 +1,6 @@
 import type { LockAfter } from './LockAfter';
 
-export type LockAfterOption = { minutes: LockAfter; label: string };
+type LockAfterOption = { minutes: LockAfter; label: string };
 
 export const LOCK_AFTER_OPTIONS: readonly LockAfterOption[] = [
   { minutes: 0, label: 'Сразу' },

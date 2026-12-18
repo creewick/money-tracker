@@ -4,9 +4,10 @@ import { trendsOfLedger } from './trendsOfLedger';
 import { useTrendsSource } from './useTrendsSource';
 
 export function useTrendsData(): TrendsData | null {
-  const { accounts, data, categories, merchants, forecast } = useTrendsSource();
+  const source = useTrendsSource();
+  const { accounts, data, categories, merchants, forecast, month } = source;
   return useMemo(
-    () => trendsOfLedger({ accounts, data, categories, merchants, forecast }),
-    [accounts, data, categories, merchants, forecast],
+    () => trendsOfLedger({ accounts, data, categories, merchants, forecast, month }),
+    [accounts, data, categories, merchants, forecast, month],
   );
 }

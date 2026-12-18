@@ -1,3 +1,4 @@
+import { formatMonthName } from '../../domain/format/formatMonthName';
 import { foodVerdict } from '../../domain/food/foodVerdict';
 import type { IncomeExpenseData } from '../IncomeExpense/IncomeExpenseData';
 import { FoodHeading } from './FoodHeading';
@@ -11,7 +12,7 @@ export function FoodBody({ data, month }: Props): React.JSX.Element {
   const stats = <FoodStats view={view} month={month} categories={data.input.categories} />;
   return (
     <>
-      <FoodHeading verdict={foodVerdict(view.food)} month={month} />
+      <FoodHeading verdict={foodVerdict(view.food)} label={formatMonthName(month)} />
       {view.food.share === null ? null : stats}
     </>
   );

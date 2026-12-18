@@ -3,7 +3,9 @@ import type { SummaryInput } from './cards/SummaryInput';
 import type { SummarySource } from './SummarySource';
 
 export function summaryInputOf(source: SummarySource): SummaryInput | null {
-  const { accounts, data, ...rest } = source;
+  const { accounts, data, forecast, ...rest } = source;
   if (data === null) return null;
-  return { ledger: { accounts, ...data }, today: localToday(), ...rest };
+  const timeline = forecast?.timeline ?? null;
+  const ledger = { accounts, ...data };
+  return { ledger, today: localToday(), forecast, timeline, pastMonth: false, ...rest };
 }

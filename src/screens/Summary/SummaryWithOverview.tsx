@@ -1,14 +1,14 @@
-import type { ArrangedCard } from './ArrangedCard';
-import type { SummaryInput } from './cards/SummaryInput';
 import { EditableSummary } from './edit/EditableSummary';
 import { OverviewSource } from './overview/OverviewSource';
+import { PeriodFactsContext } from './overview/PeriodFactsContext';
+import type { SummaryContent } from './SummaryContent';
 
-type Props = { input: SummaryInput; entries: readonly ArrangedCard[] };
-
-export function SummaryWithOverview({ input, entries }: Props): React.JSX.Element {
+export function SummaryWithOverview({ input, facts, ...rest }: SummaryContent): React.JSX.Element {
   return (
     <OverviewSource value={input}>
-      <EditableSummary entries={entries} />
+      <PeriodFactsContext value={facts}>
+        <EditableSummary entries={rest.entries} choice={rest.choice} />
+      </PeriodFactsContext>
     </OverviewSource>
   );
 }

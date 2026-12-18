@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { monthOf } from '../../domain/dates/monthOf';
+import { useOpenedMonth } from '../../app/useOpenedMonth';
 import type { ScheduleInput } from '../../domain/plans/ScheduleInput';
 import { Page } from '../../ui/Page/Page';
 import { NewPlanButton } from './NewPlanButton';
@@ -9,7 +9,7 @@ import { PlannedSwiper } from './PlannedSwiper';
 import type { PlannedView } from './PlannedView';
 
 export function PlannedMonths({ input }: { input: ScheduleInput }): React.JSX.Element {
-  const [view, setView] = useState<PlannedView>({ month: monthOf(input.today), day: null });
+  const [view, setView] = useState<PlannedView>({ month: useOpenedMonth(input.today), day: null });
   const props = { input, view, onView: setView };
   return (
     <Page title={PLANNED_TITLE} end={<NewPlanButton />} aside={<PlannedSwiper {...props} />}>

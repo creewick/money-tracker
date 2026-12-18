@@ -8,6 +8,7 @@
 }
 
 .titleRow {
+  position: relative;
   --side-clearance: 96px;
   --icon-stroke-width: 2.5;
   --glyph-button-padding: 7px;

@@ -1,4 +1,4 @@
-export type NodeStyleCallback<T> = (error: string | null, result?: T) => unknown;
+type NodeStyleCallback<T> = (error: string | null, result?: T) => unknown;
 
 type Run<T> = (done: NodeStyleCallback<T>) => void;
 type Settle<T> = { resolve: (value: T | undefined) => void; reject: (error: Error) => void };

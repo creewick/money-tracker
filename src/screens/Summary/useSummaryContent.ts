@@ -1,12 +1,10 @@
+import { useChosenPeriod } from '../../state/useChosenPeriod';
 import { useSummaryLayout } from '../../state/useSummaryLayout';
-import { arrangeCards } from './arrangeCards';
-import { summaryEntries } from './cards/summaryEntries';
 import type { SummaryContent } from './SummaryContent';
+import { summaryContentOf } from './summaryContentOf';
 import { useSummaryInput } from './useSummaryInput';
 
 export function useSummaryContent(): SummaryContent | null {
-  const input = useSummaryInput();
-  const layout = useSummaryLayout();
-  if (input === null) return null;
-  return { input, entries: arrangeCards(summaryEntries(input), layout) };
+  const [input, layout, chosen] = [useSummaryInput(), useSummaryLayout(), useChosenPeriod()];
+  return input === null ? null : summaryContentOf(input, chosen, layout);
 }

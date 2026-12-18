@@ -4,7 +4,7 @@ import { MISMATCH_MESSAGE } from './SETUP_TITLES';
 import type { SetupStep } from './SetupStep';
 import type { SetupTitles } from './SetupTitles';
 
-export type SetupFlow = {
+type SetupFlow = {
   step: SetupStep;
   setStep: (step: SetupStep) => void;
   titles: SetupTitles;

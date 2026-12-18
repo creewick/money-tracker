@@ -15,6 +15,7 @@ import { PlannedScreen } from '../screens/Planned/PlannedScreen';
 import { RuleScreen } from '../screens/Rule/RuleScreen';
 import { SavingsScreen } from '../screens/Savings/SavingsScreen';
 import { SettingsScreen } from '../screens/Settings/SettingsScreen';
+import { YearTopicScreen } from '../screens/YearTopic/YearTopicScreen';
 import type { Screen } from './Screen';
 
 type Rest = Exclude<
@@ -42,6 +43,7 @@ const SIMPLE_SCREENS = {
 export function ScreenViewMore({ screen }: { screen: Rest }): React.JSX.Element {
   if (screen.name === 'operation') return <OperationScreen {...screen} />;
   if (screen.name === 'months') return <MonthsScreen kind={screen.kind} />;
+  if (screen.name === 'yearTopic') return <YearTopicScreen {...screen} />;
   if (screen.name === 'plan') return <PlanScreen planId={screen.planId} />;
   const Simple = SIMPLE_SCREENS[screen.name];
   return <Simple />;

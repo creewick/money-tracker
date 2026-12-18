@@ -10,4 +10,5 @@ export type TrendsSource = {
   categories: readonly Category[];
   merchants: MerchantSettings;
   forecast: BalanceForecast | null;
+  month: string | null;
 };

@@ -1,11 +1,13 @@
-import { welcomeOverview } from '../../../domain/overview/welcomeOverview';
+import { use } from 'react';
 import { useDemoLedger } from '../../../state/useDemoLedger';
-import { currentTelegramUser } from '../../../telegram/currentTelegramUser';
 import { ChosenOverview } from './ChosenOverview';
-import { OverviewBlock } from './OverviewBlock';
+import { PeriodFactsContext } from './PeriodFactsContext';
+import { PeriodOverview } from './PeriodOverview';
+import { WelcomeOverview } from './WelcomeOverview';
 
 export function SummaryOverview({ editing }: { editing: boolean }): React.JSX.Element {
-  if (useDemoLedger() === null) return <ChosenOverview editing={editing} />;
-  const welcome = welcomeOverview(currentTelegramUser()?.firstName ?? '');
-  return <OverviewBlock overview={welcome} editing={false} hidden={false} />;
+  const facts = use(PeriodFactsContext);
+  if (useDemoLedger() !== null) return <WelcomeOverview />;
+  if (facts !== null) return <PeriodOverview facts={facts} editing={editing} />;
+  return <ChosenOverview editing={editing} />;
 }

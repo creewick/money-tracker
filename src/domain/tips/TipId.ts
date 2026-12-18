@@ -1,1 +1,1 @@
-export type TipId = 'upload' | 'unsorted' | 'recurring' | 'layout';
+export type TipId = 'upload' | 'unsorted' | 'recurring' | 'layout' | 'period';

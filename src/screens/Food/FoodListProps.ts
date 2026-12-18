@@ -5,5 +5,5 @@ export type FoodListProps = {
   list: FoodListData;
   base: number;
   categories: readonly Category[];
-  month: string;
+  onOpen: (category: Category) => void;
 };

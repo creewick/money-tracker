@@ -1,4 +1,4 @@
-export type StorageLimitCode = 'invalid-key' | 'value-too-long' | 'too-many-keys';
+type StorageLimitCode = 'invalid-key' | 'value-too-long' | 'too-many-keys';
 
 export class StorageLimitError extends Error {
   readonly code: StorageLimitCode;

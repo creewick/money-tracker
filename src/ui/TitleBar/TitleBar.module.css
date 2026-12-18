@@ -11,7 +11,7 @@
   position: relative;
   --side-clearance: 96px;
   --icon-stroke-width: 2.5;
-  --glyph-button-padding: 7px;
+  --glyph-button-padding: 6px;
   --glyph-stroke-width: 3;
 
   display: grid;

@@ -10,6 +10,5 @@ export function periodItems(periods: readonly Period[]): PillItem[] {
   return periods.map((period) => ({
     key: periodKey(period),
     label: periodLabel(period, currentYear),
-    strong: period.kind === 'year',
   }));
 }

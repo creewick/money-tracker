@@ -3,8 +3,8 @@
 
   display: grid;
   place-items: center;
-  width: 1.8824rem;
-  height: 1.8824rem;
+  width: 1.7647rem;
+  height: 1.7647rem;
   padding: var(--glyph-button-padding, 0.4706rem);
   border: 0;
   border-radius: 50%;

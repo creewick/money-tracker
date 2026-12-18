@@ -3,15 +3,15 @@ import { Debouncer } from '../Debouncer';
 const SETTLE_DELAY_MS = 90;
 
 type OnPage = (index: number) => void;
-type PageWidth = (element: HTMLElement) => number;
+type PageIndex = (element: HTMLElement) => number;
 
 export function watchScrollSettle(
   element: HTMLElement | null,
   onPage: OnPage,
-  widthOf: PageWidth = clientWidthOf,
+  indexOf: PageIndex = roundedPageIndex,
 ): () => void {
   if (element === null) return () => undefined;
-  return listenSettle(element, pageSettler(element, onPage, widthOf));
+  return listenSettle(element, pageSettler(element, onPage, indexOf));
 }
 
 function listenSettle(element: HTMLElement, settle: Debouncer): () => void {
@@ -22,12 +22,12 @@ function listenSettle(element: HTMLElement, settle: Debouncer): () => void {
   };
 }
 
-function clientWidthOf(element: HTMLElement): number {
-  return element.clientWidth;
+function roundedPageIndex(element: HTMLElement): number {
+  return Math.round(element.scrollLeft / Math.max(1, element.clientWidth));
 }
 
-function pageSettler(element: HTMLElement, onPage: OnPage, widthOf: PageWidth): Debouncer {
+function pageSettler(element: HTMLElement, onPage: OnPage, indexOf: PageIndex): Debouncer {
   return new Debouncer(() => {
-    onPage(Math.round(element.scrollLeft / Math.max(1, widthOf(element))));
+    onPage(indexOf(element));
   }, SETTLE_DELAY_MS);
 }

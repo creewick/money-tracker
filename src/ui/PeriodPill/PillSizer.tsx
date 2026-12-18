@@ -6,7 +6,7 @@ type Props = { selected: PillItem | undefined; sizerRef: Ref<HTMLSpanElement> };
 
 export function PillSizer({ selected, sizerRef }: Props): React.JSX.Element {
   return (
-    <span ref={sizerRef} className={styles.sizer} data-strong={selected?.strong}>
+    <span ref={sizerRef} className={styles.sizer}>
       {selected?.label}
     </span>
   );

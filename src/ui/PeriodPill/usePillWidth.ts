@@ -18,6 +18,6 @@ export function usePillWidth(selected: PillItem | undefined): PillWidth {
   useLayoutEffect(() => {
     const width = sizer.current?.offsetWidth ?? 0;
     if (width > 0 && holder.current !== null) applyWidth(holder.current, width);
-  }, [selected?.label, selected?.strong]);
+  }, [selected?.label]);
   return { holder, sizer };
 }

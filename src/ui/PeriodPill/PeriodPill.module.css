@@ -1,10 +1,10 @@
 .holder {
   --pill-item: 6.2rem;
-  --hold: 1.25s;
+  --pill-gap: 0.9rem;
   --ease: cubic-bezier(0.3, 0.7, 0.3, 1);
 
   width: var(--pill-width, var(--pill-item));
-  height: 1.8824rem;
+  height: 1.7647rem;
   transition: width 0.35s var(--ease);
 }
 
@@ -16,16 +16,12 @@
 
 .sizer {
   position: absolute;
-  padding: 0 0.9rem;
+  padding: 0 var(--pill-gap);
   font-size: 0.8235rem;
-  font-weight: 500;
+  font-weight: 700;
   white-space: nowrap;
   pointer-events: none;
   visibility: hidden;
-}
-
-.sizer[data-strong='true'] {
-  font-weight: 700;
 }
 
 .pill {
@@ -39,16 +35,15 @@
   left: 50%;
   isolation: isolate;
   width: var(--pill-width, var(--pill-item));
-  height: 1.8824rem;
+  height: 1.7647rem;
   margin: auto 0;
-  border-radius: 0.9412rem;
+  border-radius: 0.8824rem;
   transform: translateX(-50%);
-  transition: width 0.35s var(--ease) var(--hold);
+  transition: width 0.35s var(--ease);
 }
 
 .pill[data-active='true'] {
   width: min(calc(100% - 2 * var(--page-pad)), 40rem);
-  transition-delay: 0s;
 }
 
 .marker {
@@ -58,18 +53,17 @@
   bottom: 3px;
   left: 50%;
   width: calc(var(--pill-width, var(--pill-item)) - 4px);
-  border-radius: 0.7647rem;
+  border-radius: 0.7059rem;
   background: var(--seg-on);
   opacity: 0;
   transform: translateX(-50%);
   transition:
-    opacity 0.25s var(--hold),
+    opacity 0.25s,
     width 0.25s var(--ease);
 }
 
 .pill[data-active='true'] .marker {
   opacity: 1;
-  transition-delay: 0s;
 }
 
 .window {
@@ -81,12 +75,8 @@
 
 .strip {
   position: absolute;
-  top: 0;
-  left: 50%;
+  inset: 0;
   display: flex;
-  width: max(100%, var(--pill-item));
-  height: 100%;
-  transform: translateX(-50%);
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
@@ -101,7 +91,7 @@
 }
 
 .spacer {
-  flex: 0 0 calc(50% - var(--pill-item) / 2);
+  flex: 0 0 50%;
 }
 
 .spacer:last-child {
@@ -110,18 +100,15 @@
 
 .item {
   display: grid;
-  flex: 0 0 var(--pill-item);
+  flex: 0 0 auto;
   place-items: center;
-  color: var(--label);
+  padding: 0 var(--pill-gap);
+  color: var(--title-icon);
   font-size: 0.8235rem;
-  font-weight: 500;
+  font-weight: 700;
   white-space: nowrap;
   scroll-snap-align: center;
   scroll-snap-stop: always;
-}
-
-.item[data-strong='true'] {
-  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {

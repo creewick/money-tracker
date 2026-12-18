@@ -24,7 +24,7 @@
   --label-2: rgb(60 60 67 / 0.6);
   --sep: var(--tg-theme-section-separator-color, rgb(60 60 67 / 0.22));
   --accent: var(--tg-theme-button-color, #007aff);
-  --title-icon: #3a3a3c;
+  --title-icon: #6c6c70;
   --accent-text: var(--tg-theme-button-text-color, #ffffff);
   --fill-2: rgb(120 120 128 / 0.2);
   --label-3: rgb(60 60 67 / 0.3);

@@ -1,16 +1,23 @@
 import type { ReactNode } from 'react';
-import { touchHandlers } from './touchHandlers';
+import type { PillItem } from './PillItem';
+import { PillSizer } from './PillSizer';
+import { PillSurface } from './PillSurface';
+import { usePillWidth } from './usePillWidth';
 import styles from './PeriodPill.module.css';
 
-type Props = { active: boolean; onTouch: () => void; children: ReactNode };
+type Props = {
+  active: boolean;
+  onTouch: () => void;
+  selected: PillItem | undefined;
+  children: ReactNode;
+};
 
-export function PillFrame({ active, onTouch, children }: Props): React.JSX.Element {
+export function PillFrame({ selected, children, ...surface }: Props): React.JSX.Element {
+  const { holder, sizer } = usePillWidth(selected);
   return (
-    <div className={styles.holder}>
-      <div className={styles.pill} data-active={active} {...touchHandlers(onTouch)}>
-        <span className={styles.marker} />
-        {children}
-      </div>
+    <div ref={holder} className={styles.holder}>
+      <PillSizer selected={selected} sizerRef={sizer} />
+      <PillSurface {...surface}>{children}</PillSurface>
     </div>
   );
 }

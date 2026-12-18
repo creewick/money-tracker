@@ -34,9 +34,13 @@ describe('periodRibbon', () => {
 });
 
 describe('periodLabel', () => {
-  it('подписывает месяц и весь год', () => {
-    expect(periodLabel(month('2026-09'))).toBe('Сентябрь 2026');
-    expect(periodLabel(year('2026'))).toBe('Весь 2026');
+  it('у месяцев текущего года нет года, у прошлых он есть', () => {
+    expect(periodLabel(month('2026-09'), '2026')).toBe('Сентябрь');
+    expect(periodLabel(month('2025-12'), '2026')).toBe('Декабрь 2025');
+  });
+
+  it('подписывает итоги года', () => {
+    expect(periodLabel(year('2026'), '2026')).toBe('Итоги 2026');
   });
 });
 

@@ -2,12 +2,14 @@ import { EditableSummary } from './edit/EditableSummary';
 import { OverviewSource } from './overview/OverviewSource';
 import { PeriodFactsContext } from './overview/PeriodFactsContext';
 import type { SummaryContent } from './SummaryContent';
+import { yearBodyOf } from './yearBodyOf';
 
-export function SummaryWithOverview({ input, facts, ...rest }: SummaryContent): React.JSX.Element {
+export function SummaryWithOverview(content: SummaryContent): React.JSX.Element {
+  const { input, facts, entries, choice } = content;
   return (
     <OverviewSource value={input}>
       <PeriodFactsContext value={facts}>
-        <EditableSummary entries={rest.entries} choice={rest.choice} />
+        <EditableSummary {...{ entries, choice, year: yearBodyOf(content) }} />
       </PeriodFactsContext>
     </OverviewSource>
   );
